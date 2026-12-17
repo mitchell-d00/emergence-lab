@@ -1,0 +1,31 @@
+{
+  "version": "1.4",
+  "qualified_at": "2026-12-17T19:42:01.788339+00:00",
+  "engine_tests": 18,
+  "browser_suites": {
+    "browser-qa": 48,
+    "enhancement-qa": 72,
+    "lab-qa": 88,
+    "instrument-panel-qa": 62,
+    "world-tiles-qa": 86
+  },
+  "browser_total": 356,
+  "focused_palette_checks": 10,
+  "runtime_sha256": {
+    "index.html": "3d09837539036291c6133c6984328154d360f01e543f6d7dbfe9b55f297151d8",
+    "engine.js": "0b87e46fb67d369e7c4018f5726c51c3eb0e22fe64756319e0ca0b3cb59428dc",
+    "guide.js": "14303d6c71f092526ffb18bcd0554976ce67960cb65ffc71c33cccf0a2be43a5",
+    "app.js": "9f383cab832d2efc75731d676d8d06d05d7cca40b75132883181041bda0695fb",
+    "style.css": "37020f18fae0e67525f1986c9c058a5d333d2cd3e66b2d103f24739ec6b86869",
+    "standalone.html": "6f5daab57652cd089c4f35ffb2ceb13546c0c711e436a73b3023d4ed96f191f7"
+  },
+  "test_source_sha256": {
+    "tests/engine.test.cjs": "257a639e83dbe483e62d21c170602d49eb6859487ba840d0b9c5dd5fff2617a7",
+    "tests/browser_qa.py": "897c28f6276afafbb0e3d06568d33823caf94bdda32f286104f789d06f617f76",
+    "tests/enhancement_qa.py": "da33f67b71987be38d7062c6e4bf53db8681e29e55f754a3531d8f8a8b3cd642",
+    "tests/lab_qa.py": "3300ae01f8953dad6d1b74d11e891e669b02269dacb6d5bff31370b00f78fc04",
+    "tests/instrument_panel_qa.py": "1a8655844bb8339e90d7e1befedfb874d319bed48eb8767c1557abd6a0eb660e",
+    "tests/world_tiles_qa.py": "dd1443fdcf1da88e3ec7e4fd458d3b0bb880bf0474bf4111fc2d69a70e2a1f5c"
+  },
+  "scope": "Local Chromium desktop and emulated tablet/phone touch; no new physical iPad/Safari or human listening qualification."
+}

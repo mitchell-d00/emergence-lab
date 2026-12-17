@@ -1,15 +1,19 @@
-# Validation and boundaries · v1.3
+# Validation and boundaries · v1.4
 
-This release separates the existing harmonic instrument from the collapsible laboratory settings and adds a direct play view. The engine and its fourteen pure-engine tests are unchanged. The standalone build embeds the same performance view.
+This release adds the richer Seeded worlds play surface, enlarged-window mode, smooth grid movement, versioned progress saves, an inspectable user-pin tile solver and matching flock-button symbols. Prior qualifications remain separately pinned; [v1.3](VALIDATION-v1.3.md) retains the instrument release.
 
-## Current qualification
+## Current checks
 
-The 48 baseline browser checks and 88 lab checks passed again, along with 62 instrument-panel checks (198 browser checks total). The dedicated instrument-panel suite checks closed-settings visibility, gesture-started real audio voices, live fader retuning, synchronized sound/volume, key release, touch target sizes, overflow, direct-view silence on navigation, carried ratios and musical root/octave, return to all five experiments and offline standalone play. Machine-readable results and exact runtime hashes are retained beside this document.
+Eighteen engine tests cover the previous deterministic and ecological contracts plus all three world sizes and both generators across six seeds each, repeatable names/discoveries, reachable exits, counted hints, six single-use encounter types, optional goal measurements, exact progress round trips, malformed input rejection, persistent tile-pin conflicts, legal pinned solutions, and exact pin/decision rewind.
 
-Tablet layout screenshots were inspected. Inline performance tips are opt-in; help for grouped sound buttons anchors after the group, so enabling help does not split the button row. No physical iPad/Safari execution or new human listening qualification is claimed.
+The dedicated world/tile browser suite exercises named discoveries, size/goals, visible modes, enlarged-window entry and restoration, animation between fixed legal positions, held pad/swipe release, actual downloaded progress and recipe files, invalid-file retention, journal outcomes, a learning board, retained border conflicts, pin/erase touches, rotation, injected recovery with user pins and cached-board seed identity. The baseline, earlier expansion, lab and separate instrument suites also exercise the retained features. Exact counts, test-source hashes and six runtime hashes are recorded in `qualification-v1.4.json`.
 
-## Retained probe correction
+A separate focused palette check confirmed all eleven symbols, matching shared role colors, child-symbol taps, active labels, containment and offline behavior. Phone tile and tablet world screenshots were inspected. Repeated help/inspector content is updated only when it changes, rather than rebuilding those DOM fragments on every frame.
 
-The first dedicated suite passed 53 checks before selected settings were added to the navigation URLs. Its next run reached the return link but timed out waiting for an obsolete exact query shape (`lab=harmonics#experiment`). The product was carrying the added ratio/root/mode parameters. The probe now checks parsed route parameters and separately verifies the carried settings. This was a stale test expectation, not a claim of a navigation defect. The diagnostic is retained in `diagnostics/v1.3-panel-settings-route.txt`.
+## Scope and boundaries
 
-Earlier rule, sound, touch-help and recorder qualifications and their retained stops remain in [v1.2](VALIDATION-v1.2.md). Observation CSVs remain a bounded log, not full-state replay. The mathematical and ecological limits remain unchanged.
+Checks use headless Chromium desktop and emulated tablet/phone touch. New physical iPad/Safari execution and a new human listening qualification remain NOT_RUN here. The enlarge control uses an in-browser layout and was not presented as native device fullscreen.
+
+A world save declares `world-1.4` and preserves progress, journal and active hint after validating a supported map, legal explorer position, visibility, counters and encounter flags. Presentation and camera are not saved. A tile recipe retains seed, dimensions and pins; loading starts a fresh execution without claiming a restored solver history. Unrecognized or malformed input leaves the current app world/board intact. Matching tile edges alone do not establish connectivity or a playable map.
+
+No new product failure was observed in these qualification runs. Coordinate probes that inspect the full map explicitly use Fit view because the product now opens worlds in a readable followed view. The unchanged earlier file-opening policy and prior setup/interaction stops remain in their original validation records. Hosted availability and CI are checked separately after source publication.

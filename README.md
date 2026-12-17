@@ -24,9 +24,9 @@ Cellular automata and flocking demonstrate complex behavior arising from local r
 - In **Seeded worlds → Walk**, trace a corridor starting near your explorer, swipe to take a step, or tap a visible floor tile to walk a legal path. A discovery or exit stops a tap-path. Hold the on-screen pad to repeat movement; release to stop. Arrow keys and WASD work too.
 - **Pan** mode drags the world view without moving the explorer. The direction pad still walks. **Stop walking** cancels a queued path. Two fingers zoom; **Fit view** recenters. The explorer can be followed when zoomed.
 - Harmonic patterns use one-finger rotation and two-finger zoom. Pause freezes the wave and automatic rotation.
-- Choose **Night**, **Paper** or **High contrast** under Appearance. World palettes, an explorer color picker, Life palettes, glow/grid switches and harmonic colors affect presentation without changing rules. Shapes, named colors and shared canvas/legend swatches distinguish feeding roles, food, refuges, water and world discoveries.
+- Choose **Night**, **Paper** or **High contrast** under Appearance. World palettes, an explorer color picker, Life palettes, glow/grid switches and harmonic colors affect presentation without changing rules. Shapes, named colors and shared canvas/legend swatches distinguish feeding roles, food, refuges, water and world discoveries. The flock palette repeats those colored symbols beside each tool name, including while a tool is highlighted as active.
 - Sound is optional and gesture-activated. Device volume/mute settings still apply. Leaving the tab suspends audio and cancels queued walking; switching experiments mutes sound where appropriate.
-- **Copy seed link** shares seed, experiment, map generator and the discoveries switch. It does not serialize settings, habitat interventions, drawn edits, inventory or live progress. Reproducibility is scoped to this generator version.
+- **Copy seed link** shares seed, experiment, map generator and the discoveries switch. World links also include size and optional goal; tile links include board size. They do not serialize habitat interventions, drawn edits, inventory or live progress. Use progress files or tile recipes for the supported saved state. Reproducibility is scoped to this generator version.
 - `standalone.html` embeds the same CSS and engines with no runtime subresources. Downloaded-HTML handling depends on your browser/OS.
 
 ## Ecology: what the controls mean
@@ -39,7 +39,7 @@ Device-friendly caps: 180 herbivores total (120 grazers / 80 browsers), 28 preda
 
 ## Worlds, encounters and rules
 
-Maps have 49×33 tiles, connected floor and a reachable exit. A perfect maze has one path between any two floor tiles. Discoveries use a separate seeded layer, so disabling them preserves geometry. Relics are free to collect; springs restore two supplies up to 20; travelers and thickets exchange one supply for one relic. Choices resolve at most once. Walking away leaves the discovery available. No combat, death or timer; inventory never locks the exit.
+Worlds offer 21×15, 35×23 or 49×33 tiles, connected floor and a reachable exit. Each seed also gives the world a name and named discoveries. A perfect maze has one path between any two floor tiles. Discoveries use a separate seeded layer, so disabling them preserves geometry. Relics are free to collect; springs restore two supplies up to 20; travelers and thickets exchange one supply for one relic. Shrines exchange two supplies for two relics; outlooks reveal a wider area. The journal records discoveries and resolved choices. Choices resolve at most once. Walking away leaves the discovery available. No combat, death or timer; inventory never locks the exit.
 
 ## Mathematical rules and bounds
 
@@ -47,7 +47,7 @@ Life is a 64×40 toroidal grid, defaulting to B3/S23. Edit Birth and Survival co
 
 The harmonic field is the mean of two separable standing waves, sampled at **14³ = 2,744 points**. The controls show its formula. Points with absolute field value below the thickness threshold form the nodal sculpture. Rotation is a view transform. Frequencies, phase and thresholds determine the visual structure; no physical units or material simulation are claimed.
 
-The solver uses twelve edge-port tiles, minimum-domain choices, propagation and decision backtracking. Up to 80 rewind checkpoints include random state. **Force contradiction** temporarily pins incompatible adjacent tiles; **Recover** releases that pair and restores the checkpoint. It does not claim an impossible pinned pair became valid.
+The solver starts with a 6×4 learning board, with 12×8 and 18×12 sizes available. It uses twelve named edge-port tiles, minimum-domain choices, propagation and decision backtracking. Up to 80 rewind checkpoints include random state. **Force contradiction** temporarily pins incompatible adjacent tiles; **Recover** releases that pair and restores the checkpoint. It does not claim an impossible pinned pair became valid.
 
 ## Build and verification
 
@@ -102,3 +102,19 @@ The harmonic instrument now has its own always-visible performance panel, outsid
 Mr E’s inline **play tips** are opt-in on the performance panel, so touching controls does not fill the playing surface with explanations. The lab’s written guide remains available separately. Instrument and lab sound/volume controls share one audio engine and stay synchronized.
 
 Run `python tests/instrument_panel_qa.py` for the separate-panel, direct-view, touch-audio and offline checks. These use Chromium emulation, not physical iPad/Safari qualification or a new listening result.
+
+## Richer worlds and an understandable tile lab · v1.4
+
+**Seeded worlds** starts in a closer followed view. Visible Walk, Pan, Follow, Next-step hint and Enlarge buttons stay with the play surface. Walking interpolates between legal grid positions; a directional swipe can be held, and the pad repeats without the earlier extra initial delay. Release, Stop or Escape stops queued movement. Fit shows the whole layout. Enlarge fills the browser window through a portable layout; it does not depend on iPad browser fullscreen support.
+
+Choose a pocket, journey or expanse world, with an optional relic hunt (three relics and exit) or cartographer goal (reveal 60% of floor and reach the exit). Every exit remains reachable without inventory, and you can continue exploring with an unfinished optional goal. Hints mark one next step and are counted. Changing the optional goal keeps current progress; changing the world size or generator regenerates it. Named shrines and outlooks join the original discoveries; supplies, relics and journal entries follow actual choices.
+
+Save progress downloads a versioned JSON file with seed, dimensions, generator, explorer position, visibility, trail, inventory, discovery flags, active hint and journal. Load validates the entire candidate before replacing the current world. Current files declare `world-1.4`; unsupported generator versions are rejected. Saves omit presentation and camera settings. Nothing is uploaded.
+
+**Tile solver** keeps a visible Select/Pan/Pin/Erase toolbar, a named 12-shape palette, rotate/place/clear actions and a cell inspector outside collapsible settings. Blue numbers count choices; green cells are resolved; red cells are impossible; amber corners mark user pins. The inspector lists current shapes, brush ports, local neighbor/border conditions and the first impossible cell. These local conditions are not a recorded causal proof of the full propagation chain.
+
+Pin edits rebuild possibilities from the same seed and current pins. Contradictory pins remain until explicitly changed, erased, cleared or rewound. Rotating changes the brush; it does not silently alter a placed pin. A seed-and-pins recipe can be saved and validated on load; it restarts the solver, rather than restoring the complete execution history. Matching edges alone do not establish a connected walkable map.
+
+The flock palette now repeats its canvas/legend symbols beside the names, retaining the colors on a dark swatch even when active. Run `python tests/world_tiles_qa.py` for the world and tile workflows. Release assets have a `v=1.4` URL suffix; the offline builder embeds them without runtime fetches.
+
+Each cached experiment keeps its own actual seed; returning to it restores that seed in the input. Tile recipes export the board’s seed, so work in another module cannot silently relabel its source.

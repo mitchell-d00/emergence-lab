@@ -49,3 +49,21 @@ test('ecological birth threshold, maturity and food gain alter actual outcomes; 
  a.equal(eligible(120,8).births,0);a.equal(eligible(100,20).births,0);a.equal(eligible(100,8).births,1);
  const f=new Flock('gain',0);f.predators=[];f.ecology=true;f.growth=0;f.metabolism=0;f.foodGain=7;f.addAnimal('grazer',100,100);f.boids[0].vx=f.boids[0].vy=0;const before=f.boids[0].energy;f.addFood(100,100);f.step(.001);a.equal(f.boids[0].energy,before+7);f.boids[0].energy=-1;f.food=[];f.step(.001);a.equal(f.starved,1);a.equal(f.losses,f.starved+f.predationDeaths);
 });
+
+test('world sizes, identities and richer discoveries repeat without obstructing exits',()=>{
+ for(const [w,h] of [[21,15],[35,23],[49,33]])for(const kind of ['rooms','maze'])for(let seed=0;seed<6;seed++){
+  const m=new World('world-'+seed,kind,true,{w,h}),repeat=new World('world-'+seed,kind,true,{w,h});a.deepEqual(m.save(),repeat.save());a.equal(m.w,w);a.equal(m.h,h);a.equal(new Set(m.encounters.map(e=>e.kind)).size,6);a(m.pathTo(m.goal.x,m.goal.y,false).length>0);a(m.encounters.every(e=>e.name.length>3&&m.cells[e.y*w+e.x]));const player={...m.player};const hint=m.hint();a(hint);a.deepEqual(m.player,player);a.equal(m.hints,1);a.equal(Math.abs(player.x-hint.x)+Math.abs(player.y-hint.y),1);
+ }
+ a.throws(()=>new World('invalid','maze',true,{w:20,h:16}),RangeError);
+});
+test('named discoveries resolve once, journals persist, and goals are optional measurable challenges',()=>{
+ for(const kind of ['relic','spring','traveler','thicket','shrine','outlook']){const m=new World('discovery','rooms'),e=m.encounters.find(e=>e.kind===kind);for(const p of m.pathTo(e.x,e.y,false))a(m.move(p.x-m.player.x,p.y-m.player.y));a.equal(m.pending,e);const before=m.surveyed;a(m.resolve());a.equal(e.done,true);a.equal(m.resolve(),false);a(m.journal.some(t=>t.includes(e.name)));if(kind==='shrine'){a.equal(m.relics,2);a.equal(m.supplies,1);}if(kind==='outlook'){a(m.surveyed>=before);a.equal(m.relics,0);}}
+ const m=new World('goal','maze',false,{objective:'relics'});m.player={...m.goal};a(m.won);a.equal(m.goalMet,false);m.relics=3;a(m.goalMet);m.objective='survey';m.seen.fill(0);a.equal(m.goalMet,false);m.seen.fill(1);a(m.goalMet);
+});
+test('world save restores actual progress and rejects malformed input without mutating the original',()=>{
+ const m=new World('resume','maze',true,{w:21,h:15,objective:'survey'});for(const p of m.pathTo(m.goal.x,m.goal.y,false).slice(0,12))m.move(p.x-m.player.x,p.y-m.player.y);m.hint();const saved=m.save(),restored=World.load(JSON.parse(JSON.stringify(saved)));a.deepEqual(restored.save(),saved);for(const bad of [{...saved,supplies:-1},{...saved,player:{x:0,y:0}},{...saved,seen:[2]},{...saved,flags:[]},{...saved,seed:'x'.repeat(81)},{...saved,generator:'future'},{...saved,w:String(saved.w)}])a.throws(()=>World.load(bad));a.deepEqual(m.save(),saved);
+});
+test('user tile pins retain contradictions, survive solving and rewind with exact state',()=>{
+ const m=new WFC('pins',6,4),east=TILES.indexOf(2),closed=TILES.indexOf(0);a(m.pin(7,east));const checkpoint=m.capture();a.equal(m.pin(8,closed),false);a(m.contradiction);a.equal(m.pins[7],east);a.equal(m.pins[8],closed);a(m.rewind());a.deepEqual(m.capture(),checkpoint);let limit=1000;while(!m.complete&&limit-->0)m.step();a(limit>0);a(legal(m));a.equal(m.domains[7],1<<east);m.clearPins();a.deepEqual(m.pins,{});a(m.rewind());a.equal(m.pins[7],east);a(m.complete);
+ const border=new WFC('border',6,4);a.equal(border.pin(0,TILES.indexOf(1)),false);a.equal(border.pins[0],TILES.indexOf(1));border.pin(0,null);a.equal(border.contradiction,false);a.throws(()=>border.pin(1000,0),RangeError);
+});

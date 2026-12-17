@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "desktop: all tools have symbols; animal shapes/colors match the shared legend",
+    "desktop: tapping symbols changes the named active tool and preserves icons",
+    "desktop: accessible names retained, no overflow or JavaScript errors",
+    "ipad: all tools have symbols; animal shapes/colors match the shared legend",
+    "ipad: tapping symbols changes the named active tool and preserves icons",
+    "ipad: accessible names retained, no overflow or JavaScript errors",
+    "phone: all tools have symbols; animal shapes/colors match the shared legend",
+    "phone: tapping symbols changes the named active tool and preserves icons",
+    "phone: accessible names retained, no overflow or JavaScript errors",
+    "standalone: symbol buttons work offline"
+  ],
+  "passed": 10,
+  "scope": "Focused Chromium desktop/tablet/phone touch check; not physical iPad/Safari."
+}

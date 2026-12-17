@@ -1,14 +1,14 @@
 """Create a portable single HTML file; runtime has no dependencies."""
 from pathlib import Path
 import argparse
+import re
 root=Path(__file__).resolve().parent
 s=(root/'index.html').read_text()
-s=s.replace('<link rel="stylesheet" href="style.css">','<style>\n'+(root/'style.css').read_text()+'\n</style>')
+s=re.sub(r'<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">',lambda _: '<style>\n'+(root/'style.css').read_text()+'\n</style>',s)
 for name in ['engine.js','guide.js','app.js']:
- s=s.replace('<script defer src="'+name+'"></script>','<script>\n'+(root/name).read_text().replace('</script','<\\/script')+'\n</script>')
+ s=re.sub(r'<script defer src="'+re.escape(name)+r'(?:\?[^"]*)?"></script>',lambda _: '<script>\n'+(root/name).read_text().replace('</script','<\\/script')+'\n</script>',s)
 # Inline scripts run only once the body exists, just like the deferred source scripts.
 scripts=[]
-import re
 s=re.sub(r'<script>(.*?)</script>',lambda m:scripts.append(m.group(0)) or '',s,flags=re.S)
 s=s.replace('</body>','\n'+'\n'.join(scripts)+'\n</body>')
 parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
