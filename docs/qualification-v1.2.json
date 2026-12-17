@@ -1,0 +1,37 @@
+{
+  "qualified_at": "2026-12-17T18:22:05.903222+00:00",
+  "version": "1.2",
+  "engine_tests": 14,
+  "browser_suites": {
+    "baseline": 48,
+    "enhancement": 72,
+    "lab": 88
+  },
+  "browser_checks_total": 208,
+  "runtime_sha256": {
+    "index.html": "ac6cd90d44e65837340750eabad25ccf1a3bb6ee1f6e48e5a4dc3126c086c463",
+    "engine.js": "ab77f2f26ce0acaebd0ac6df12dcb91680e947d267f586ca16a713061b1ca08e",
+    "guide.js": "200a0db41a5526a3189f44bcaae02e0273b3ee08d6ec2828ffaf4c2028af346f",
+    "app.js": "98b85ba6260be4284c5081b157b34d4900b28993782003d829a96a58b6c1b560",
+    "style.css": "36eeaa804b87ba2db71c2bc18ab9661e308aa96bfb581698aeb24bfa277df61b",
+    "standalone.html": "cb50b5866b1facf13588afbe63481730612a995196de0e8bacb68023d33b8140"
+  },
+  "test_source_sha256": {
+    "tests/engine.test.cjs": "c19c53e0dca3ae05b4e63ed8bb511a04aaaf820fafcd6a67f5959c585f9d4961",
+    "tests/browser_qa.py": "897c28f6276afafbb0e3d06568d33823caf94bdda32f286104f789d06f617f76",
+    "tests/enhancement_qa.py": "10c7b20c865bef9f68d2cf14d83c4643f265b90537906445be89905157a84061",
+    "tests/lab_qa.py": "3300ae01f8953dad6d1b74d11e891e669b02269dacb6d5bff31370b00f78fc04"
+  },
+  "commands": [
+    "node --test --test-isolation=none tests/engine.test.cjs",
+    "python build.py --check",
+    "python tests/browser_qa.py",
+    "python tests/enhancement_qa.py",
+    "python tests/lab_qa.py"
+  ],
+  "limits": [
+    "Headless Chromium and touch emulation, not physical iPad/Safari.",
+    "Audio oscillator behavior checked, not a new human listening study.",
+    "CSV observations contain measured state and settings, not complete replay."
+  ]
+}

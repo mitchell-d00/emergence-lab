@@ -10,7 +10,7 @@ Five experiments run entirely in your browser. Each explains what you are seeing
 
 | Experiment | What it is | Try this first |
 | --- | --- | --- |
-| **Cellular music** | Conway’s Game of Life: simple neighbor rules produce colonies, oscillators and traveling gliders. Births can become musical notes. | Plant a glider, step four generations, then try the bright palettes, pitch/prism colors, glow, scales and synth voices. Sound starts only after a gesture. |
+| **Cellular music** | Conway’s Game of Life: simple neighbor rules produce colonies, oscillators and traveling gliders. Births can become musical notes. Edit birth and survival neighbor counts; death stays their explicit complement. | Plant a glider, step four generations, then try the bright palettes, pitch/prism colors, glow, scales and synth voices. Sound starts only after a gesture. |
 | **Flocking / ecology** | A toy ecological management lab with local steering, food niches, refuges and three feeding levels. | Switch between meadow, wetland and reef layouts. Choose a brush to add food, walls, water, cover, grazers, browsers, hunters or apex predators. Reduce plant growth and watch the counts. |
 | **Seeded worlds** | Connected rooms/corridors or a perfect maze, with a reachable exit and optional discoveries. | Trace a corridor, swipe a direction, tap a visible floor tile, or hold the direction pad. Investigate relics, springs, travelers and thickets. Change the world palette or reveal the map. |
 | **Tile solver** | A Wave Function Collapse-style constraint solver. Neighboring tile ports must match. | Step through choices, rewind, inject a real contradiction and recover the checkpoint. Run tries retained alternatives when ordinary choices fail. |
@@ -20,11 +20,11 @@ Cellular automata and flocking demonstrate complex behavior arising from local r
 
 ## Touch, walking and appearance
 
-- One finger paints cells or the selected flock brush. Food, animals and habitat zones are spaced along strokes to avoid accidental piles.
+- One finger paints cells. Flocking starts in **Pan**, with a visible button palette for Pan, Wall, both foods, habitats, animals and Erase. Tap a named tool to activate it; Pan is green and the active brush is amber. Food, animals and habitat zones are spaced along brush strokes to avoid accidental piles.
 - In **Seeded worlds → Walk**, trace a corridor starting near your explorer, swipe to take a step, or tap a visible floor tile to walk a legal path. A discovery or exit stops a tap-path. Hold the on-screen pad to repeat movement; release to stop. Arrow keys and WASD work too.
 - **Pan** mode drags the world view without moving the explorer. The direction pad still walks. **Stop walking** cancels a queued path. Two fingers zoom; **Fit view** recenters. The explorer can be followed when zoomed.
 - Harmonic patterns use one-finger rotation and two-finger zoom. Pause freezes the wave and automatic rotation.
-- Choose **Night**, **Paper** or **High contrast** under Appearance. World palettes, an explorer color picker, Life palettes, glow/grid switches and harmonic colors affect presentation without changing rules. Shapes and labels also distinguish feeding roles.
+- Choose **Night**, **Paper** or **High contrast** under Appearance. World palettes, an explorer color picker, Life palettes, glow/grid switches and harmonic colors affect presentation without changing rules. Shapes, named colors and shared canvas/legend swatches distinguish feeding roles, food, refuges, water and world discoveries.
 - Sound is optional and gesture-activated. Device volume/mute settings still apply. Leaving the tab suspends audio and cancels queued walking; switching experiments mutes sound where appropriate.
 - **Copy seed link** shares seed, experiment, map generator and the discoveries switch. It does not serialize settings, habitat interventions, drawn edits, inventory or live progress. Reproducibility is scoped to this generator version.
 - `standalone.html` embeds the same CSS and engines with no runtime subresources. Downloaded-HTML handling depends on your browser/OS.
@@ -43,7 +43,7 @@ Maps have 49×33 tiles, connected floor and a reachable exit. A perfect maze has
 
 ## Mathematical rules and bounds
 
-Life is a 64×40 toroidal B3/S23 grid. Births trigger sampled notes: at most four new voices per generation and twelve simultaneous audio voices. Harmonic sonification plays the three selected integer ratios above 110 Hz, using the same master volume.
+Life is a 64×40 toroidal grid, defaulting to B3/S23. Edit Birth and Survival counts independently from 0–8; Death always remains the inverse of Survival. Presets include Conway, HighLife, Seeds and Day & Night. Counts, generation totals and the displayed rule update from the actual transition. Rule changes affect the next generation without reseeding. Births trigger sampled notes: at most four new voices per generation and twelve simultaneous audio voices. Harmonic sound multiplies a selectable musical root (default A2, 110 Hz) by the three ratios. Ratios can be fractional. Pulse plays short notes; Drone holds three oscillators for live slider retuning; Keys provides a 13-key touch/computer instrument with up to four three-voice chords. Pitch glide smooths held-note changes. Pause freezes the visual waves, while held notes remain playable. Release keys, press Escape or use Stop all sound to stop voices. Hiding the page or leaving the module stops held voices.
 
 The harmonic field is the mean of two separable standing waves, sampled at **14³ = 2,744 points**. The controls show its formula. Points with absolute field value below the thickness threshold form the nodal sculpture. Rotation is a view transform. Frequencies, phase and thresholds determine the visual structure; no physical units or material simulation are claimed.
 
@@ -67,6 +67,7 @@ Optional interaction checks require Python Playwright and installed Chromium:
 python -m pip install playwright==1.58.0
 python tests/browser_qa.py
 python tests/enhancement_qa.py
+python tests/lab_qa.py
 ```
 
 The suites exercise real controls at desktop, tablet and phone sizes. Headless touch/audio checks are not physical iPad/Safari qualification or human listening. [Validation and retained stops](docs/VALIDATION.md).
@@ -79,3 +80,15 @@ The suites exercise real controls at desktop, tablet and phone sizes. Headless t
 - [Mitchell Tech Calculator](https://github.com/mitchell-d00/Mitchell-Tech-V120.2-A-self-teaching-scientific-and-graphing-calculator-): explanatory controls and portable browser packaging.
 
 These were source/interaction references, not imported runtime dependencies. Made by **Mitchell D. McPhetridge**. [MIT License](LICENSE).
+
+## Mr E and keeping observations · v1.2
+
+**Mr E** is a local written guide, with module explanations, touch/keyboard instructions, experiments to try and guidance for reading results. Focus or tap a setting for its explanation beside the control. It requires no AI service or network. The guide can be folded away.
+
+For cellular experiments, Birth governs dead cells becoming alive; Survival governs living cells remaining alive. Checking a Death count clears its Survival count, and vice versa. A generation reconciles `live_after = live_before + births - deaths`. Seeds has no survival counts. Birth 0 can repopulate an empty grid. Manual painting and resetting remain separate from transition events.
+
+Finite ecology also exposes birth-energy threshold, maturity age and energy per food bite, alongside metabolism, reproduction and plant growth. Starvation and predation losses are separate; introduced/removed animals remain manual interventions.
+
+Capture observation rows or record once per visible-page second, up to 2,000 rows, then download CSV. Each row contains seed, module, current settings and measured state. It can include changing settings, paused states, multiple modules and resets; this is an observation log, not a complete replay or automatic controlled study. CSV seeds are escaped against spreadsheet formula interpretation. Rows stay local and are lost when the page is closed/reloaded unless downloaded.
+
+Shared Life links include the B/S rule. Harmonic links include ratios, musical root/octave and instrument mode. View orientation, edits, sound permission, inventory and live state are not serialized. `guide.js` shares the exact role, food and encounter colors between rendering and the legends.

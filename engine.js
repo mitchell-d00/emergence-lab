@@ -9,21 +9,23 @@
   shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=this.int(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
  }
  class Life {
-  constructor(w=64,h=40,seed='garden',density=.23){this.w=w;this.h=h;this.rng=new RNG(seed);this.cells=Uint8Array.from({length:w*h},()=>+(this.rng.next()<density));this.age=new Uint16Array(w*h);this.generation=0;this.births=[];}
+  constructor(w=64,h=40,seed='garden',density=.23){this.w=w;this.h=h;this.rng=new RNG(seed);this.cells=Uint8Array.from({length:w*h},()=>+(this.rng.next()<density));this.age=new Uint16Array(w*h);this.generation=0;this.births=[];this.deaths=[];this.survivors=0;this.totalBirths=0;this.totalDeaths=0;this.setRules([3],[2,3]);}
+  setRules(birth,survival){const mask=values=>{if(!Array.isArray(values)||values.some(n=>!Number.isInteger(n)||n<0||n>8))throw new RangeError('Neighbor counts must be integers 0–8');return values.reduce((m,n)=>m|(1<<n),0);};const b=mask(birth),s=mask(survival);this.birthMask=b;this.survivalMask=s;}
+  get rule(){const digits=m=>Array.from({length:9},(_,i)=>i).filter(i=>m&(1<<i)).join('');return 'B'+digits(this.birthMask)+'/S'+digits(this.survivalMask);}
   set(x,y,value){if(x>=0&&y>=0&&x<this.w&&y<this.h){const i=y*this.w+x;this.cells[i]=+!!value;this.age[i]=0;}}
-  clear(){this.cells.fill(0);this.age.fill(0);this.generation=0;this.births=[];}
+  clear(){this.cells.fill(0);this.age.fill(0);this.generation=0;this.births=[];this.deaths=[];this.survivors=0;this.totalBirths=0;this.totalDeaths=0;}
   glider(){this.clear();const x=Math.floor(this.w/3),y=Math.floor(this.h/3);for(const [a,b] of [[1,0],[2,1],[0,2],[1,2],[2,2]])this.set(x+a,y+b,1);}
-  step(){const next=new Uint8Array(this.cells.length);this.births=[];
+  step(){const next=new Uint8Array(this.cells.length);this.births=[];this.deaths=[];this.survivors=0;
    for(let y=0;y<this.h;y++)for(let x=0;x<this.w;x++){let n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(i||j)n+=this.cells[((y+j+this.h)%this.h)*this.w+(x+i+this.w)%this.w];
-    const k=y*this.w+x;next[k]=+(n===3||(this.cells[k]&&n===2));if(next[k]&&!this.cells[k])this.births.push(k);this.age[k]=next[k]?Math.min(65535,this.age[k]+1):0;
-   }this.cells=next;this.generation++;return this.births;
+    const k=y*this.w+x;next[k]=+!!((this.cells[k]?this.survivalMask:this.birthMask)&(1<<n));if(next[k]&&!this.cells[k])this.births.push(k);if(this.cells[k]&&!next[k])this.deaths.push(k);if(this.cells[k]&&next[k])this.survivors++;this.age[k]=next[k]?Math.min(65535,this.age[k]+1):0;
+   }this.cells=next;this.generation++;this.totalBirths+=this.births.length;this.totalDeaths+=this.deaths.length;return this.births;
   }
  }
  // Abstract feeding roles, not calibrated species. Caps protect smaller devices.
  const SPECIES={grazer:{level:1,speed:100,cap:120},browser:{level:1,speed:85,cap:80},hunter:{level:2,speed:125,cap:20},apex:{level:3,speed:112,cap:8}};
  class Flock {
   constructor(seed='flock',count=80,environment='meadow'){
-   this.w=960;this.h=600;this.rng=new RNG(seed);this.weights={separation:1.6,alignment:1,cohesion:.75};this.walls=[];this.food=[];this.zones=[];this.eaten=0;this.fed=0;this.time=0;this.births=0;this.losses=0;this.introduced=0;this.removed=0;this.growth=2;this.metabolism=1;this.reproduction=.6;this.ecology=false;this.foodClock=0;
+   this.w=960;this.h=600;this.rng=new RNG(seed);this.weights={separation:1.6,alignment:1,cohesion:.75};this.walls=[];this.food=[];this.zones=[];this.eaten=0;this.fed=0;this.time=0;this.births=0;this.losses=0;this.introduced=0;this.removed=0;this.growth=2;this.metabolism=1;this.reproduction=.6;this.ecology=false;this.foodClock=0;this.birthEnergy=105;this.maturity=8;this.foodGain=18;this.starved=0;this.predationDeaths=0;
    this.boids=Array.from({length:clamp(count,0,180)},(_,i)=>this.spawn(i%3===0?'browser':'grazer'));this.predators=Array.from({length:3},()=>this.spawn('hunter'));this.environment=environment;this.setEnvironment(environment);
   }
   spawn(species='grazer',x,y){const a=this.rng.next()*Math.PI*2;return{x:x??60+this.rng.next()*840,y:y??60+this.rng.next()*480,vx:Math.cos(a)*70,vy:Math.sin(a)*70,species,energy:65,age:0};}
@@ -52,7 +54,7 @@
     const refuge=this.zoneAt(b,'refuge');for(const p of this.predators){if(p.species!=='hunter')continue;const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<145&&d>.01){fx+=dx/d*(145-d)*4;fy+=dy/d*(145-d)*4;}}
     if(b.species==='browser'&&!refuge){const z=this.zones.find(z=>z.type==='refuge');if(z){fx+=(z.x-b.x)*.18;fy+=(z.y-b.y)*.18;}}
     let nearest=null,dist=180;for(const f of this.food){if(f.energy<=0||f.niche!==(b.species==='browser'?'cover':'ground'))continue;const d=Math.hypot(f.x-b.x,f.y-b.y);if(d<dist){dist=d;nearest=f;}}
-    if(nearest){fx+=(nearest.x-b.x)*1.1;fy+=(nearest.y-b.y)*1.1;if(dist<10){nearest.energy--;b.energy=Math.min(130,b.energy+18);this.fed++;}}
+    if(nearest){fx+=(nearest.x-b.x)*1.1;fy+=(nearest.y-b.y)*1.1;if(dist<10){nearest.energy--;b.energy=Math.min(130,b.energy+this.foodGain);this.fed++;}}
     const [ox,oy]=this.avoid(b),water=this.zoneAt(b,'water');this.move(b,fx+ox,fy+oy,dt,SPECIES[b.species].speed*(water&&b.species==='grazer'?.65:1));
    });this.food=this.food.filter(f=>f.energy>0);
    const captured=new Set();for(const p of this.predators){if(captured.has(p))continue;const apex=p.species==='apex',targets=apex?this.predators.filter(b=>b.species==='hunter'):this.boids;let target=null,distance=Infinity;
@@ -60,9 +62,9 @@
     let fx=target?(target.x-p.x)*.85:Math.cos(this.time)*20,fy=target?(target.y-p.y)*.85:Math.sin(this.time)*20;
     if(!apex)for(const a of this.predators.filter(b=>b.species==='apex')){const dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy);if(d>0&&d<130){fx+=dx/d*(130-d)*3;fy+=dy/d*(130-d)*3;}}
     const [ox,oy]=this.avoid(p);this.move(p,fx+ox,fy+oy,dt,SPECIES[p.species].speed*(this.zoneAt(p,'water')?.75:1));
-    if(target&&Math.hypot(p.x-target.x,p.y-target.y)<11){this.eaten++;p.energy=Math.min(140,p.energy+35);if(this.ecology){captured.add(target);this.losses++;}else Object.assign(target,this.spawn(target.species));}
+    if(target&&Math.hypot(p.x-target.x,p.y-target.y)<11){this.eaten++;p.energy=Math.min(140,p.energy+35);if(this.ecology){captured.add(target);this.losses++;this.predationDeaths++;}else Object.assign(target,this.spawn(target.species));}
    }
-   for(const key of ['boids','predators']){this[key]=this[key].filter(b=>!captured.has(b));if(!this.ecology)continue;const young=[];for(const b of this[key]){b.age+=dt;b.energy-=dt*this.metabolism*(SPECIES[b.species].level===1?1:1.5);if(b.energy>105&&b.age>8&&this.rng.next()<dt*this.reproduction*.08){if(this[key].length+young.length<(key==='boids'?180:28)&&this[key].filter(a=>a.species===b.species).length+young.filter(a=>a.species===b.species).length<SPECIES[b.species].cap){young.push(this.spawn(b.species,clamp(b.x+12,8,952),b.y));b.energy-=45;this.births++;}}}const before=this[key].length;this[key]=this[key].filter(b=>b.energy>0);this.losses+=before-this[key].length;this[key].push(...young);}
+   for(const key of ['boids','predators']){this[key]=this[key].filter(b=>!captured.has(b));if(!this.ecology)continue;const young=[];for(const b of this[key]){b.age+=dt;b.energy-=dt*this.metabolism*(SPECIES[b.species].level===1?1:1.5);if(b.energy>this.birthEnergy&&b.age>this.maturity&&this.rng.next()<dt*this.reproduction*.08){if(this[key].length+young.length<(key==='boids'?180:28)&&this[key].filter(a=>a.species===b.species).length+young.filter(a=>a.species===b.species).length<SPECIES[b.species].cap){young.push(this.spawn(b.species,clamp(b.x+12,8,952),b.y));b.energy-=45;this.births++;}}}const before=this[key].length;this[key]=this[key].filter(b=>b.energy>0);this.losses+=before-this[key].length;this.starved+=before-this[key].length;this[key].push(...young);}
   }
  }
  function dungeon(seed='lantern',kind='rooms',w=49,h=33){

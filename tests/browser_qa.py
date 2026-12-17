@@ -24,19 +24,19 @@ with sync_playwright() as p:
   page.locator('#glider').click();page.locator('#sound').click();page.locator('#step').click();page.wait_for_timeout(120)
   check(label+': gesture starts Web Audio and birth tones',page.evaluate('__audioCreated===1&&__tones>0'))
   page.locator('#sound').click();check(label+': mute state exposed',page.locator('#sound').get_attribute('aria-pressed')=='false')
-  page.locator('[data-lab="boids"]').click();page.locator('#play').click();page.locator('#canvas').scroll_into_view_if_needed();box=page.locator('#canvas').bounding_box();x=box['x']+box['width']*.45;y=box['y']+box['height']*.4
+  page.locator('[data-lab="boids"]').click();page.locator('#play').click();page.locator('[data-tool=wall]').click();page.locator('#canvas').scroll_into_view_if_needed();box=page.locator('#canvas').bounding_box();x=box['x']+box['width']*.45;y=box['y']+box['height']*.4
   if touch:page.touchscreen.tap(x,y)
   else:
    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+70,y+25,steps=10);page.mouse.up()
   page.wait_for_function("/[1-9]\\d* wall points/.test(document.querySelector('#metrics').textContent)")
   check(label+': pointer/touch draws walls',True)
-  page.locator('#flock-brush').select_option('food');page.locator('#canvas').scroll_into_view_if_needed();box=page.locator('#canvas').bounding_box()
+  page.locator('[data-tool=food]').click();page.locator('#canvas').scroll_into_view_if_needed();box=page.locator('#canvas').bounding_box()
   if touch:page.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
   else:page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
-  page.locator('[data-panel=boids] details summary').click();page.locator('#clear-walls').click();page.wait_for_function("document.querySelector('#metrics').textContent.includes('0 wall points')")
+  page.locator('[data-panel=boids] details summary').filter(has_text='Flocking weights').click();page.locator('#clear-walls').click();page.wait_for_function("document.querySelector('#metrics').textContent.includes('0 wall points')")
   check(label+': wall clear works',True)
   if touch:
-   page.locator('#flock-brush').select_option('pan');page.locator('#canvas').scroll_into_view_if_needed();box=page.locator('#canvas').bounding_box();cx=box['x']+box['width']/2;cy=box['y']+box['height']/2
+   page.locator('[data-tool=pan]').click();page.locator('#canvas').scroll_into_view_if_needed();box=page.locator('#canvas').bounding_box();cx=box['x']+box['width']/2;cy=box['y']+box['height']/2
    before_zoom=page.locator('#canvas').screenshot();cdp=context.new_cdp_session(page)
    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':cx-35,'y':cy,'id':1},{'x':cx+35,'y':cy,'id':2}]})
    cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':cx-80,'y':cy,'id':1},{'x':cx+80,'y':cy,'id':2}]})

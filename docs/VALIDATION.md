@@ -1,40 +1,23 @@
-# Validation and boundaries · v1.1
+# Validation and boundaries · v1.2
 
-The expanded app passed **11 pure-engine tests**, **48 baseline Chromium interaction checks** and **72 additional interaction checks** (120 browser checks total). The standalone HTML matches its source build. See [baseline results](browser-qa.json), [enhancement results](enhancement-qa.json) and the retained [v1.0 baseline](browser-qa-v1.0.json). These are local qualification results; public deployment is checked separately.
+The current expansion adds editable cellular rules, explicit population settings, a playable harmonic instrument, Mr E, colored legends, a visible Pan/brush palette and bounded CSV observation recording. Prior [v1.1 qualification](VALIDATION-v1.1.md) and its [runtime hashes](qualification-v1.1.json) remain separately retained.
 
-## Expansion checks
+## Current checks
 
-- Both map generators keep their geometry when encounters are disabled. Across eight seeds per generator, discoveries repeat, occupy distinct legal floor, avoid the exit and leave it reachable. Legal paths, visibility bounds, insufficient supplies and single-use choices have explicit controls.
-- Ecology contrasts distinguish ground/canopy feeding, browser refuge protection, hunter/herbivore and apex/hunter predation, finite removal versus respawn, starvation, food growth, reproduction, population caps and manual removals. Three habitats repeat exactly from the same seed over 120 steps; motion stays finite and in bounds.
-- The 2,744-point harmonic field is finite and bounded at its samples, repeats by seed, and changes under frequency and phase contrasts. Its field formula is an illustrative construction, not a claim about universal physics.
-- At 1280×960 desktop, 810×1080 tablet touch and 390×844 phone touch, actual UI checks exercise cell palettes without changing simulation state, food/animal/refuge brushes, habitat changes, management settings, tap-path walking, finger tracing, swipes, hold/release walking, separate panning, real seeded encounter choices, reading themes, harmonic tuning/rotation and gesture-enabled sound. The additional suite observes models through test-only constructor wrappers; it does not inject encounter fixtures or product debug interfaces.
-- The standalone continues to load worlds, ecology and harmonic controls after networking is disabled. Phone harmonic and tablet ecology screenshots were visually inspected.
+Fourteen pure-engine tests cover all nine neighbor counts for birth/survival, atomic rejection of invalid counts, known default Conway behavior, different presets, exact birth/survivor/death reconciliation and reset behavior, along with seeded maps, solver and ecological rules. Ecological contrasts exercise reproduction energy/maturity thresholds, feeding gain, starvation and predation loss accounting.
 
-## Current-run setup stop
+The current browser suites include the existing 48 baseline checks and 72 expansion checks, plus 88 lab checks across desktop, tablet and phone touch contexts. Lab checks use real Web Audio oscillators to observe three-voice drones, slider/root retuning while visual phase is paused, touch and computer-key hold/release, and Escape mute. They check matching legend colors, one active named palette tool, safe Pan by default, actual brush placement, editable complementary rules, focused help, shared rule links and downloaded CSV contents. CSVs retain the settings and measured values at observation time, rather than claiming a full-state replay.
 
-The first baseline browser invocation could not bind its local test origin inside the default command sandbox (`PermissionError: [Errno 1] Operation not permitted`). The same checked-in suite then passed with the command's authorized network capability. No browser or Site preview policy was changed. This was a test-origin setup stop, not an observed simulation failure.
+These are headless Chromium checks, not physical iPad/Safari qualification or human listening validation. Mitchell’s earlier report that sliding #5’s settings could be played musically motivated the dedicated instrument controls. No broader listening or device result is inferred from that report.
 
-## v1.0 qualification and retained stops
+The standalone document embeds Mr E, keys, engines and appearance without runtime requests. It is exercised over HTTP and then with networking disabled. Direct downloaded-file launch remains NOT_RUN here because of the earlier Cloud browser policy denial; that record is retained in v1.1.
 
+## First stops and separate corrections
 
-- Known Conway blinker/glider behavior, toroidal edges and cleared state.
-- Both seeded map generators over twelve seeds each: repeated bytes, different-seed contrasts, enclosed boundaries, all floor tiles connected, and a reachable exit.
-- WFC over twelve seeds with independent adjacency/boundary checks, a deliberately corrupted-grid negative control, exact RNG/decision rewind, injected contradiction and checkpoint recovery.
-- Bounded boid/food/wall counts and finite motion state.
-- Real controls at 1280×960 desktop, 810×1080 tablet-sized touch, and 390×844 phone-sized touch contexts. All four modes were entered. Checks include pointer/touch painting, two-finger pinch, wall clearing, WFC step/rewind/force/recovery, a completed solver, explorer controls, a completed maze, copied seed parameters, and horizontal overflow/JavaScript-error checks.
-- No AudioContext before a gesture; a user gesture creates it and cell births start oscillators; mute state is exposed. This is signal initialization, not human listening validation.
-- The standalone document loaded over a local HTTP origin, then continued to operate with networking disabled and without runtime subresource requests.
+- The initial new starvation fixture left edible food beside an animal whose energy had been forced below zero. Feeding occurs before starvation, so the animal recovered and the assertion failed. The fixture now removes food before asserting starvation; the product update order was unchanged.
+- Context help initially moved a single paragraph from above one control to another during pointer focus. A checkbox tap failed to take effect. Separate fixed help anchors and a fixed-height top hint stopped that movement. A follow-up baseline then exposed help being inserted inside a paired-button row, moving the Force contradiction button during its tap. Help now attaches after the whole button/seed group. These were interaction defects in the unshipped draft; the resulting checks passed after the separate layout corrections.
+- The first and follow-up browser diagnostics are retained under [diagnostics](diagnostics/v1.2-baseline-first.txt), including the [second baseline](diagnostics/v1.2-baseline-second.txt) and [initial rule-control stop](diagnostics/v1.2-lab-first.txt). They identify those observations, not a full archived pre-repair source revision.
 
-### Retained first stops and corrections
+## Limits
 
-The first complete browser probe generated a selector containing JavaScript negative zero (`-0.0,1`) instead of the direction pad’s `0,1`. The probe was corrected to normalize integer directions; the product direction pad was unchanged.
-
-Direct `file://` navigation was blocked by Cloud browser policy (`ERR_BLOCKED_BY_ADMINISTRATOR`). That file-opening check remains **NOT_RUN** here. An attempted same-page recovery then encountered the browser’s pending error-page navigation. The final probe uses a fresh permitted web origin and explicitly disables networking after load. No browser policy was changed or bypassed. These setup stops do not establish a defect in the exported file or establish direct-file compatibility.
-
-The solver Run path was adjusted to continue ordinary backtracking automatically instead of pausing on every solver contradiction. A deliberately injected conflict still pauses for explicit recovery. Pointer painting now waits for a tap or one-pointer stroke, allowing a two-pointer pinch to begin without planting an accidental cell or wall point.
-
-## What remains unestablished
-
-Physical iPad 9 hardware, iOS/Safari/WebKit behavior, real speaker/headphone output and all older browser versions were not tested here. The browser contexts emulate sizes and touch, not the complete device. Interactive flock motion is illustrative; no scientific ecological validation is claimed. Tested seeds do not prove every possible seed.
-
-GitHub Pages is configured for the root of main. Source CI and hosted runtime byte checks remain separate from local qualification. Direct `file://` launch, physical Safari/iPad 9 and human listening remain unestablished here.
+The ecological rates are illustrative, not fitted to real species. The standing-wave formula is a chosen dimensionless construction. Recorded settings and finite tests do not establish every possible composition, seed or device. No new handoff occurred; Imp is not an activity log for these changes.

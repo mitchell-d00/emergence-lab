@@ -36,3 +36,16 @@ test('harmonic field is finite, bounded and deterministic, with measured frequen
  const x=new Harmonics('wave'),y=new Harmonics('wave');a.equal(x.points.length,2744);for(const p of x.points){const v=x.field(p.x,p.y,p.z);a(Number.isFinite(v)&&Math.abs(v)<=1);a.equal(v,y.field(p.x,p.y,p.z));}
  const before=x.points.map(p=>x.field(p.x,p.y,p.z));x.ratios=[1,2,5];a.notDeepEqual(before,x.points.map(p=>x.field(p.x,p.y,p.z)));const tuned=x.field(.31,.27,.61);x.step(.1);a.notEqual(tuned,x.field(.31,.27,.61));a.equal(y.time,0);
 });
+
+test('editable cellular rules obey each of nine neighbor counts for birth and survival',()=>{
+ for(let n=0;n<=8;n++)for(const alive of [0,1])for(const allow of [false,true]){const m=new Life(7,7,'rules',0);m.clear();m.setRules(!alive&&allow?[n]:[],alive&&allow?[n]:[]);const neighbors=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];m.set(3,3,alive);for(const [x,y] of neighbors.slice(0,n))m.set(3+x,3+y,1);m.step();a.equal(m.cells[3*7+3],+allow,`${n} neighbors, alive=${alive}, allow=${allow}`);}
+ const m=new Life();a.equal(m.rule,'B3/S23');a.throws(()=>m.setRules([9],[2]),RangeError);a.equal(m.rule,'B3/S23');m.setRules([3,6],[2,3]);a.equal(m.rule,'B36/S23');
+});
+test('cell birth, survivor and death measurements reconcile and reset without erasing rules',()=>{
+ for(const [birth,survive] of [[[3],[2,3]],[[3,6],[2,3]],[[2],[]],[[],[]],[[0],[]]]){const m=new Life(18,12,'counts');m.setRules(birth,survive);let tb=0,td=0;for(let i=0;i<12;i++){const before=m.cells.reduce((a,b)=>a+b,0);m.step();const after=m.cells.reduce((a,b)=>a+b,0);a.equal(before+m.births.length-m.deaths.length,after);a.equal(m.survivors+m.births.length,after);a.equal(m.survivors+m.deaths.length,before);tb+=m.births.length;td+=m.deaths.length;a.equal(m.totalBirths,tb);a.equal(m.totalDeaths,td);}const rule=m.rule;m.clear();a.equal(m.totalDeaths,0);a.equal(m.totalBirths,0);a.equal(m.rule,rule);}
+});
+test('ecological birth threshold, maturity and food gain alter actual outcomes; losses reconcile by cause',()=>{
+ function eligible(threshold,age){const f=new Flock('gate',0);f.predators=[];f.ecology=true;f.growth=0;f.addAnimal('grazer',100,100);f.boids[0].age=10;f.boids[0].energy=110;f.birthEnergy=threshold;f.maturity=age;f.rng.next=()=>0;f.step(.01);return f;}
+ a.equal(eligible(120,8).births,0);a.equal(eligible(100,20).births,0);a.equal(eligible(100,8).births,1);
+ const f=new Flock('gain',0);f.predators=[];f.ecology=true;f.growth=0;f.metabolism=0;f.foodGain=7;f.addAnimal('grazer',100,100);f.boids[0].vx=f.boids[0].vy=0;const before=f.boids[0].energy;f.addFood(100,100);f.step(.001);a.equal(f.boids[0].energy,before+7);f.boids[0].energy=-1;f.food=[];f.step(.001);a.equal(f.starved,1);a.equal(f.losses,f.starved+f.predationDeaths);
+});
