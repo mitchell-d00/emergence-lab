@@ -1,8 +1,21 @@
-# Validation and boundaries · v1.0
+# Validation and boundaries · v1.1
 
-The local qualification exercised the actual browser app, not a video or mocked canvas. Seven Node engine checks and 48 Chromium UI checks passed. The standalone HTML matches its source build. The retained machine-readable result is [browser-qa.json](browser-qa.json).
+The expanded app passed **11 pure-engine tests**, **48 baseline Chromium interaction checks** and **72 additional interaction checks** (120 browser checks total). The standalone HTML matches its source build. See [baseline results](browser-qa.json), [enhancement results](enhancement-qa.json) and the retained [v1.0 baseline](browser-qa-v1.0.json). These are local qualification results; public deployment is checked separately.
 
-## What was checked
+## Expansion checks
+
+- Both map generators keep their geometry when encounters are disabled. Across eight seeds per generator, discoveries repeat, occupy distinct legal floor, avoid the exit and leave it reachable. Legal paths, visibility bounds, insufficient supplies and single-use choices have explicit controls.
+- Ecology contrasts distinguish ground/canopy feeding, browser refuge protection, hunter/herbivore and apex/hunter predation, finite removal versus respawn, starvation, food growth, reproduction, population caps and manual removals. Three habitats repeat exactly from the same seed over 120 steps; motion stays finite and in bounds.
+- The 2,744-point harmonic field is finite and bounded at its samples, repeats by seed, and changes under frequency and phase contrasts. Its field formula is an illustrative construction, not a claim about universal physics.
+- At 1280×960 desktop, 810×1080 tablet touch and 390×844 phone touch, actual UI checks exercise cell palettes without changing simulation state, food/animal/refuge brushes, habitat changes, management settings, tap-path walking, finger tracing, swipes, hold/release walking, separate panning, real seeded encounter choices, reading themes, harmonic tuning/rotation and gesture-enabled sound. The additional suite observes models through test-only constructor wrappers; it does not inject encounter fixtures or product debug interfaces.
+- The standalone continues to load worlds, ecology and harmonic controls after networking is disabled. Phone harmonic and tablet ecology screenshots were visually inspected.
+
+## Current-run setup stop
+
+The first baseline browser invocation could not bind its local test origin inside the default command sandbox (`PermissionError: [Errno 1] Operation not permitted`). The same checked-in suite then passed with the command's authorized network capability. No browser or Site preview policy was changed. This was a test-origin setup stop, not an observed simulation failure.
+
+## v1.0 qualification and retained stops
+
 
 - Known Conway blinker/glider behavior, toroidal edges and cleared state.
 - Both seeded map generators over twelve seeds each: repeated bytes, different-seed contrasts, enclosed boundaries, all floor tiles connected, and a reachable exit.
@@ -12,7 +25,7 @@ The local qualification exercised the actual browser app, not a video or mocked 
 - No AudioContext before a gesture; a user gesture creates it and cell births start oscillators; mute state is exposed. This is signal initialization, not human listening validation.
 - The standalone document loaded over a local HTTP origin, then continued to operate with networking disabled and without runtime subresource requests.
 
-## Retained first stops and corrections
+### Retained first stops and corrections
 
 The first complete browser probe generated a selector containing JavaScript negative zero (`-0.0,1`) instead of the direction pad’s `0,1`. The probe was corrected to normalize integer directions; the product direction pad was unchanged.
 
@@ -24,4 +37,4 @@ The solver Run path was adjusted to continue ordinary backtracking automatically
 
 Physical iPad 9 hardware, iOS/Safari/WebKit behavior, real speaker/headphone output and all older browser versions were not tested here. The browser contexts emulate sizes and touch, not the complete device. Interactive flock motion is illustrative; no scientific ecological validation is claimed. Tested seeds do not prove every possible seed.
 
-GitHub Pages publication is a separate owner action after the code push. The static app is arranged for **main → /(root)**. A local pass is not a deployed-site check.
+GitHub Pages is configured for the root of main. Source CI and hosted runtime byte checks remain separate from local qualification. Direct `file://` launch, physical Safari/iPad 9 and human listening remain unestablished here.

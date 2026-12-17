@@ -19,33 +19,50 @@
    }this.cells=next;this.generation++;return this.births;
   }
  }
+ // Abstract feeding roles, not calibrated species. Caps protect smaller devices.
+ const SPECIES={grazer:{level:1,speed:100,cap:120},browser:{level:1,speed:85,cap:80},hunter:{level:2,speed:125,cap:20},apex:{level:3,speed:112,cap:8}};
  class Flock {
-  constructor(seed='flock',count=80){this.w=960;this.h=600;this.rng=new RNG(seed);this.weights={separation:1.6,alignment:1,cohesion:.75};this.walls=[];this.food=[];this.eaten=0;this.fed=0;this.time=0;
-   this.boids=Array.from({length:count},()=>this.spawn());this.predators=Array.from({length:3},()=>this.spawn());
+  constructor(seed='flock',count=80,environment='meadow'){
+   this.w=960;this.h=600;this.rng=new RNG(seed);this.weights={separation:1.6,alignment:1,cohesion:.75};this.walls=[];this.food=[];this.zones=[];this.eaten=0;this.fed=0;this.time=0;this.births=0;this.losses=0;this.introduced=0;this.removed=0;this.growth=2;this.metabolism=1;this.reproduction=.6;this.ecology=false;this.foodClock=0;
+   this.boids=Array.from({length:clamp(count,0,180)},(_,i)=>this.spawn(i%3===0?'browser':'grazer'));this.predators=Array.from({length:3},()=>this.spawn('hunter'));this.environment=environment;this.setEnvironment(environment);
   }
-  spawn(){const a=this.rng.next()*Math.PI*2;return{x:60+this.rng.next()*840,y:60+this.rng.next()*480,vx:Math.cos(a)*70,vy:Math.sin(a)*70};}
+  spawn(species='grazer',x,y){const a=this.rng.next()*Math.PI*2;return{x:x??60+this.rng.next()*840,y:y??60+this.rng.next()*480,vx:Math.cos(a)*70,vy:Math.sin(a)*70,species,energy:65,age:0};}
+  addAnimal(species,x,y){if(!SPECIES[species])return false;const list=SPECIES[species].level===1?this.boids:this.predators,cap=list===this.boids?180:28;if(list.length>=cap||list.filter(b=>b.species===species).length>=SPECIES[species].cap)return false;list.push(this.spawn(species,clamp(x,10,950),clamp(y,10,590)));this.introduced++;return true;}
+  addZone(x,y,r=70,type='refuge'){if(this.zones.length<24)this.zones.push({x:clamp(x,r,960-r),y:clamp(y,r,600-r),r,type});}
+  setEnvironment(name){this.environment=['meadow','wetland','reef'].includes(name)?name:'meadow';this.zones=[];this.walls=[];
+   if(this.environment==='meadow'){this.addZone(240,200,90);this.addZone(720,400,85);}
+   if(this.environment==='wetland'){this.addZone(480,300,145,'water');this.addZone(280,220,85);this.addZone(690,380,95);for(let y=150;y<450;y+=35)this.addWall(470,y);}
+   if(this.environment==='reef'){for(const [x,y] of [[220,170],[720,400],[510,170]]){this.addZone(x,y,90);for(let a=0;a<5;a++)this.addWall(x-40+a*20,y+25);}}
+  }
+  zoneAt(b,type){return this.zones.find(z=>(!type||z.type===type)&&Math.hypot(z.x-b.x,z.y-b.y)<z.r);}
   addWall(x,y){x=clamp(x,32,this.w-32);y=clamp(y,32,this.h-32);if(this.walls.length<250&&!this.walls.some(w=>Math.hypot(w.x-x,w.y-y)<13))this.walls.push({x,y,r:16});}
-  addFood(x,y){if(this.food.length<60)this.food.push({x:clamp(x,10,this.w-10),y:clamp(y,10,this.h-10),energy:5});}
+  addFood(x,y,niche='ground'){if(this.food.length<60)this.food.push({x:clamp(x,10,this.w-10),y:clamp(y,10,this.h-10),energy:5,niche});}
+  growFood(){const cover=this.rng.next()<.5,z=cover?this.zones.find(z=>z.type==='refuge'):null;const a=this.rng.next()*Math.PI*2,r=this.rng.next()*(z?.r||0)*.8;this.addFood(z?z.x+Math.cos(a)*r:20+this.rng.next()*920,z?z.y+Math.sin(a)*r:20+this.rng.next()*560,cover?'cover':'ground');}
+  erase(x,y,r=40){this.walls=this.walls.filter(o=>Math.hypot(o.x-x,o.y-y)>r);this.food=this.food.filter(o=>Math.hypot(o.x-x,o.y-y)>r);this.zones=this.zones.filter(o=>Math.hypot(o.x-x,o.y-y)>r);for(const key of ['boids','predators']){const before=this[key].length;this[key]=this[key].filter(o=>Math.hypot(o.x-x,o.y-y)>r);this.removed+=before-this[key].length;}}
   move(b,ax,ay,dt,speed){b.vx+=clamp(ax,-350,350)*dt;b.vy+=clamp(ay,-350,350)*dt;let v=Math.hypot(b.vx,b.vy)||1;const target=clamp(v,speed*.45,speed);b.vx=b.vx/v*target;b.vy=b.vy/v*target;b.x+=b.vx*dt;b.y+=b.vy*dt;
    if(b.x<8||b.x>this.w-8){b.x=clamp(b.x,8,this.w-8);b.vx*=-1;}if(b.y<8||b.y>this.h-8){b.y=clamp(b.y,8,this.h-8);b.vy*=-1;}
    for(const o of this.walls){let dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy),limit=o.r+6;if(d<limit){if(d<.001){dx=1;dy=0;d=1;}const nx=dx/d,ny=dy/d;b.x=o.x+nx*limit;b.y=o.y+ny*limit;const dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;}}}
+   b.x=clamp(b.x,8,this.w-8);b.y=clamp(b.y,8,this.h-8);
   }
   avoid(b){let ax=0,ay=0;for(const o of this.walls){const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy);if(d<70&&d>.01){const f=500*(1-d/70);ax+=dx/d*f;ay+=dy/d*f;}}return[ax,ay];}
-  step(dt=1/60){dt=clamp(dt,.001,.04);this.time+=dt;const old=this.boids.map(b=>({...b}));
+  step(dt=1/60){dt=clamp(dt,.001,.04);this.time+=dt;this.foodClock+=dt*this.growth;while(this.foodClock>=1){this.foodClock--;if(this.ecology)this.growFood();}const old=this.boids.map(b=>({...b}));
    this.boids.forEach((b,index)=>{let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,n=0;
-    for(let i=0;i<old.length;i++){if(i===index)continue;const o=old[i],dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy);if(d<90){n++;ax+=o.vx;ay+=o.vy;cx+=o.x;cy+=o.y;if(d<30&&d>.01){sx+=dx/(d*d)*160;sy+=dy/(d*d)*160;}}}
-    let fx=sx*this.weights.separation,fy=sy*this.weights.separation;
-    if(n){fx+=(ax/n-b.vx)*this.weights.alignment+(cx/n-b.x)*this.weights.cohesion;fy+=(ay/n-b.vy)*this.weights.alignment+(cy/n-b.y)*this.weights.cohesion;}
-    for(const p of this.predators){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<145&&d>.01){fx+=dx/d*(145-d)*4;fy+=dy/d*(145-d)*4;}}
-    let nearest=null,dist=180;for(const f of this.food){const d=Math.hypot(f.x-b.x,f.y-b.y);if(d<dist){dist=d;nearest=f;}}
-    if(nearest){fx+=(nearest.x-b.x)*1.1;fy+=(nearest.y-b.y)*1.1;if(dist<10&&nearest.energy>0){nearest.energy--;this.fed++;}}
-    const [ox,oy]=this.avoid(b);this.move(b,fx+ox,fy+oy,dt,105);
-   });
-   this.food=this.food.filter(f=>f.energy>0);
-   for(const p of this.predators){let target=this.boids[0],distance=Infinity;for(const b of this.boids){const d=Math.hypot(p.x-b.x,p.y-b.y);if(d<distance){distance=d;target=b;}}
-    const [ox,oy]=this.avoid(p);this.move(p,(target.x-p.x)*.85+ox,(target.y-p.y)*.85+oy,dt,125);
-    if(distance<11){const replacement=this.spawn();Object.assign(target,replacement);this.eaten++;}
+    for(let i=0;i<old.length;i++){if(i===index||old[i].species!==b.species)continue;const o=old[i],dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy);if(d<90){n++;ax+=o.vx;ay+=o.vy;cx+=o.x;cy+=o.y;if(d<30&&d>.01){sx+=dx/(d*d)*160;sy+=dy/(d*d)*160;}}}
+    let fx=sx*this.weights.separation,fy=sy*this.weights.separation;if(n){fx+=(ax/n-b.vx)*this.weights.alignment+(cx/n-b.x)*this.weights.cohesion;fy+=(ay/n-b.vy)*this.weights.alignment+(cy/n-b.y)*this.weights.cohesion;}
+    const refuge=this.zoneAt(b,'refuge');for(const p of this.predators){if(p.species!=='hunter')continue;const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<145&&d>.01){fx+=dx/d*(145-d)*4;fy+=dy/d*(145-d)*4;}}
+    if(b.species==='browser'&&!refuge){const z=this.zones.find(z=>z.type==='refuge');if(z){fx+=(z.x-b.x)*.18;fy+=(z.y-b.y)*.18;}}
+    let nearest=null,dist=180;for(const f of this.food){if(f.energy<=0||f.niche!==(b.species==='browser'?'cover':'ground'))continue;const d=Math.hypot(f.x-b.x,f.y-b.y);if(d<dist){dist=d;nearest=f;}}
+    if(nearest){fx+=(nearest.x-b.x)*1.1;fy+=(nearest.y-b.y)*1.1;if(dist<10){nearest.energy--;b.energy=Math.min(130,b.energy+18);this.fed++;}}
+    const [ox,oy]=this.avoid(b),water=this.zoneAt(b,'water');this.move(b,fx+ox,fy+oy,dt,SPECIES[b.species].speed*(water&&b.species==='grazer'?.65:1));
+   });this.food=this.food.filter(f=>f.energy>0);
+   const captured=new Set();for(const p of this.predators){if(captured.has(p))continue;const apex=p.species==='apex',targets=apex?this.predators.filter(b=>b.species==='hunter'):this.boids;let target=null,distance=Infinity;
+    for(const b of targets){if(captured.has(b)||(!apex&&this.zoneAt(b,'refuge')&&b.species==='browser'))continue;const d=Math.hypot(p.x-b.x,p.y-b.y);if(d<distance){distance=d;target=b;}}
+    let fx=target?(target.x-p.x)*.85:Math.cos(this.time)*20,fy=target?(target.y-p.y)*.85:Math.sin(this.time)*20;
+    if(!apex)for(const a of this.predators.filter(b=>b.species==='apex')){const dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy);if(d>0&&d<130){fx+=dx/d*(130-d)*3;fy+=dy/d*(130-d)*3;}}
+    const [ox,oy]=this.avoid(p);this.move(p,fx+ox,fy+oy,dt,SPECIES[p.species].speed*(this.zoneAt(p,'water')?.75:1));
+    if(target&&Math.hypot(p.x-target.x,p.y-target.y)<11){this.eaten++;p.energy=Math.min(140,p.energy+35);if(this.ecology){captured.add(target);this.losses++;}else Object.assign(target,this.spawn(target.species));}
    }
+   for(const key of ['boids','predators']){this[key]=this[key].filter(b=>!captured.has(b));if(!this.ecology)continue;const young=[];for(const b of this[key]){b.age+=dt;b.energy-=dt*this.metabolism*(SPECIES[b.species].level===1?1:1.5);if(b.energy>105&&b.age>8&&this.rng.next()<dt*this.reproduction*.08){if(this[key].length+young.length<(key==='boids'?180:28)&&this[key].filter(a=>a.species===b.species).length+young.filter(a=>a.species===b.species).length<SPECIES[b.species].cap){young.push(this.spawn(b.species,clamp(b.x+12,8,952),b.y));b.energy-=45;this.births++;}}}const before=this[key].length;this[key]=this[key].filter(b=>b.energy>0);this.losses+=before-this[key].length;this[key].push(...young);}
   }
  }
  function dungeon(seed='lantern',kind='rooms',w=49,h=33){
@@ -62,6 +79,26 @@
   const distance=new Int32Array(w*h).fill(-1),queue=[start.y*w+start.x];distance[queue[0]]=0;let far=queue[0];
   for(let q=0;q<queue.length;q++){const k=queue[q],x=k%w,y=Math.floor(k/w);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,n=b*w+a;if(a>=0&&b>=0&&a<w&&b<h&&cells[n]&&distance[n]<0){distance[n]=distance[k]+1;queue.push(n);if(distance[n]>distance[far])far=n;}}}
   return{w,h,cells,start,goal:{x:far%w,y:Math.floor(far/w)},distance};
+ }
+ // Two separable standing waves sampled in a cube. Dimensionless, illustrative field.
+ class Harmonics {
+  constructor(seed='harmonics',resolution=14){this.phase=new RNG(seed).next()*Math.PI*2;this.time=0;this.ratios=[2,3,4];this.points=[];for(let x=0;x<resolution;x++)for(let y=0;y<resolution;y++)for(let z=0;z<resolution;z++)this.points.push({x:x/(resolution-1)*2-1,y:y/(resolution-1)*2-1,z:z/(resolution-1)*2-1});}
+  field(x,y,z){const [a,b,c]=this.ratios,t=this.time+this.phase;return(Math.cos(Math.PI*a*x)*Math.sin(Math.PI*b*y)*Math.cos(Math.PI*c*z)*Math.cos(t)+Math.sin(Math.PI*b*x)*Math.cos(Math.PI*c*y)*Math.sin(Math.PI*a*z)*Math.cos(t*1.5))/2;}
+  step(dt=1/60){this.time+=clamp(dt,0,.1);}
+ }
+ // Exploration adds a separate seeded encounter layer; map geometry stays unchanged.
+ class World {
+  constructor(seed='lantern',kind='rooms',encounters=true){Object.assign(this,dungeon(seed,kind));this.kind=kind;this.player={...this.start};this.seen=new Uint8Array(this.w*this.h);this.trail=new Uint8Array(this.w*this.h);this.moves=0;this.relics=0;this.supplies=3;this.encounters=[];this.pending=null;this.message='Find the exit; discoveries are optional.';
+   const rng=new RNG(seed+'|'+kind+'|encounters-v1'),floor=rng.shuffle([...this.cells.keys()].filter(i=>this.cells[i]&&this.distance[i]>3&&i!==this.goal.y*this.w+this.goal.x));
+   if(encounters)floor.slice(0,16).forEach((i,n)=>this.encounters.push({x:i%this.w,y:Math.floor(i/this.w),kind:['relic','spring','traveler','thicket'][n%4],done:false}));this.reveal();
+  }
+  reveal(){this.trail[this.player.y*this.w+this.player.x]=1;for(let y=Math.max(0,this.player.y-6);y<=Math.min(this.h-1,this.player.y+6);y++)for(let x=Math.max(0,this.player.x-6);x<=Math.min(this.w-1,this.player.x+6);x++)if(Math.hypot(x-this.player.x,y-this.player.y)<7)this.seen[y*this.w+x]=1;}
+  move(dx,dy){if(Math.abs(dx)+Math.abs(dy)!==1)return false;const x=this.player.x+dx,y=this.player.y+dy;if(x<0||y<0||x>=this.w||y>=this.h||!this.cells[y*this.w+x])return false;this.pending=null;this.player={x,y};this.moves++;this.reveal();this.pending=this.encounters.find(e=>!e.done&&e.x===x&&e.y===y)||null;
+   this.message=this.won?'Exit found. Keep exploring or generate another world.':this.pending?{relic:'A buried relic glints in the dust.',spring:'A spring offers fresh supplies.',traveler:'A traveler will trade one supply for a relic.',thicket:'A dense thicket hides a relic. Searching costs one supply.'}[this.pending.kind]:'Exploring. Tap a visible floor tile or follow a corridor.';return true;
+  }
+  get won(){return this.player.x===this.goal.x&&this.player.y===this.goal.y;}
+  resolve(accept=true){const e=this.pending;if(!e)return false;if(!accept){this.message='You leave the discovery for later.';this.pending=null;return true;}if(['traveler','thicket'].includes(e.kind)&&this.supplies<1){this.message='You need a supply. Find a spring, or walk away; the exit is always open.';return false;}if(e.kind==='spring')this.supplies=Math.min(20,this.supplies+2);else{this.relics++;if(e.kind!=='relic')this.supplies--;}e.done=true;this.pending=null;this.message=e.kind==='spring'?'Refilled two supplies (up to 20).':'Relic collected. Discoveries never lock the exit.';return true;}
+  pathTo(x,y,visibleOnly=true){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=this.w||y>=this.h)return[];const target=y*this.w+x,start=this.player.y*this.w+this.player.x;if(!this.cells[target]||(visibleOnly&&!this.seen[target]))return[];const prev=new Int32Array(this.cells.length).fill(-1),queue=[start];prev[start]=start;for(let q=0;q<queue.length&&prev[target]<0;q++){const i=queue[q],xx=i%this.w,yy=Math.floor(i/this.w);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=xx+dx,b=yy+dy,n=b*this.w+a;if(a<0||b<0||a>=this.w||b>=this.h||!this.cells[n]||prev[n]>=0||(visibleOnly&&!this.seen[n]))continue;prev[n]=i;queue.push(n);}}if(prev[target]<0)return[];const path=[];for(let n=target;n!==start;n=prev[n])path.push({x:n%this.w,y:Math.floor(n/this.w)});return path.reverse();}
  }
  // Tile bits N=1 E=2 S=4 W=8; adjacent ports must match, outer edges close.
  const TILES=[0,5,10,3,6,12,9,15,1,2,4,8],DIRS=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];
@@ -88,5 +125,5 @@
   }
   force(index=0){if(this.injected)return;this.remember();const checkpoint=this.capture();const x=clamp(index%this.w,0,this.w-2),y=clamp(Math.floor(index/this.w),0,this.h-1),k=y*this.w+x;this.domains[k]=1<<TILES.indexOf(2);this.domains[k+1]=1<<TILES.indexOf(0);this.injected=checkpoint;this.contradiction=!this.propagate();this.note='Injected conflict: an east-open tile meets a west-closed tile. Recover releases this pair.';}
  }
- return{RNG,Life,Flock,dungeon,WFC,TILES,options,clamp};
+ return{RNG,Life,Flock,SPECIES,dungeon,World,Harmonics,WFC,TILES,options,clamp};
 });

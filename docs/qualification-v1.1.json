@@ -1,0 +1,13 @@
+{
+  "baseline_checks": 48,
+  "enhancement_checks": 72,
+  "engine_tests": 11,
+  "runtime_sha256": {
+    "index.html": "eab57e18e6ce739038226d6918db0e9a020cb62fa50192b9b36db43f1eaa1e60",
+    "engine.js": "fb3ca06d09b0fb2b8cd53c05379d50a689827eccb7c2e1a7d63ad27206058421",
+    "app.js": "0b481757ad99a7204f47b401e49f0a1270a4b5550a1eb0ffe62b3d7f2f44c071",
+    "style.css": "73a560c6a359fcef56e8324b9b52441ab6dd9d7e9b741ce76d063fe720579184",
+    "standalone.html": "40e6104284c0aa192132c148a3a4f7178467b4113c8a494f8a69ba38b3425278"
+  },
+  "scope": "Local Chromium desktop and emulated touch; physical iPad/Safari and human listening untested."
+}
