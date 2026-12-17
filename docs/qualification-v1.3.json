@@ -1,0 +1,26 @@
+{
+  "qualified_at": "2026-12-17T18:33:55.531531+00:00",
+  "version": "1.3",
+  "engine_tests": 14,
+  "browser_checks": {
+    "baseline": 48,
+    "lab": 88,
+    "instrument_panel": 62
+  },
+  "browser_total": 198,
+  "runtime_sha256": {
+    "index.html": "8135ff1d6a7fb29f0fcdb1c199431534b2219a7a809ffbc8dbfda6dfe236330f",
+    "engine.js": "ab77f2f26ce0acaebd0ac6df12dcb91680e947d267f586ca16a713061b1ca08e",
+    "guide.js": "3f9b805dda42f817e4107912a19a259e6d158c40b64438d38ba2f003a35c5593",
+    "app.js": "3ba60705a5b8ae4769c8b1b6da68ad69cf2d6e1a718164a4217f3b7907278746",
+    "style.css": "cf43ae4c219eb815e4b6c75c135c1df4d5d1a52b58de4e18d124a58e35140889",
+    "standalone.html": "bb2e2a079bb5153a3f12798493f6335fa7fa14f6143af48a9932761a9c33ee07"
+  },
+  "test_source_sha256": {
+    "tests/engine.test.cjs": "c19c53e0dca3ae05b4e63ed8bb511a04aaaf820fafcd6a67f5959c585f9d4961",
+    "tests/browser_qa.py": "897c28f6276afafbb0e3d06568d33823caf94bdda32f286104f789d06f617f76",
+    "tests/lab_qa.py": "3300ae01f8953dad6d1b74d11e891e669b02269dacb6d5bff31370b00f78fc04",
+    "tests/instrument_panel_qa.py": "1a8655844bb8339e90d7e1befedfb874d319bed48eb8767c1557abd6a0eb660e"
+  },
+  "scope": "Local Chromium desktop and emulated tablet/phone touch, real audio nodes and offline standalone; not new physical-device or listening qualification."
+}

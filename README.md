@@ -2,7 +2,7 @@
 
 **Make music with cells, manage a tiny ecosystem, explore seeded worlds and shape patterns in 3D.**
 
-[Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
+[Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Play the harmonic instrument](https://mitchell-d00.github.io/emergence-lab/?view=instrument) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
 
 Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required.
 
@@ -92,3 +92,13 @@ Finite ecology also exposes birth-energy threshold, maturity age and energy per 
 Capture observation rows or record once per visible-page second, up to 2,000 rows, then download CSV. Each row contains seed, module, current settings and measured state. It can include changing settings, paused states, multiple modules and resets; this is an observation log, not a complete replay or automatic controlled study. CSV seeds are escaped against spreadsheet formula interpretation. Rows stay local and are lost when the page is closed/reloaded unless downloaded.
 
 Shared Life links include the B/S rule. Harmonic links include ratios, musical root/octave and instrument mode. View orientation, edits, sound permission, inventory and live state are not serialized. `guide.js` shares the exact role, food and encounter colors between rendering and the legends.
+
+## A separate playable instrument · v1.3
+
+The harmonic instrument now has its own always-visible performance panel, outside **Experiment controls**. Closing laboratory settings leaves the sound button, touch keys, harmonic faders, root/octave/glide, volume and emergency mute accessible. It sits beside the sculpture on larger screens and below it on phones.
+
+[Open the direct play view](https://mitchell-d00.github.io/emergence-lab/?view=instrument) for the sculpture and instrument without the lab navigation, recorder or advanced settings. Opening play view or returning to the full lab carries the current ratios, musical root/octave, instrument mode and seed. Sound permission, live phase and held notes are not carried over: each navigation starts silent. The single-file edition supports the same `?view=instrument` route.
+
+Mr E’s inline **play tips** are opt-in on the performance panel, so touching controls does not fill the playing surface with explanations. The lab’s written guide remains available separately. Instrument and lab sound/volume controls share one audio engine and stay synchronized.
+
+Run `python tests/instrument_panel_qa.py` for the separate-panel, direct-view, touch-audio and offline checks. These use Chromium emulation, not physical iPad/Safari qualification or a new listening result.
