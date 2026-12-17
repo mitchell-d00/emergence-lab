@@ -118,3 +118,7 @@ Pin edits rebuild possibilities from the same seed and current pins. Contradicto
 The flock palette now repeats its canvas/legend symbols beside the names, retaining the colors on a dark swatch even when active. Run `python tests/world_tiles_qa.py` for the world and tile workflows. Release assets have a `v=1.4` URL suffix; the offline builder embeds them without runtime fetches.
 
 Each cached experiment keeps its own actual seed; returning to it restores that seed in the input. Tile recipes export the board’s seed, so work in another module cannot silently relabel its source.
+
+### Collapsed-settings layout · v1.4.1
+
+Closing Experiment controls releases the settings column, expands the play area and moves the compact reopen bar above it. Opening it restores the usual layout. Resizing preserves the viewed location and world following without regenerating the experiment or clearing progress. The separate harmonic instrument remains visible in both layouts.
