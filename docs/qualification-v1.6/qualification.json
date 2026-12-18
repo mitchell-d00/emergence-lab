@@ -1,0 +1,82 @@
+{
+  "version": "1.6",
+  "observed_at": "2026-12-18T18:47:52.712137+00:00",
+  "status": "local_candidate_qualified_not_deployed",
+  "checks": 634,
+  "browser_suites": [
+    {
+      "suite": "browser_qa.py",
+      "status": "passed",
+      "checks": 48,
+      "report": "qa-output/browser-qa.json",
+      "report_sha256": "cd9ef2e96295e395256b1c31627495ac108c214c20a5e2064891a17ca5959abd",
+      "test_sha256": "897c28f6276afafbb0e3d06568d33823caf94bdda32f286104f789d06f617f76"
+    },
+    {
+      "suite": "enhancement_qa.py",
+      "status": "passed",
+      "checks": 72,
+      "report": "qa-output/enhancement-qa.json",
+      "report_sha256": "db0ee4208212171d0b61fed28ea36877b47a46ac671cb21b40387b79b2824802",
+      "test_sha256": "da33f67b71987be38d7062c6e4bf53db8681e29e55f754a3531d8f8a8b3cd642"
+    },
+    {
+      "suite": "lab_qa.py",
+      "status": "passed",
+      "checks": 88,
+      "report": "qa-output/lab-qa.json",
+      "report_sha256": "4606784ef131fb2c1b6e829c229597c3a0af58211d72cef8204d099a86159b50",
+      "test_sha256": "3300ae01f8953dad6d1b74d11e891e669b02269dacb6d5bff31370b00f78fc04"
+    },
+    {
+      "suite": "instrument_panel_qa.py",
+      "status": "passed",
+      "checks": 62,
+      "report": "qa-output/instrument-panel-qa.json",
+      "report_sha256": "8ceb251e51b27012c81ac7c770c9fc842de2493ff45af55f2b180306250fd66a",
+      "test_sha256": "1a8655844bb8339e90d7e1befedfb874d319bed48eb8767c1557abd6a0eb660e"
+    },
+    {
+      "suite": "world_tiles_qa.py",
+      "status": "passed",
+      "checks": 86,
+      "report": "qa-output/world-tiles-qa.json",
+      "report_sha256": "b74edae8b400dd256a09a51b2f92cda3b9a75132b7df31707444dfadb4922ea5",
+      "test_sha256": "dd1443fdcf1da88e3ec7e4fd458d3b0bb880bf0474bf4111fc2d69a70e2a1f5c"
+    },
+    {
+      "suite": "discovery_qa.py",
+      "status": "passed",
+      "checks": 136,
+      "report": "qa-output/discovery-qa.json",
+      "report_sha256": "3ea48d683de2284c4f2ae3df25d860e1d9f6f34c937a15c8a70abe914b04e9e1",
+      "test_sha256": "9c20a876b94778a0637c0b2d34727db600fde7275057528f941d2b7aba49f749"
+    },
+    {
+      "suite": "performance_api_qa.py",
+      "status": "passed",
+      "checks": 142,
+      "report": "qa-output/performance-api-qa.json",
+      "report_sha256": "4bf36e7b31493a0466d3cf7c91250664caeed2ab7425726179fb94fd23723594",
+      "test_sha256": "bf50252cbdbc68b51f9ef39048ffe968a82be6af961e722379d5716406226e8e"
+    }
+  ],
+  "other_checks": [
+    "node --test tests/engine.test.cjs tests/fieldkit.test.cjs",
+    "node --check app.js",
+    "python build.py --check",
+    "git diff --check"
+  ],
+  "scope": "Chromium desktop/tablet/phone touch emulation, real Web Audio oscillators and offline single-file tests. Not physical iPad/Safari or human listening qualification.",
+  "source_sha256": {
+    "index.html": "8ecca65c02c7a8d2d892324f9f31b214509c253ff7cdeb500ccf29cde6446039",
+    "style.css": "b634f09a4cea5775c62fdc28d94c737c4d039c130846c0c05a7d778247f0af76",
+    "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
+    "guide.js": "39f65e9024f9b898f6a18e5113bf7fead6da7087d35739da4431392dbd6c060a",
+    "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
+    "app.js": "cd07b0a120437033376724f4a7962853c8e3c1de6d8d3a3a624d5ba0c0c65946",
+    "standalone.html": "b972768f8669e4305f7c8cfffe224eba759a3d1894b83ec5b89321a009ca7307",
+    "tests/performance_api_qa.py": "bf50252cbdbc68b51f9ef39048ffe968a82be6af961e722379d5716406226e8e"
+  },
+  "documentation_adjustment": "After the seven local suites, the API guide anchor was changed to GitHub rendered Markdown. Runtime JS/CSS and tests are unchanged. Single-file regeneration and the hosted interaction run separately validate the final HTML."
+}

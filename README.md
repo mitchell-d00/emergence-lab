@@ -2,7 +2,7 @@
 
 **Make music with cells, manage a tiny ecosystem, explore seeded worlds and shape patterns in 3D.**
 
-[Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Play the harmonic instrument](https://mitchell-d00.github.io/emergence-lab/?view=instrument) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
+[Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Play the harmonic instrument](https://mitchell-d00.github.io/emergence-lab/?view=instrument) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [JavaScript API](docs/JAVASCRIPT_API.md) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
 
 Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required. Try an optional mini discovery, open a reproducible recipe, save a complete active experiment, or compare two frozen copies with one declared change.
 
@@ -174,3 +174,18 @@ The exit remains reachable without completing encounters. New `world-1.5` saves 
 ### Mining Mitchell’s GitHub
 
 All 56 owned repositories were catalogued at pinned revisions. Focused implementation reading covered 14 applications/frameworks. [Source map and adaptations](docs/REPOSITORY_MINING.md) · [complete repository index](docs/repository-mining.json). This records the actual review scope; it does not claim that every source file or external test suite was reviewed or executed.
+
+
+## Art, touch and programmable experiments · v1.6
+
+The harmonic keyboard is now a continuous piano with raised black keys, note names and computer-key hints. Slide a finger between notes for immediate glissando; each finger owns its own chord, so another finger can keep holding. Up to four held notes use three harmonic voices each, with brief release tails. Repeated slides retune the same oscillators instead of accumulating audio nodes. Lift, pointer cancellation, leaving the keyboard, changing modules, hiding the page and Escape release notes. Stop all sound disables sound until explicitly enabled again.
+
+**Enlarge keys** opens a portable full-window keyboard with its own stop button, colors and voice control. Restore or Escape returns to the instrument. The tablet layout stacks the sculpture and instrument to give the keyboard more width. Classic, Prism and Midnight key colors retain note labels and pressed-state contrast. On narrow phones, enlarge and landscape orientation give wider key targets. The Web Audio context requests interactive latency; device/browser latency still varies.
+
+Soft sine, Warm triangle, Glass bell and Mellow reed are synthesized timbres, available to the instrument and cellular birth sounds. Bell and reed use fixed periodic-wave spectra, rather than sampled acoustic instruments. The live key readout shows note names and frequency **targets** derived from the musical root and harmonic ratios; it is not a microphone measurement or an acoustic calibration.
+
+Cellular music adds Orchid and Citrus palettes and a visible Plant / Erase / Glider / Blinker / Ring brush palette. Fine, broad and bold pens span 1, 3 or 5 cells. Pattern stamps rotate and add to the existing grid; they clip at its edges. Repeated stamps are spaced along a drag. Stamping does not clear the garden, change the B/S rule or count as a simulated birth/death. The named shapes' later behavior depends on the chosen rule. Rose Quartz and Arctic colors also join the harmonic sculpture.
+
+An AI with browser execution tools can use **`window.EmergenceLab`** to discover settings, create seeded experiments, load portable checkpoints, advance exact steps, inspect measurements and run reproducible A/B contrasts. New experiments use the same five models and files as the touch UI. [API guide and examples](docs/JAVASCRIPT_API.md). Everything remains browser-local, including the offline edition.
+
+Run `python tests/performance_api_qa.py` for real pointer sliding, multi-touch voice ownership, cancellation/mute, pattern brushes and the API. The checks use Chromium touch emulation and actual Web Audio oscillators; they do not establish physical iPad/Safari performance or human listening quality.
