@@ -69,13 +69,14 @@
   ],
   "scope": "Chromium desktop/tablet/phone touch emulation, real Web Audio oscillators and offline single-file tests. Not physical iPad/Safari or human listening qualification.",
   "source_sha256": {
-    "index.html": "f8df16a697857b8da65b0430cd93492c8dfc6697528132b1aa71ca6dc7213564",
+    "index.html": "8ecca65c02c7a8d2d892324f9f31b214509c253ff7cdeb500ccf29cde6446039",
     "style.css": "b634f09a4cea5775c62fdc28d94c737c4d039c130846c0c05a7d778247f0af76",
     "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
     "guide.js": "39f65e9024f9b898f6a18e5113bf7fead6da7087d35739da4431392dbd6c060a",
     "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
     "app.js": "cd07b0a120437033376724f4a7962853c8e3c1de6d8d3a3a624d5ba0c0c65946",
-    "standalone.html": "6588d106d1d97f60753ecc5c965239a24d5c7be35420f9fb0a33cc98d0a147d6",
+    "standalone.html": "b972768f8669e4305f7c8cfffe224eba759a3d1894b83ec5b89321a009ca7307",
     "tests/performance_api_qa.py": "bf50252cbdbc68b51f9ef39048ffe968a82be6af961e722379d5716406226e8e"
-  }
+  },
+  "documentation_adjustment": "After the seven local suites, the API guide anchor was changed to GitHub rendered Markdown. Runtime JS/CSS and tests are unchanged. Single-file regeneration and the hosted interaction run separately validate the final HTML."
 }
