@@ -1,0 +1,107 @@
+{
+  "schema": "emergence-practice-v1",
+  "kind": "song",
+  "mode": "listen",
+  "scoreId": "two-notes",
+  "title": "Two-note trail",
+  "bpm": 240,
+  "completed": true,
+  "targets": 8,
+  "hits": null,
+  "missed": null,
+  "extraAttempts": 0,
+  "audioOmissions": 0,
+  "answers": {},
+  "inputs": [],
+  "scheduled": [
+    {
+      "index": 0,
+      "at": 0,
+      "targetsHz": [
+        231,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 1,
+      "at": 0.25,
+      "targetsHz": [
+        259.28873315946515,
+        370.4124759420931,
+        493.8833012561241
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 2,
+      "at": 0.5,
+      "targetsHz": [
+        231,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 3,
+      "at": 0.75,
+      "targetsHz": [
+        259.28873315946515,
+        370.4124759420931,
+        493.8833012561241
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 4,
+      "at": 1,
+      "targetsHz": [
+        231,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 5,
+      "at": 1.25,
+      "targetsHz": [
+        231,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 6,
+      "at": 1.5,
+      "targetsHz": [
+        259.28873315946515,
+        370.4124759420931,
+        493.8833012561241
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 7,
+      "at": 1.75,
+      "targetsHz": [
+        231,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    }
+  ],
+  "scope": "Browser audio-clock timing and relative key matching. Device/input/audio-output latency is not calibrated. Demo is not a scored performance."
+}

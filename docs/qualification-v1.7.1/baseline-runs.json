@@ -1,0 +1,86 @@
+[
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/engine.test.cjs",
+      "tests/fieldkit.test.cjs",
+      "tests/music.test.cjs",
+      "tests/lessons.test.cjs"
+    ],
+    "exit_code": 0,
+    "seconds": 1.08
+  },
+  {
+    "command": [
+      "python",
+      "tests/browser_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 13.86
+  },
+  {
+    "command": [
+      "python",
+      "tests/enhancement_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 29.78
+  },
+  {
+    "command": [
+      "python",
+      "tests/lab_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 22.57
+  },
+  {
+    "command": [
+      "python",
+      "tests/instrument_panel_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 15.91
+  },
+  {
+    "command": [
+      "python",
+      "tests/world_tiles_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 19.98
+  },
+  {
+    "command": [
+      "python",
+      "tests/discovery_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 28.63
+  },
+  {
+    "command": [
+      "python",
+      "tests/performance_api_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 26.67
+  },
+  {
+    "command": [
+      "python",
+      "tests/tone_studio_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 39.79
+  },
+  {
+    "command": [
+      "python",
+      "tests/music_games_qa.py"
+    ],
+    "exit_code": 0,
+    "seconds": 70.25
+  }
+]

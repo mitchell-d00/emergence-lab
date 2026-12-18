@@ -31,6 +31,8 @@ jobs:
       - run: python tests/discovery_qa.py
       - run: python tests/tone_studio_qa.py
       - run: python tests/music_games_qa.py
+      - run: python tests/usability_qa.py
+      - run: python tests/purr_voice_qa.py
       - run: python tests/performance_api_qa.py
       - uses: actions/upload-artifact@v4
         if: always()

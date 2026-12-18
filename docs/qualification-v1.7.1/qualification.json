@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-12-18T22:46:03.188248+00:00",
+  "browserChecks": {
+    "browser": 48,
+    "enhancement": 72,
+    "lab": 88,
+    "instrument_panel": 62,
+    "world_tiles": 86,
+    "discovery": 136,
+    "performance_api": 142,
+    "tone_studio": 79,
+    "music_games": 58,
+    "usability": 27,
+    "purr_voice": 8
+  },
+  "totalBrowserChecks": 806,
+  "nodeFiles": [
+    "engine.test.cjs",
+    "fieldkit.test.cjs",
+    "music.test.cjs",
+    "lessons.test.cjs"
+  ],
+  "sourceHashes": "source-hashes.json",
+  "deployment": "separate live readback required",
+  "scope": "AI-operated live walkthrough and automated Chromium/touch/audio checks; not a physical iPad/Safari or human listening study."
+}

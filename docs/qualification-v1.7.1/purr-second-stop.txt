@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/emergence-lab/tests/purr_voice_qa.py", line 55, in <module>
+    check('cell purr has actual low musical carriers and separate 25 Hz modulation', bool(carriers) and all(32<=x<=60 for x in carriers) and any(abs(x-25)<.01 for x in low['tones']))
+  File "/workspace/emergence-lab/tests/purr_voice_qa.py", line 19, in check
+    assert condition, name
+           ^^^^^^^^^
+AssertionError: cell purr has actual low musical carriers and separate 25 Hz modulation

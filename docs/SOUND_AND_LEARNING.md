@@ -59,3 +59,9 @@ Teaching scores can be saved, loaded and supplied by an AI through `EmergenceLab
 - Herbst and colleagues, [Domestic cat larynges can produce purring frequencies without neural input](https://doi.org/10.1016/j.cub.2023.09.014), *Current Biology* (2023). Title/DOI/authorship checked through Crossref; the publisher full text was unavailable during this implementation. It is background reading, not evidence for this synthetic purr's health effects.
 
 Night drift, somber and purr-like are listening presets. Soothing responses are personal. No preset is represented as medical treatment, guaranteed sleep improvement, a healing frequency or a substitute for care.
+
+## Cellular cat-purr preset
+
+Cat-like purr garden selects a C1 minor-pentatonic register over one octave, about 32.70–58.27 Hz at A4 = 440 Hz. Its independent amplitude modulation runs at 25 Hz with 75% depth. One note per quarter-note at 48 BPM, a 0.12-second attack, 1.8-second length and 700 Hz low-pass setting produce an overlapping low texture. Births and surviving cells can trigger it; no voice is heard without an actual selected cell event. The purr spectrum has stronger upper partials to give the low notes more texture. This is a synthesized, cat-inspired sound, not an animal recording or a medical intervention. Choosing the voice alone preserves the existing musical register; the preset explicitly chooses the low register.
+
+The v1.7.1 audio scheduler uses an independent short timer with AudioContext timestamps rather than depending on visual frame callbacks. This helps when drawing slows down; it cannot guarantee uninterrupted sound if the browser suspends or blocks the page. Demo results keep missed scheduling windows distinct from voice-budget omissions.

@@ -1,0 +1,107 @@
+{
+  "schema": "emergence-practice-v1",
+  "kind": "song",
+  "mode": "listen",
+  "scoreId": "two-notes",
+  "title": "Two-note trail",
+  "bpm": 60,
+  "completed": true,
+  "targets": 8,
+  "hits": null,
+  "missed": null,
+  "extraAttempts": 0,
+  "audioOmissions": 6,
+  "answers": {},
+  "inputs": [],
+  "scheduled": [
+    {
+      "index": 0,
+      "at": 0,
+      "targetsHz": [
+        220,
+        330,
+        440
+      ],
+      "played": false,
+      "reason": "missed scheduling window"
+    },
+    {
+      "index": 1,
+      "at": 1,
+      "targetsHz": [
+        246.94165062806206,
+        370.4124759420931,
+        493.8833012561241
+      ],
+      "played": false,
+      "reason": "missed scheduling window"
+    },
+    {
+      "index": 2,
+      "at": 2,
+      "targetsHz": [
+        220,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 3,
+      "at": 3,
+      "targetsHz": [
+        246.94165062806206,
+        370.4124759420931,
+        493.8833012561241
+      ],
+      "played": false,
+      "reason": "missed scheduling window"
+    },
+    {
+      "index": 4,
+      "at": 4,
+      "targetsHz": [
+        220,
+        330,
+        440
+      ],
+      "played": false,
+      "reason": "missed scheduling window"
+    },
+    {
+      "index": 5,
+      "at": 5,
+      "targetsHz": [
+        220,
+        330,
+        440
+      ],
+      "played": true,
+      "reason": "scheduled"
+    },
+    {
+      "index": 6,
+      "at": 6,
+      "targetsHz": [
+        246.94165062806206,
+        370.4124759420931,
+        493.8833012561241
+      ],
+      "played": false,
+      "reason": "missed scheduling window"
+    },
+    {
+      "index": 7,
+      "at": 7,
+      "targetsHz": [
+        220,
+        330,
+        440
+      ],
+      "played": false,
+      "reason": "missed scheduling window"
+    }
+  ],
+  "scope": "Browser audio-clock timing and relative key matching. Device/input/audio-output latency is not calibrated. Demo is not a scored performance."
+}

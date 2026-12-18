@@ -71,6 +71,11 @@ python tests/lab_qa.py
 python tests/instrument_panel_qa.py
 python tests/world_tiles_qa.py
 python tests/discovery_qa.py
+python tests/performance_api_qa.py
+python tests/tone_studio_qa.py
+python tests/music_games_qa.py
+python tests/usability_qa.py
+python tests/purr_voice_qa.py
 ```
 
 The suites exercise real controls at desktop, tablet and phone sizes. Headless touch/audio checks are not physical iPad/Safari qualification or human listening. [Validation and retained stops](docs/VALIDATION.md).
@@ -215,3 +220,11 @@ Six teaching arrangements run from a two-note exercise through Twinkle, Frère J
 AI guides can inspect `EmergenceLab.lessons()` and register a validated score with `EmergenceLab.addLesson(score)`. Save/load teaching-score JSON to bring your own tune. Scores stay local, have bounded notes/durations and cannot overwrite built-ins. [API reference](docs/JAVASCRIPT_API.md).
 
 Additional checks: `node --test tests/music.test.cjs tests/lessons.test.cjs`, `python tests/tone_studio_qa.py`, and `python tests/music_games_qa.py`. Desktop/tablet/phone automation is separate from physical iPad, listening or medical validation.
+
+## Usability smoke test · v1.7.1
+
+A live, AI-operated walkthrough found unnamed sliders, stale notices after changing experiments, and demo notes missing their scheduling window under load. All 37 value-bearing sliders now have explicit labels. Sound scheduling uses a short timer and the audio clock independently of visual frames; demo omissions retain their actual reason in both the screen message and saved report. Keyboard walking continues after focusing the direction pad, the count-in stays within the chosen meter, and the footer identifies this release.
+
+[Walkthrough, original demo result and regression evidence](docs/qualification-v1.7.1/README.md). This is software and usability evidence, with emulated tablet/phone controls. Physical iPad/Safari feel, output latency and listening remain user checks.
+
+**Cellular cat-purr check:** choose **Cat-like purr garden** in the listening presets, then enable sound. It uses a low one-octave register (about 33–58 Hz at A4 = 440 Hz), a 25 Hz amplitude pulse, fuller low overtones and long soft notes. Surviving cells can sustain the texture. Selecting only the Purr-like voice retains your current musical pitches. The preset changes sound settings, not cells or rules.
