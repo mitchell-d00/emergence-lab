@@ -6,6 +6,9 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'qa-output';OUT.mkdir(exist_ok
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start();origin='http://127.0.0.1:'+str(server.server_port);checks=[]
+def background(page,value):
+ page.locator('[data-background=drone]').set_checked(value in ['drone','both'])
+ page.locator('[data-background=pulse]').set_checked(value in ['pulse','both'])
 def check(name,value):
  assert value,name
  checks.append(name)
@@ -20,7 +23,7 @@ try:
    page.goto(origin+'/?seed=lab-qa',wait_until='networkidle');page.locator('#play').click()
    check(label+': no audio created before gesture',page.evaluate('__osc.length===0'))
    page.locator('#birth-6').check();check(label+': birth rule is editable without reseeding',page.evaluate('__models.Life.rule==="B36/S23"'))
-   page.locator('[data-panel=life] details summary').click();page.locator('#death-2').check();check(label+': death and survival controls stay complementary',not page.locator('#survival-2').is_checked() and page.evaluate('__models.Life.rule==="B36/S3"'))
+   page.locator('[data-panel=life] details summary').filter(has_text='Death counts').click();page.locator('#death-2').check();check(label+': death and survival controls stay complementary',not page.locator('#survival-2').is_checked() and page.evaluate('__models.Life.rule==="B36/S3"'))
    page.locator('#reset').click();check(label+': reset preserves chosen rule',page.evaluate('__models.Life.rule==="B36/S3"'))
    page.locator('#life-rule').select_option('2/');check(label+': Seeds preset permits no survivors',page.evaluate('__models.Life.rule==="B2/S"') and page.locator('[data-rule=survival]:checked').count()==0)
    page.locator('#step').click();check(label+': displayed births deaths survivors match measurement',page.evaluate('__models.Life.survivors===0') and 'deaths' in page.locator('#metrics').text_content())
@@ -34,16 +37,16 @@ try:
    for role,hexcolor in [('apex','#ed91ff'),('browser','#8ccfff'),('cover','#df91ff')]:
     check(label+': '+role+' legend uses the exact canvas color',page.locator('#flock-legend [data-symbol='+role+'] strong').evaluate('(e,c)=>e.style.color===(()=>{const n=document.createElement("span");n.style.color=c;return n.style.color})()',hexcolor))
    page.locator('[data-panel=boids] details summary').filter(has_text='Birth, death').click();page.locator('#birth-energy').fill('120');page.locator('#food-gain').fill('7');check(label+': finite-population settings reach engine',page.evaluate('__models.Flock.birthEnergy===120&&__models.Flock.foodGain===7'))
-   page.locator('[data-lab=harmonics]').click();page.locator('#play').click();page.locator('#instrument-mode').select_option('drone');page.locator('#sound').click();page.wait_for_timeout(100)
+   page.locator('[data-lab=harmonics]').click();page.locator('#play').click();background(page,'drone');page.locator('#sound').click();page.wait_for_timeout(300)
    check(label+': drone holds exactly three real audio voices',page.evaluate('__osc.filter(o=>!o.__ended).length===3'))
    frozen=page.evaluate('__models.Harmonics.time');page.locator('#harmonic-x').fill('5');page.wait_for_timeout(220)
    check(label+': paused waves can be played by live slider retuning',page.evaluate('Math.abs(__osc.filter(o=>!o.__ended)[0].frequency.value-550)<1&&__models.Harmonics.time=== '+str(frozen)))
    page.locator('#root-note').select_option('0');page.wait_for_timeout(220);check(label+': musical root retunes the held voices',page.evaluate('Math.abs(__osc.filter(o=>!o.__ended)[0].frequency.value-327.031956)<1'))
-   page.locator('#instrument-mode').select_option('keys');page.wait_for_timeout(100);check(label+': switching to keys releases drone',page.evaluate('__osc.every(o=>o.__ended)'))
+   background(page,'keys');page.wait_for_timeout(300);check(label+': switching to keys releases drone',page.evaluate('__osc.every(o=>o.__ended)'))
    page.locator('[data-note="0"]').scroll_into_view_if_needed();b=page.locator('[data-note="0"]').bounding_box();x=b['x']+b['width']/2;y=b['y']+b['height']/2;cdp=context.new_cdp_session(page)
    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y,'id':1}]});page.wait_for_timeout(80);check(label+': touch key sustains its chord',page.evaluate('__osc.filter(o=>!o.__ended).length===3'))
-   cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(120);check(label+': releasing touch key stops its chord',page.evaluate('__osc.every(o=>o.__ended)'))
-   page.locator('#canvas').focus();page.keyboard.down('a');page.wait_for_timeout(60);check(label+': computer key plays a held note',page.evaluate('__osc.filter(o=>!o.__ended).length===3'));page.keyboard.press('Escape');page.keyboard.up('a');page.wait_for_timeout(120);check(label+': Escape silences all held voices',page.evaluate('__osc.every(o=>o.__ended)') and page.locator('#sound').get_attribute('aria-pressed')=='false')
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(350);check(label+': releasing touch key stops its chord',page.evaluate('__osc.every(o=>o.__ended)'))
+   page.locator('#canvas').focus();page.keyboard.down('a');page.wait_for_timeout(60);check(label+': computer key plays a held note',page.evaluate('__osc.filter(o=>!o.__ended).length===3'));page.keyboard.press('Escape');page.keyboard.up('a');page.wait_for_timeout(350);check(label+': Escape silences all held voices',page.evaluate('__osc.every(o=>o.__ended)') and page.locator('#sound').get_attribute('aria-pressed')=='false')
    page.locator('#mr-e-topic').select_option('controls');check(label+': Mr E explains instrument keys','A W S E D' in page.locator('#mr-e-text').text_content())
    page.locator('#seed').fill('=1+1');page.locator('#seed').press('Tab');page.locator('#capture').click();page.locator('#record').click();page.wait_for_timeout(1100);page.locator('#record').click()
    with page.expect_download() as download:page.locator('#download-csv').click()

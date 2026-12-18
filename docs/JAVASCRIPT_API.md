@@ -94,3 +94,25 @@ console.assert(JSON.stringify(first) === JSON.stringify(repeat));
 The API does not accept source code in JSON, contact an AI provider or expose a network endpoint. Calls operate in the current page. Browser tools or locally supplied scripts provide the AI connection. Simulation automation is silent; a user gesture still controls sound permission. The keyboard can be played by pointer or computer keys, while Escape and **Stop all sound** release voices.
 
 The worked script above was executed through this API. After four Conway generations, the five-cell glider moved one cell right and down. The separate survival-at-two contrast retained five living cells in A and two in B at generation four. The saved inputs, full model outputs, measured series and source hashes let a reader inspect that specific result. Download either experiment JSON and load it through **Save, share & compare → Load experiment file**.
+
+
+## Tone recipes and teaching scores · lab v1.7
+
+`describe().soundPresets` exposes validated listening-preset settings. Read back `observe().measurement.carrier_targets_hz`, `tone_seed` and `retained_tones_hz` to inspect the tone recipe. Carrier targets and modulation rates are separate; none are medical-effect labels. Both background layers can coexist with keys; `instrument-mode` accepts `keys`, `drone`, `pulse` and `both` in portable settings.
+
+```js
+const presets = lab.describe().soundPresets;
+const purr = lab.create({module: 'harmonics', seed: 'my-purr',
+  settings: presets.harmonics.purr.settings});
+lab.load(purr); // still silent until a gesture enables sound
+
+lab.lessons();
+lab.addLesson({
+  id: 'my-three-notes', title: 'My three-note tune', source: 'My original score',
+  beatsPerBar: 4, difficulty: 'First steps',
+  events: [{notes: [0], beats: 1}, {notes: [2], beats: 1},
+           {notes: [0, 4, 7], beats: 2}]
+});
+```
+
+Then choose the registered tune under **Play & learn**, and start Demo or Follow with a gesture. Scores accept 1–256 events, 0–4 distinct relative notes per event (offsets 0–12), durations 0.25–8 beats in quarter-beat units, and up to 512 total beats. An empty note array is a rest. IDs are unique; built-ins cannot be replaced. Custom scores/practice rounds are separate from experiment snapshots and can be exported through their own controls. [Sound and learning methods](SOUND_AND_LEARNING.md).
