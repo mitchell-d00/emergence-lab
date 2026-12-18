@@ -1,0 +1,24 @@
+{
+  "status": "failed before repair",
+  "symptom": "Return to previous cellular experiment raised m.boids is not iterable; the recipe remained active.",
+  "cause": "An overly broad source replacement applied ecology species-cap validation to both Life and Flock restoration.",
+  "browser_checks_completed": 4,
+  "engine_test_result": "FieldKit file failed; engine file passed. The grouped command continued to rebuild, so its final exit code alone was insufficient. The individual test log and final browser run exposed the regression.",
+  "repair": "Remove the ecology-only check from Life; retain it in Flock. Catch Return errors and retain its checkpoint. Re-run engine and browser qualification separately after the repair.",
+  "original_browser_failure": {
+    "passed": 4,
+    "checks": [
+      "desktop: seven named recipes with local challenges",
+      "desktop: discovery opens paused and can return to previous state",
+      "desktop: measured blinker challenge completes after its return",
+      "desktop: cellular event counts and chart explain the actual rule"
+    ],
+    "failure": "desktop: Return restores exact prior model settings and view"
+  },
+  "original_engine_log": "\u2714 tests/engine.test.cjs (946.529535ms)\n\u2716 tests/fieldkit.test.cjs (210.441066ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 956.535838\n\n\u2716 failing tests:\n\ntest at tests/fieldkit.test.cjs:1:1\n\u2716 tests/fieldkit.test.cjs (210.441066ms)\n  'test failed'\n",
+  "after_repair": {
+    "engine_exit_code": 0,
+    "browser_checks_passed": 492,
+    "qualification": "qualification-v1.5.json"
+  }
+}

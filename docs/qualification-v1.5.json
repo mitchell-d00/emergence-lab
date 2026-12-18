@@ -1,0 +1,89 @@
+{
+  "version": "1.5",
+  "observed_at_utc": "2026-12-18T00:15:59.744236+00:00",
+  "runtime_files_sha256": {
+    "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
+    "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
+    "guide.js": "734de953fd3ee961c04dc2e628a6aa10ce5ce53adffd5fb74ce16eb61a3d1d0f",
+    "app.js": "934766998e3c330e9c1f49afb6de75a80bb6272c0eacc8a8f042c7812071a0ae",
+    "index.html": "8d25a4cea70d269623561d2518ecbafae550fed6b7fe5c64060e2b97ace95dbd",
+    "style.css": "cfa57a5b761b204c3e85e8e7dde0a3c8a3776ab63959695c4144818ae4f023b5",
+    "standalone.html": "b011682b5d0ebc4709b587a12721868ed82bafac01cf8af0d26858c688b1ffa9"
+  },
+  "test_files_sha256": {
+    "tests/browser_qa.py": "897c28f6276afafbb0e3d06568d33823caf94bdda32f286104f789d06f617f76",
+    "tests/discovery_qa.py": "9c20a876b94778a0637c0b2d34727db600fde7275057528f941d2b7aba49f749",
+    "tests/engine.test.cjs": "257a639e83dbe483e62d21c170602d49eb6859487ba840d0b9c5dd5fff2617a7",
+    "tests/enhancement_qa.py": "da33f67b71987be38d7062c6e4bf53db8681e29e55f754a3531d8f8a8b3cd642",
+    "tests/fieldkit.test.cjs": "5214be9cbe526119e25ee3b8209ca0dd026d1d405261953f209b7b5ca094c558",
+    "tests/instrument_panel_qa.py": "1a8655844bb8339e90d7e1befedfb874d319bed48eb8767c1557abd6a0eb660e",
+    "tests/lab_qa.py": "3300ae01f8953dad6d1b74d11e891e669b02269dacb6d5bff31370b00f78fc04",
+    "tests/world_tiles_qa.py": "dd1443fdcf1da88e3ec7e4fd458d3b0bb880bf0474bf4111fc2d69a70e2a1f5c"
+  },
+  "browser_checks_passed": 492,
+  "browser_suites": [
+    {
+      "suite": "browser_qa.py",
+      "status": "passed",
+      "checks": 48,
+      "report": "docs/qualification-v1.5/browser-qa.json",
+      "report_sha256": "cd9ef2e96295e395256b1c31627495ac108c214c20a5e2064891a17ca5959abd",
+      "test_sha256": "897c28f6276afafbb0e3d06568d33823caf94bdda32f286104f789d06f617f76"
+    },
+    {
+      "suite": "enhancement_qa.py",
+      "status": "passed",
+      "checks": 72,
+      "report": "docs/qualification-v1.5/enhancement-qa.json",
+      "report_sha256": "db0ee4208212171d0b61fed28ea36877b47a46ac671cb21b40387b79b2824802",
+      "test_sha256": "da33f67b71987be38d7062c6e4bf53db8681e29e55f754a3531d8f8a8b3cd642"
+    },
+    {
+      "suite": "lab_qa.py",
+      "status": "passed",
+      "checks": 88,
+      "report": "docs/qualification-v1.5/lab-qa.json",
+      "report_sha256": "4606784ef131fb2c1b6e829c229597c3a0af58211d72cef8204d099a86159b50",
+      "test_sha256": "3300ae01f8953dad6d1b74d11e891e669b02269dacb6d5bff31370b00f78fc04"
+    },
+    {
+      "suite": "instrument_panel_qa.py",
+      "status": "passed",
+      "checks": 62,
+      "report": "docs/qualification-v1.5/instrument-panel-qa.json",
+      "report_sha256": "8ceb251e51b27012c81ac7c770c9fc842de2493ff45af55f2b180306250fd66a",
+      "test_sha256": "1a8655844bb8339e90d7e1befedfb874d319bed48eb8767c1557abd6a0eb660e"
+    },
+    {
+      "suite": "world_tiles_qa.py",
+      "status": "passed",
+      "checks": 86,
+      "report": "docs/qualification-v1.5/world-tiles-qa.json",
+      "report_sha256": "b74edae8b400dd256a09a51b2f92cda3b9a75132b7df31707444dfadb4922ea5",
+      "test_sha256": "dd1443fdcf1da88e3ec7e4fd458d3b0bb880bf0474bf4111fc2d69a70e2a1f5c"
+    },
+    {
+      "suite": "discovery_qa.py",
+      "status": "passed",
+      "checks": 136,
+      "report": "docs/qualification-v1.5/discovery-qa.json",
+      "report_sha256": "3ea48d683de2284c4f2ae3df25d860e1d9f6f34c937a15c8a70abe914b04e9e1",
+      "test_sha256": "9c20a876b94778a0637c0b2d34727db600fde7275057528f941d2b7aba49f749"
+    }
+  ],
+  "engine_command": "node --test tests/engine.test.cjs tests/fieldkit.test.cjs",
+  "engine_exit_code": 0,
+  "engine_log_sha256": "0aebcede88e11838a7da6e00123d2dc4f84a756ee48d0c01a9607efedc98be3f",
+  "standalone_check": "python build.py --check passed",
+  "standalone_bytes": 191385,
+  "source_mining": {
+    "owned_repositories_inventoried": 56,
+    "paths": 85023,
+    "focused_implementations_read": 14
+  },
+  "retained_stops": [
+    "docs/v1.5-first-browser-stop.json",
+    "docs/v1.5-restore-regression.json"
+  ],
+  "scope": "Headless Chromium; physical iPad/Safari and new human listening NOT_RUN. Remote CI and public file readback checked separately after source publication."
+}

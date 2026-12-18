@@ -4,7 +4,7 @@
 
 [Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Play the harmonic instrument](https://mitchell-d00.github.io/emergence-lab/?view=instrument) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
 
-Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required.
+Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required. Try an optional mini discovery, open a reproducible recipe, save a complete active experiment, or compare two frozen copies with one declared change.
 
 ## Choose an experiment
 
@@ -26,7 +26,7 @@ Cellular automata and flocking demonstrate complex behavior arising from local r
 - Harmonic patterns use one-finger rotation and two-finger zoom. Pause freezes the wave and automatic rotation.
 - Choose **Night**, **Paper** or **High contrast** under Appearance. World palettes, an explorer color picker, Life palettes, glow/grid switches and harmonic colors affect presentation without changing rules. Shapes, named colors and shared canvas/legend swatches distinguish feeding roles, food, refuges, water and world discoveries. The flock palette repeats those colored symbols beside each tool name, including while a tool is highlighted as active.
 - Sound is optional and gesture-activated. Device volume/mute settings still apply. Leaving the tab suspends audio and cancels queued walking; switching experiments mutes sound where appropriate.
-- **Copy seed link** shares seed, experiment, map generator and the discoveries switch. World links also include size and optional goal; tile links include board size. They do not serialize habitat interventions, drawn edits, inventory or live progress. Use progress files or tile recipes for the supported saved state. Reproducibility is scoped to this generator version.
+- **Copy seed link** shares seed, experiment, map generator and the discoveries switch. World links also include size and optional goal; tile links include board size. They do not serialize habitat interventions, drawn edits, inventory or live progress. Use **Save, share & compare → Save experiment file** for the supported current model, settings, view and random state. World progress and seed/pin recipes remain available separately. Reproducibility is scoped to this generator version.
 - `standalone.html` embeds the same CSS and engines with no runtime subresources. Downloaded-HTML handling depends on your browser/OS.
 
 ## Ecology: what the controls mean
@@ -39,7 +39,7 @@ Device-friendly caps: 180 herbivores total (120 grazers / 80 browsers), 28 preda
 
 ## Worlds, encounters and rules
 
-Worlds offer 21×15, 35×23 or 49×33 tiles, connected floor and a reachable exit. Each seed also gives the world a name and named discoveries. A perfect maze has one path between any two floor tiles. Discoveries use a separate seeded layer, so disabling them preserves geometry. Relics are free to collect; springs restore two supplies up to 20; travelers and thickets exchange one supply for one relic. Shrines exchange two supplies for two relics; outlooks reveal a wider area. The journal records discoveries and resolved choices. Choices resolve at most once. Walking away leaves the discovery available. No combat, death or timer; inventory never locks the exit.
+Worlds offer 21×15, 35×23 or 49×33 tiles, connected floor and a reachable exit. Each seed also gives the world a name and named discoveries. A perfect maze has one path between any two floor tiles. Discoveries use a separate seeded layer, so disabling them preserves geometry. Relics are free to collect; springs restore two supplies up to 20; travelers and thickets normally exchange one supply for one relic. In new worlds, restoring any spring makes later thicket searches free; a carried relic earns a traveler’s free exchange. Shrines exchange two supplies for two relics; outlooks reveal a wider area and mark an unfinished shrine. The journal records discoveries and resolved choices. Choices resolve at most once. Walking away leaves the discovery available. No combat, death or timer; inventory never locks the exit.
 
 ## Mathematical rules and bounds
 
@@ -55,11 +55,11 @@ Plain HTML, Canvas, JavaScript and Web Audio; Python’s standard library rebuil
 
 ```sh
 python build.py
-node --test tests/engine.test.cjs
+node --test tests/engine.test.cjs tests/fieldkit.test.cjs
 python build.py --check
 ```
 
-`engine.js` exports browser global `Emergence` and CommonJS engines. `app.js` owns input, rendering and sound. The root files are ready for GitHub Pages **main → /(root)**. A successful source build and a live deployment are separately checked.
+`engine.js` exports browser global `Emergence` and CommonJS engines. `fieldkit.js` supplies validated model snapshots, seven recipes and deterministic bounded comparisons; it also exports browser global `FieldKit` and CommonJS. `app.js` owns input, rendering and sound. The root files are ready for GitHub Pages **main → /(root)**. A successful source build and a live deployment are separately checked.
 
 Optional interaction checks require Python Playwright and installed Chromium:
 
@@ -68,6 +68,9 @@ python -m pip install playwright==1.58.0
 python tests/browser_qa.py
 python tests/enhancement_qa.py
 python tests/lab_qa.py
+python tests/instrument_panel_qa.py
+python tests/world_tiles_qa.py
+python tests/discovery_qa.py
 ```
 
 The suites exercise real controls at desktop, tablet and phone sizes. Headless touch/audio checks are not physical iPad/Safari qualification or human listening. [Validation and retained stops](docs/VALIDATION.md).
@@ -122,3 +125,52 @@ Each cached experiment keeps its own actual seed; returning to it restores that 
 ### Collapsed-settings layout · v1.4.1
 
 Closing Experiment controls releases the settings column, expands the play area and moves the compact reopen bar above it. Opening it restores the usual layout. Resizing preserves the viewed location and world following without regenerating the experiment or clearing progress. The separate harmonic instrument remains visible in both layouts.
+
+
+## Discover, preserve and compare · v1.5
+
+### A first discovery, then your own experiment
+
+Each module has a short optional task and a reproducible starting recipe. **Start mini discovery** opens it paused and silent. **Return to previous experiment** retains one earlier model, its settings and view per module in this tab. Restarting a recipe resets that task’s completion condition. Save a file before closing/reloading to retain work durably.
+
+The seven recipes include a blinker, a glider, a sheltered nursery, linked world discoveries, an edge-matching example, an impossible user-pinned pair, and a 1:2:4 harmonic sculpture. A nursery is a starting condition to investigate; it is not advertised as a proven stable ecosystem. Challenges report only their implemented measurable condition: recurrence, translation, retained populations after 20 simulated seconds, a linked action in the journal, a solved board, or a detune-and-return interaction. They do not score understanding.
+
+### What changed, and why?
+
+Open the panel below the experiment. Cellular transitions show births, survivors and deaths, with a colored pulse and bounded history. Ecology charts actual species and food counts against simulated time, separating starvation, predation and interventions. No illustrative data fills an empty history. Up to 180 distinct samples are retained in the tab; resets start a new chart segment.
+
+The tile engine records up to 300 actual domain reductions from its latest propagation. Each names the source cell, target, edge constraint, removed shapes and before/after count. Cyan/pink outlines mark the first recorded source/target pair. This is a local propagation trace, not a minimal explanation of every conflict’s original cause. A direct boundary conflict can occur before any neighbor reduction.
+
+### Portable active experiments
+
+**Save experiment file** exports `emergence-experiment-v1` / engine `1.5` JSON. The lab accepts at most 2 MB, validates before replacement, and starts imported work paused and silent. Files contain the active model, its seed/random state, settings and view:
+
+| Module | Preserved model state |
+| --- | --- |
+| Cellular | Cells, ages, masks, generation and transition counters |
+| Ecology | Animals/velocities/energy, habitats, walls, food, parameters, counters and RNG |
+| Worlds | Geometry recipe, position, visibility, trail, inventory, current encounter, linked discoveries and journal |
+| Tiles | Current domains, pins, solver decisions, RNG, conflict checkpoint and latest propagation trace |
+| Harmonics | Ratios, phase/time, musical controls and view rotation |
+
+Audio nodes/held notes, past tile rewind history, queued walking, chart history, observation CSV rows, A/B reports, guided-task progress, the Return checkpoint and other cached experiments are excluded. The file declares these exclusions. A tile import can continue solving/recovering, with new rewind history beginning after load. This is a model checkpoint, not an authenticated record of who performed earlier actions.
+
+### A/B comparison bench
+
+Freeze the actual current model. A retains it; B receives one declared intervention. Every run restores both copies from that checkpoint and advances 1–120 requested steps. Reports list actual executed actions, both final states, the frozen input, declared values and measured series. Neither copy changes the main experiment.
+
+- **Life:** toggle survival at two neighbors; all other rule counts remain fixed.
+- **Ecology:** vary plant growth, metabolism or reproduction; advance fixed 1/60-second ticks.
+- **Worlds:** vary future reveal radius, following the same legal route toward the exit; leave encounters unresolved.
+- **Tiles:** change a pin at the cell selected when freezing. A changed pin rebuilds B from its seed and user pins, as in the main workbench; A continues from its frozen solver state. This compares the pin-edit workflow, not a pin-only effect holding prior solver decisions fixed.
+- **Harmonics:** vary one ratio, holding phase advancement fixed. Near-node counts use a declared fixed `0.18` threshold, independently of the main appearance slider.
+
+A completed or exhausted model can execute fewer actions than requested. One deterministic contrast does not establish a general ecological, physical or causal finding. Save the JSON report to inspect or repeat the comparison with the same engine.
+
+### Connected worlds and compatible saves
+
+The exit remains reachable without completing encounters. New `world-1.5` saves preserve the current encounter message and the linked-discovery setting. Loading an earlier `world-1.4` progress file preserves its independent encounter behavior and geometry; it does not retroactively award new consequences.
+
+### Mining Mitchell’s GitHub
+
+All 56 owned repositories were catalogued at pinned revisions. Focused implementation reading covered 14 applications/frameworks. [Source map and adaptations](docs/REPOSITORY_MINING.md) · [complete repository index](docs/repository-mining.json). This records the actual review scope; it does not claim that every source file or external test suite was reviewed or executed.

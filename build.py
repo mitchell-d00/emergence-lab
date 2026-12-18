@@ -5,7 +5,7 @@ import re
 root=Path(__file__).resolve().parent
 s=(root/'index.html').read_text()
 s=re.sub(r'<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">',lambda _: '<style>\n'+(root/'style.css').read_text()+'\n</style>',s)
-for name in ['engine.js','guide.js','app.js']:
+for name in ['engine.js','guide.js','fieldkit.js','app.js']:
  s=re.sub(r'<script defer src="'+re.escape(name)+r'(?:\?[^"]*)?"></script>',lambda _: '<script>\n'+(root/name).read_text().replace('</script','<\\/script')+'\n</script>',s)
 # Inline scripts run only once the body exists, just like the deferred source scripts.
 scripts=[]

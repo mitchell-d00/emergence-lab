@@ -1,0 +1,453 @@
+{
+  "scope": "All 56 owned repositories visible on 2026-12-17: default-head README and complete recursive file inventory. GitHub truncated the first Combined tree response; subtree reads completed its inventory. Focused code reading is mapped separately; this is not an audit of every source file or test.",
+  "repositories": [
+    {
+      "name": "-The-Instance-Is-Not-the-Model-The-Mayfly-Process-and-Why-a-Single-Conversation-Is-Its-Own-Object",
+      "url": "https://github.com/mitchell-d00/-The-Instance-Is-Not-the-Model-The-Mayfly-Process-and-Why-a-Single-Conversation-Is-Its-Own-Object",
+      "commit": "557c449771c494f8af5e9ae9fe19caa7014db783",
+      "file_count": 32,
+      "tree_truncated": false,
+      "readme_sha256": "df334e6d0bfa8974660f8be9adfb2c2026441f197e7de78901760c26886a4841"
+    },
+    {
+      "name": "-The-Local-Mirror-MPLPB-as-a-Self-Contained-Offline-Site",
+      "url": "https://github.com/mitchell-d00/-The-Local-Mirror-MPLPB-as-a-Self-Contained-Offline-Site",
+      "commit": "49349140155d2fc009ac00d541ba80f70b6210be",
+      "file_count": 24,
+      "tree_truncated": false,
+      "readme_sha256": "3a8cdfade6dca87148d65d75323cc9f4feb11560c8064e9f7ff602b9e4a6d89d"
+    },
+    {
+      "name": "A-Modular-Mode-Switching-Architecture-for-a-Mythic-Logic-GPT-AI-Companion-System-Formal-Spec-v2",
+      "url": "https://github.com/mitchell-d00/A-Modular-Mode-Switching-Architecture-for-a-Mythic-Logic-GPT-AI-Companion-System-Formal-Spec-v2",
+      "commit": "34694ad18a51ec7cc29605296edda9273903c530",
+      "file_count": 3,
+      "tree_truncated": false,
+      "readme_sha256": "f7cc9e758a93fd94cb8471434f23ddc007d38481b4b7e8b086636cf3e6b28d51"
+    },
+    {
+      "name": "Advanced-MPLPB-Provenance-Gated-Refusal-Ledger",
+      "url": "https://github.com/mitchell-d00/Advanced-MPLPB-Provenance-Gated-Refusal-Ledger",
+      "commit": "93bc9083f1074c2099af9585d706828c00b50317",
+      "file_count": 1395,
+      "tree_truncated": false,
+      "readme_sha256": "0633efa575d9cde7fd953818b885c8582706f4931cc084bb535ce73c03ea270d"
+    },
+    {
+      "name": "Adventure-Seed",
+      "url": "https://github.com/mitchell-d00/Adventure-Seed",
+      "commit": "a380b738774b24a9812e522d8c98b52473a20a63",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "114ea33bd25832e973c0c8dbfd706a23539177356bdf14fab44644d722fb0d63"
+    },
+    {
+      "name": "AI-GoGo",
+      "url": "https://github.com/mitchell-d00/AI-GoGo",
+      "commit": "66817caab2e992fdb70010adb60460ea69e2ac40",
+      "file_count": 5,
+      "tree_truncated": false,
+      "readme_sha256": "976375653393d94300add99a5911ed8982e42d42271e28beea6774142c4cd360"
+    },
+    {
+      "name": "AI-Othello",
+      "url": "https://github.com/mitchell-d00/AI-Othello",
+      "commit": "7660b1efcc4b2843741e89448ca7249ea4350369",
+      "file_count": 83,
+      "tree_truncated": false,
+      "readme_sha256": "f8a0593d444a552f1b72eb7030c8b15d4f065d9ad0910331aa07af9cafb7867c"
+    },
+    {
+      "name": "Al-Betty-and-the-Outside",
+      "url": "https://github.com/mitchell-d00/Al-Betty-and-the-Outside",
+      "commit": "63392756511c568dcc41db79f468528d2dc7b414",
+      "file_count": 99,
+      "tree_truncated": false,
+      "readme_sha256": "b0549e8aa7780f511072b75757ae617113d9c6d85b3348871266edc36aa42436"
+    },
+    {
+      "name": "Apple-Onion-Gate-and-Everything-",
+      "url": "https://github.com/mitchell-d00/Apple-Onion-Gate-and-Everything-",
+      "commit": "7b24720f73765e702fa0128afb9dc90fe0cf1c5e",
+      "file_count": 7,
+      "tree_truncated": false,
+      "readme_sha256": "fb9be510ed3773ad766fcb5cfb07b1da62dcd1926c68b4bf81c05ab8899000eb"
+    },
+    {
+      "name": "Art-Studio-Shell",
+      "url": "https://github.com/mitchell-d00/Art-Studio-Shell",
+      "commit": "598f955a5b710f3094acfc715a4c5778caed5728",
+      "file_count": 5,
+      "tree_truncated": false,
+      "readme_sha256": "33d48d0fd1425dca8604c5743b5e6b71d102e43ad2fe75cafd61d11ba9715726"
+    },
+    {
+      "name": "B-Tests",
+      "url": "https://github.com/mitchell-d00/B-Tests",
+      "commit": "8b76a76b487de98a5f8ada7866e7bd75b6add340",
+      "file_count": 1627,
+      "tree_truncated": false,
+      "readme_sha256": "6c110b9b7632fca979a2d7d5ebfc4aafe805d926d79558e35120835abdf19b7b"
+    },
+    {
+      "name": "Boundary-Test-Protocol-",
+      "url": "https://github.com/mitchell-d00/Boundary-Test-Protocol-",
+      "commit": "6d1c18e9a1485b87c772483f614b8e96a1ac5030",
+      "file_count": 8,
+      "tree_truncated": false,
+      "readme_sha256": "afe1059cb5c726fc725a372856f50ded18072b67020690ae94fc05042a1ead6f"
+    },
+    {
+      "name": "Brute-Flies",
+      "url": "https://github.com/mitchell-d00/Brute-Flies",
+      "commit": "8ab3b5b3f7ba958d058867014c4b9ff6b938e2ec",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "bc702097f12ce12cc29d6f39f655f86dc09c6df58b408368d2f71a68fded9ece"
+    },
+    {
+      "name": "channel-wars",
+      "url": "https://github.com/mitchell-d00/channel-wars",
+      "commit": "c06789fb28e11fffff4fa89b4405f9b0c825f657",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "6f61f3111b5c6a6ab745cf742cac69f006f1b418cbf9d3fe66cb4a86c4f333c5"
+    },
+    {
+      "name": "Combat-Cats",
+      "url": "https://github.com/mitchell-d00/Combat-Cats",
+      "commit": "5dbb5c0497595ac5d3785ed24f2ae0025bb09da8",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "ad19aba2027a07a485e0f0040ee4936f5605c1735439fecdf8f23468454fe8eb"
+    },
+    {
+      "name": "Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages",
+      "url": "https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages",
+      "commit": "734919a5dc4e03be20a76203f7081c83b7df5885",
+      "file_count": 79471,
+      "tree_truncated": false,
+      "readme_sha256": "96e71c0e909aded6bcbf8b755c5aa3a8e2a583c6c0f5073c00cd191c9df9bc1d"
+    },
+    {
+      "name": "emergence-lab",
+      "url": "https://github.com/mitchell-d00/emergence-lab",
+      "commit": "e692a37326732a3fd5348dd391e9d97b0760187c",
+      "file_count": 37,
+      "tree_truncated": false,
+      "readme_sha256": "61e460af91911913a3e0cd433cc23ad490c8b0c1322a60697094172cba284a15"
+    },
+    {
+      "name": "FASERIP-Blackout",
+      "url": "https://github.com/mitchell-d00/FASERIP-Blackout",
+      "commit": "ff78d38a25a4a40aefe5049ddca6ca4610a6bafc",
+      "file_count": 5,
+      "tree_truncated": false,
+      "readme_sha256": "3c18b8bdea28887d31201c179422d4c3db6016d66016e7842231387709155d31"
+    },
+    {
+      "name": "ghidra-browser-lab",
+      "url": "https://github.com/mitchell-d00/ghidra-browser-lab",
+      "commit": "82fb4f84d4d9382eb6b082a73f6fa9c04508729b",
+      "file_count": 15,
+      "tree_truncated": false,
+      "readme_sha256": "4de7d93d092c8fc3155b93b3e4f9c7850a0bd77beae89a9a1491db827d0aefb7"
+    },
+    {
+      "name": "Give-It-Back-An-Infinite-Idle-Game",
+      "url": "https://github.com/mitchell-d00/Give-It-Back-An-Infinite-Idle-Game",
+      "commit": "7a0dc2125ddabc81691d7b7471d87fe92345c186",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "5e5363aae236496b67761e66b9a1b2de798c2227b8d28828ba1269e1c70fbe4c"
+    },
+    {
+      "name": "Give-It-Back-Dice-Battles",
+      "url": "https://github.com/mitchell-d00/Give-It-Back-Dice-Battles",
+      "commit": "85d66aacca6ec3d3f41e20877f73c7c9fdc400ca",
+      "file_count": 5,
+      "tree_truncated": false,
+      "readme_sha256": "500a02c01633d5577232acbdc1620d2c6001000e2fd5d4601df43cf219c236d0"
+    },
+    {
+      "name": "Give-It-Back-The-RPG",
+      "url": "https://github.com/mitchell-d00/Give-It-Back-The-RPG",
+      "commit": "0ccc405ce2c31e5ea6a2005ed6b15785b432ba34",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "7076d578afc8bb8603b2c12522f5dd1a9198ba22afd42688de0e26d6611aaaa6"
+    },
+    {
+      "name": "Hollow-King-A-roguelike-that-runs-right-in-your-browser.-",
+      "url": "https://github.com/mitchell-d00/Hollow-King-A-roguelike-that-runs-right-in-your-browser.-",
+      "commit": "be67080135232c00e5cdf4138fbe5f9404738b8e",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "c42473fd20c22ee63462bd6f290a821c536f86126609f970a7484777d5cf8a39"
+    },
+    {
+      "name": "Lords-and-Domains",
+      "url": "https://github.com/mitchell-d00/Lords-and-Domains",
+      "commit": "345eb43616874726967c64d2b999594497bb4fec",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "76dc12980d360dd04028e41c3783795a887967394bc047fb0786b777a6a0e5c7"
+    },
+    {
+      "name": "Machine-Consumption-Governance-Governing-Admissibility-Rather-Than-Capability",
+      "url": "https://github.com/mitchell-d00/Machine-Consumption-Governance-Governing-Admissibility-Rather-Than-Capability",
+      "commit": "a807c571f1c5c92054bd09e187c82a7d76ced970",
+      "file_count": 3,
+      "tree_truncated": false,
+      "readme_sha256": "8f51003c86011be5c8da84d1ad7c1472fdda316a79fe67db52cd1a4ae0a13526"
+    },
+    {
+      "name": "Mitchell-D-Checkers",
+      "url": "https://github.com/mitchell-d00/Mitchell-D-Checkers",
+      "commit": "3de3e1d8a23cefd5ccb62b6c3c3a1851e8028c20",
+      "file_count": 155,
+      "tree_truncated": false,
+      "readme_sha256": "303857dd8121b72a63807abfe24873a55fd903e85f0e34c107b3f18aa947a6f3"
+    },
+    {
+      "name": "Mitchell-D-Chess-",
+      "url": "https://github.com/mitchell-d00/Mitchell-D-Chess-",
+      "commit": "facbdb1ab17ef9751fc2abbffc645955db6ddade",
+      "file_count": 908,
+      "tree_truncated": false,
+      "readme_sha256": "5a7a5ad7a4fd0cefce93a3b4b33315d1c1fd99e307734bb8faae36f0a1ef13cc"
+    },
+    {
+      "name": "Mitchell-D-Shogi",
+      "url": "https://github.com/mitchell-d00/Mitchell-D-Shogi",
+      "commit": "321a524fff9b3e78943cbeba638940c909d06be3",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "300aed85a9c57667b9337cd5ce6af97ef5f1609ab66bc6f24d253af999a1db75"
+    },
+    {
+      "name": "Mitchell-Tech-V120.2-A-self-teaching-scientific-and-graphing-calculator-",
+      "url": "https://github.com/mitchell-d00/Mitchell-Tech-V120.2-A-self-teaching-scientific-and-graphing-calculator-",
+      "commit": "d6f6ccb4fddf11890c0b6b5aaa510157e7308ac6",
+      "file_count": 28,
+      "tree_truncated": false,
+      "readme_sha256": "56cbdd009d0066f6d905f20c46271e0fd920b6436e5f612ace9c1b915c6feac7"
+    },
+    {
+      "name": "MPLPB-Image-A-Signed-Retrieval-Bounded-Wall-for-Generated-and-Captured-Pictures",
+      "url": "https://github.com/mitchell-d00/MPLPB-Image-A-Signed-Retrieval-Bounded-Wall-for-Generated-and-Captured-Pictures",
+      "commit": "1628fb278aa22e39a0ee0811492bc92924806d1b",
+      "file_count": 33,
+      "tree_truncated": false,
+      "readme_sha256": "b393b928dabb90b34416e6c80a593ad4ad95661171135b4e005db369969db9b0"
+    },
+    {
+      "name": "mplpb-residual-experiment",
+      "url": "https://github.com/mitchell-d00/mplpb-residual-experiment",
+      "commit": "65dd3e7ef985dcf542220bf2f00e9b6e00ecb751",
+      "file_count": 75,
+      "tree_truncated": false,
+      "readme_sha256": "bd9f51fef43769942f4d0dfa75e213f16628064829bc138cd272900386f279bc"
+    },
+    {
+      "name": "mplpb-swarm-scale",
+      "url": "https://github.com/mitchell-d00/mplpb-swarm-scale",
+      "commit": "7924f9ab0ae13fa5134ddd0b363c1f1d2416e047",
+      "file_count": 254,
+      "tree_truncated": false,
+      "readme_sha256": "1fa380fd6dee967eaa7362f5a29193be8920249c96cf81ca240e33072152f51a"
+    },
+    {
+      "name": "Multi-Platform-Linked-Public-Building-as-a-Cognitive-Strategy-",
+      "url": "https://github.com/mitchell-d00/Multi-Platform-Linked-Public-Building-as-a-Cognitive-Strategy-",
+      "commit": "9ca8a3ec1dc32eb3633433b46930f591460fa6b7",
+      "file_count": 24,
+      "tree_truncated": false,
+      "readme_sha256": "e6b47389bd69d9b21d5912549f6ed5141e8d87d67884912361818e9191747a22"
+    },
+    {
+      "name": "networked-mplpb",
+      "url": "https://github.com/mitchell-d00/networked-mplpb",
+      "commit": "db35190e4b6a0663d301b9e1bd3532f7bfb7e94e",
+      "file_count": 76,
+      "tree_truncated": false,
+      "readme_sha256": "7c1c696f87a42cc24228007b22acc0262b7035b3a0f97c46dd5e4103c16e2dc0"
+    },
+    {
+      "name": "OneOwner-powered-by-MPLPB",
+      "url": "https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB",
+      "commit": "e9d46c9ecc634da2ca7d070afc6a61b02c213e45",
+      "file_count": 108,
+      "tree_truncated": false,
+      "readme_sha256": "30b6ec9d83933d9a33680a8ea275581a28d276f5327c40027a4d5612af9d8e2e"
+    },
+    {
+      "name": "OwnerGate",
+      "url": "https://github.com/mitchell-d00/OwnerGate",
+      "commit": "7c6f90aa94cb94eb22a99fa153e5a9cca66a22ca",
+      "file_count": 71,
+      "tree_truncated": false,
+      "readme_sha256": "faef3291f7592902ed4d7422df77eb2761946507eb0544718551b937970b8453"
+    },
+    {
+      "name": "Pendulums",
+      "url": "https://github.com/mitchell-d00/Pendulums",
+      "commit": "4c499087634e0ff0f4201f432c190ade51faaee0",
+      "file_count": 25,
+      "tree_truncated": false,
+      "readme_sha256": "68cb7ad8d0990ac7743d941f36927d5993326f52aecf2b2193722300f7518991"
+    },
+    {
+      "name": "portable-evidence-runtime",
+      "url": "https://github.com/mitchell-d00/portable-evidence-runtime",
+      "commit": "6d3b789328f1909fe5eafb9d1dfd58828674f875",
+      "file_count": 52,
+      "tree_truncated": false,
+      "readme_sha256": "872d9f108fc563593dd93ad5287f45f493c1ded51e2b8b1a01510f455aefa8d3"
+    },
+    {
+      "name": "Puzzle-Parlour",
+      "url": "https://github.com/mitchell-d00/Puzzle-Parlour",
+      "commit": "490ba918aa703a2a4c3ffe3c0ec4f1a139ba46b0",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "2b5fc1a30be409c3df15db31c517d4fbce1382dfa224603932509bc2a3ebf39e"
+    },
+    {
+      "name": "Python-Animation-",
+      "url": "https://github.com/mitchell-d00/Python-Animation-",
+      "commit": "b3555128555fc34dfd4cf8f285f80151eaa56abc",
+      "file_count": 27,
+      "tree_truncated": false,
+      "readme_sha256": "b999c734b142c11408558a4b98eb66c70c4294d9fd59d6f8b4aa92c70c023dfd"
+    },
+    {
+      "name": "Rabbit-Hole-Internet-Indexer-Conceptual-Blueprint-v2-",
+      "url": "https://github.com/mitchell-d00/Rabbit-Hole-Internet-Indexer-Conceptual-Blueprint-v2-",
+      "commit": "cdb101f65476bfa8c8069a096ff0b177e7fc422d",
+      "file_count": 3,
+      "tree_truncated": false,
+      "readme_sha256": "bbec670be8d60e3c1c9227e0fa1ec1215a5cd745ec04c53e2140b9d435bb4b27"
+    },
+    {
+      "name": "Recursive-Failure-and-Resilience-A-Proposed-Diagnostic-Framework-and-Research-Program",
+      "url": "https://github.com/mitchell-d00/Recursive-Failure-and-Resilience-A-Proposed-Diagnostic-Framework-and-Research-Program",
+      "commit": "4b58ff380f1625a4edf09a203529cdf8e60d9571",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "30d51ba4a23ba647acaf4bee74d54a15dfde42237a308d37c3f1bb52ca1dc02a"
+    },
+    {
+      "name": "Recursive-Failure-and-Resilience-A-Proposed-Diagnostic-Framework-and-Research-Program-Extending-the",
+      "url": "https://github.com/mitchell-d00/Recursive-Failure-and-Resilience-A-Proposed-Diagnostic-Framework-and-Research-Program-Extending-the",
+      "commit": "cf1f43e58ae03064e5520cdfaa0b0df1217abd0c",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "5a2b9bd14eb369babb495ba157d7c45d50f97ef5e235e57e789f8a0bafc24cf1"
+    },
+    {
+      "name": "RRU-C-Runtime-Specification-Recursion-of-Representation-Under-Constraint-Executable-Form",
+      "url": "https://github.com/mitchell-d00/RRU-C-Runtime-Specification-Recursion-of-Representation-Under-Constraint-Executable-Form",
+      "commit": "e29c18f039cd884eaec6143f5c93e8b8384257d4",
+      "file_count": 6,
+      "tree_truncated": false,
+      "readme_sha256": "961b5251fde6794492125206eb709db93377aef5eb371c89df45e592472b7b8e"
+    },
+    {
+      "name": "scatter-sandbox-and-test-harness",
+      "url": "https://github.com/mitchell-d00/scatter-sandbox-and-test-harness",
+      "commit": "90c67717abb55846084993c71a7c0e32d2c1ce06",
+      "file_count": 8,
+      "tree_truncated": false,
+      "readme_sha256": "95b6910929541660715311213b2494df560a6b02916bafe698ea213fea0ba6f6"
+    },
+    {
+      "name": "Scope-Run-Time",
+      "url": "https://github.com/mitchell-d00/Scope-Run-Time",
+      "commit": "56dca0592c01a427508c20f5c175e8a04b7c817d",
+      "file_count": 27,
+      "tree_truncated": false,
+      "readme_sha256": "db1679d02570db99327d6517a14a944ea93850b9324172f948486ad7b0bf1e74"
+    },
+    {
+      "name": "Scope-Scan",
+      "url": "https://github.com/mitchell-d00/Scope-Scan",
+      "commit": "a84be94f75bc5e2eedacb77f1132e7c4e79f5cbf",
+      "file_count": 23,
+      "tree_truncated": false,
+      "readme_sha256": "614d9937d747265564bd84a977237aa593dbede7741c0a4d723988431975cc1b"
+    },
+    {
+      "name": "SMART-LOCAL-MPLPB-A-Retrieval-Bounded-Front-End-for-a-Local-Web",
+      "url": "https://github.com/mitchell-d00/SMART-LOCAL-MPLPB-A-Retrieval-Bounded-Front-End-for-a-Local-Web",
+      "commit": "356fd2a392750edc8438b55da6652f40cae15e54",
+      "file_count": 50,
+      "tree_truncated": false,
+      "readme_sha256": "b430a91e4e17179a281ba4be4338a772280b90c7e42f0753fff38519540be23b"
+    },
+    {
+      "name": "Synthetic-Users",
+      "url": "https://github.com/mitchell-d00/Synthetic-Users",
+      "commit": "c337112e54a45c9a427797b6e848affc98b0682f",
+      "file_count": 8,
+      "tree_truncated": false,
+      "readme_sha256": "e579001cd82e972d35f56b5cdee5fba5c293985e1ab6e9299d3cfa69605d4491"
+    },
+    {
+      "name": "System-A-Fractal-Flux-DREM-Generation-for-Dual-System-and-REM-Evo",
+      "url": "https://github.com/mitchell-d00/System-A-Fractal-Flux-DREM-Generation-for-Dual-System-and-REM-Evo",
+      "commit": "08f88202c17d6dbd0009bedbc7919adbbcb8557d",
+      "file_count": 5,
+      "tree_truncated": false,
+      "readme_sha256": "03a742c9ac4d6413030267e37760755c9dde90e6e9e107ca80d843861864bc3b"
+    },
+    {
+      "name": "The-Operator-Algebra-Scanner-Grounding-Recursion-Scale-Flow-and-Entropy-in-Measured-Telemetry",
+      "url": "https://github.com/mitchell-d00/The-Operator-Algebra-Scanner-Grounding-Recursion-Scale-Flow-and-Entropy-in-Measured-Telemetry",
+      "commit": "752b8cdced46aefecee758cc914501e6a05709bb",
+      "file_count": 6,
+      "tree_truncated": false,
+      "readme_sha256": "ee32566e2c2f8c91d3cddf7b4f9358f7ffefaeb0231ac49eefa8e501b5144a0c"
+    },
+    {
+      "name": "The-Seat-Is-Not-a-Costume-Enforced-and-Requested-Contracts-in-Multi-Seat-Language-Model-Play",
+      "url": "https://github.com/mitchell-d00/The-Seat-Is-Not-a-Costume-Enforced-and-Requested-Contracts-in-Multi-Seat-Language-Model-Play",
+      "commit": "41190513cdf336a5dc7880e24314993e6e5b5d2e",
+      "file_count": 67,
+      "tree_truncated": false,
+      "readme_sha256": "07389338da1a475200f1f1eb451ec05bc9c08b6ef44beca7accc169cd84b9017"
+    },
+    {
+      "name": "The_Watcher_Is_Not_a_Thing",
+      "url": "https://github.com/mitchell-d00/The_Watcher_Is_Not_a_Thing",
+      "commit": "32d4c0b31d635a46e941ca03e067277bdd092d2a",
+      "file_count": 28,
+      "tree_truncated": false,
+      "readme_sha256": "fb5a5305d9ea24c8b95bc412c29471e66cabc575c5b6efbc3a4e291f8cb7884a"
+    },
+    {
+      "name": "Unknown-Traffic---The-Emergence-of-Identity-Incentives-in-Machine-Participation-Governance",
+      "url": "https://github.com/mitchell-d00/Unknown-Traffic---The-Emergence-of-Identity-Incentives-in-Machine-Participation-Governance",
+      "commit": "993cf5222ceee55490e894bcd89e3ccf08bd7e57",
+      "file_count": 3,
+      "tree_truncated": false,
+      "readme_sha256": "7e7c9e232153053e9c18455ce3a90d9d0111a7e61fd22cce4d3cc4e039eabdfe"
+    },
+    {
+      "name": "Vegas-Baby",
+      "url": "https://github.com/mitchell-d00/Vegas-Baby",
+      "commit": "d8a46df7a6b56ecd7e753416b0af9c459c92859d",
+      "file_count": 4,
+      "tree_truncated": false,
+      "readme_sha256": "677e0bc4432a48ac507adab863006ead77d4a505a330b0729325ca165f9c6ad3"
+    },
+    {
+      "name": "Virtual-DMV-Bot-Traffic-Research-Rig",
+      "url": "https://github.com/mitchell-d00/Virtual-DMV-Bot-Traffic-Research-Rig",
+      "commit": "2f0938a9e72e1b64cbf31e1202428d9a4d43a5ff",
+      "file_count": 77,
+      "tree_truncated": false,
+      "readme_sha256": "b4149d87b9aaf725ccae31d7c3c3b10ae81fc7df611ec8dd9c8be9b5c6716cb2"
+    }
+  ]
+}
