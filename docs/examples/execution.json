@@ -1,0 +1,36 @@
+{
+  "scope": "A retained execution of docs/examples/glider-api.js through the public browser API, not a general performance claim.",
+  "model": "Conway B3/S23",
+  "steps": 4,
+  "live_cells_before": 5,
+  "live_cells_after": 5,
+  "observed_translation": [
+    1,
+    1
+  ],
+  "comparison_A": {
+    "generation": 4,
+    "living": 5,
+    "births": 2,
+    "survivors": 3,
+    "deaths": 2
+  },
+  "comparison_B": {
+    "generation": 4,
+    "living": 2,
+    "births": 1,
+    "survivors": 1,
+    "deaths": 4
+  },
+  "source_sha256": {
+    "app.js": "cd07b0a120437033376724f4a7962853c8e3c1de6d8d3a3a624d5ba0c0c65946",
+    "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
+    "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
+    "docs/examples/glider-api.js": "ffe3134100accf61eab1e36205e2cef9e43ccb06719fa31ffe7f881869fb257c"
+  },
+  "files_sha256": {
+    "glider-initial.experiment.json": "bba375c2b11c781e1f366ecd77553da9b906f0299b04ade103493b77ab69eedd",
+    "glider-after-four.experiment.json": "eb83fcc2acd4e3d21e7bb02177c0a4a18a598bca04564af7ffd88918a9e7a47f",
+    "glider-survival-comparison.json": "15d3e7abf24dd0e824b4a10831941ce665f0422646461b4c378355a4c451f5fb"
+  }
+}
