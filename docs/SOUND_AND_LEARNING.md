@@ -1,0 +1,61 @@
+# A small tone studio that teaches · v1.7
+
+## Play layers together
+
+Touch/computer keys always work. **Continuous wave** and **Pulsed notes** are independent background checkboxes, so either or both can stay beneath four held keys. Releasing a key leaves the background wave intact. Pause freezes the mathematical sculpture; background sound has its own audio clock. Stop all sound, hiding the page, leaving the experiment and Escape stop sources, including scheduled notes and modulation.
+
+Primary voices include sine, triangle, bell, reed, organ, strings, singing glass, purr-like and flute. Extra-voice checkboxes mix normalized harmonic coefficients into one oscillator spectrum per axis. They do not multiply the number of carrier oscillators. A shared low-pass filter and amplitude envelope shape each sounding group. Purr-like groups add one modulation oscillator. The carrier budget is bounded; practice reports preserve any demo step that could not fit the budget.
+
+The enlarged keyboard keeps its stop controls and keys reachable while you scroll sound settings. X/Y/Z faders, precise frequency entry and blends are available inside that enlarged surface.
+
+## Exact targets, musical choices
+
+In **Musical root × ratios**, carrier targets are:
+
+`f(axis, key) = A4 × 2^((root_MIDI + key_offset − 69) / 12) × axis_ratio`
+
+Concert A4 can be set from 400–480 Hz. This is a tuning choice. No tuning receives a health claim. **Direct Hz** instead accepts three 20–4,000 Hz carriers and transposes all three together when a key is played. In direct mode, key names indicate the nearest X-carrier note; the displayed frequency targets remain explicit. While a number field is incomplete, the last valid target remains active. Leaving an invalid edit restores that value.
+
+These are Web Audio frequency targets, not measurements of the loudspeaker, microphone or your hearing. Output latency, bass response and acoustic level depend on the device. Software volume percentages are not decibels; start quietly and choose a comfortable level.
+
+### Purr-like texture and interference
+
+The purr preset uses carriers at 40, 60 and 80 Hz, with a 25 Hz amplitude modulation rate. At steady settings:
+
+`gain(t) = 1 − depth/2 + (depth/2) sin(2π × modulation_Hz × t)`
+
+Depth is bounded below 100%, keeping the steady envelope nonnegative. Modulation Hz and carrier Hz are different quantities and have separate controls/readouts. This is an engineered synthetic texture, not a cat recording or a validated model of its vocal system.
+
+**Hear interference beats** mixes 220 and 221 Hz, plus 440 Hz. Nearby sinusoidal frequencies can produce ordinary amplitude beats at their frequency difference. This is not a binaural-beat or brain-entrainment treatment.
+
+## A repeatable tone sculpture
+
+The original two-wave field is still sampled at 14³ positions. Wave cloud, orb, ring and ribbon map the selected field samples into different artistic geometries. Tone reaction sorts/deduplicates the selected frequency targets, rounds them to 0.001 Hz and computes a 32-bit FNV label. That label determines repeatable rotation/twist/spread parameters. It is a repeatable tag, not a unique identity or an authentication hash.
+
+The same tone set produces the same transform parameters, regardless of finger order. Wave phase, experiment seed, ratios and shape settings still matter to the complete image. Pulses and key attacks add a brief size animation. No sound pressure or matter is being simulated. The measured near-node count remains the underlying wave-field measurement, independently of these view transforms.
+
+**Keep the last tone shape** retains a released chord's selection so you can inspect it. The label says *retained mix*; it does not claim those keys are still sounding. Portable experiment files include that selection and the new sound controls. Older experiment files receive explicit defaults, with tone reaction off for their original view. Saved files never restore held audio or sound permission. Play-view/share links carry the tone recipe and open silently.
+
+## Compose with cellular events
+
+Choose root, scale, register, octave span, pitch pattern, tempo, subdivision, note density, attack, length and brightness. Somber uses a minor-pentatonic choice; the label describes a musical palette, not a guaranteed emotion. Extra voice layers and optional purr modulation are available here too.
+
+Birth, survival and death checkboxes select actual event groups. Death notes use a lower register. Selected events are sampled onto the audio beat grid, with at most four new notes in a beat and twelve cellular carriers. Some events remain silent. The sound clock does not change the B/S rule or the simulation clock. Listening presets do not clear or reseed the cells and do not enable muted audio.
+
+## Metronome, ball and lighted keys
+
+Pulse tempo is 30–240 BPM, with tap tempo, 1–6 beats per bar and an optional first-beat accent. A bounded look-ahead schedules notes on `AudioContext.currentTime`, rather than adding an animation-frame delay to each beat. After a long stall it restarts; it does not dump a backlog of beats. The ball follows that audio clock. Output latency is not calibrated by the visual indicator.
+
+**Demo** plays the score itself while the matching keys light up. **Follow the lights** waits for you, accepting chords when their keys are held together. **Timed challenge** compares relative key attacks against the score's audio-clock onsets. The beat game gives a one-bar count-in followed by sixteen targets, using a large touch button or Space. Reports preserve matches, missing targets, extra attempts, clock offsets and demo audio omissions. These are practice summaries, not validated measurements of a person's musical ability. Changing tempo stops an active scored round rather than changing its timing reference midway.
+
+Six pieces range from an original two-note trail through traditional Twinkle and Frère Jacques, an Ode to Joy theme excerpt, and original chord/syncopation studies. The public-domain themes are teaching arrangements fitted to this one-octave keyboard, with octave placement adapted where necessary; they are not claims to reproduce every part of a complete original score. Advanced here means coordination, chords and syncopation within these 13 keys.
+
+Teaching scores can be saved, loaded and supplied by an AI through `EmergenceLab.addLesson()`. They contain relative offsets 0–12, chords of at most four notes and quarter-beat duration units. Scores are validated before registration and cannot overwrite a built-in. They remain local to this page. Practice rounds and custom score registration are separate from experiment-file snapshots.
+
+## Sources and the listening boundary
+
+- [UNSW Music Acoustics: Beats](https://newt.phys.unsw.edu.au/jw/beats.html), read for interference, beat-frequency differences and the distinction between slow beats and faster roughness.
+- [NCCIH: Music and Health—What You Need To Know](https://www.nccih.nih.gov/health/music-and-health-what-you-need-to-know), read for its discussion of research on music-based interventions, individual responses and uncertainty. Evidence about those interventions does not validate this synthesizer or assign therapeutic effects to a chosen frequency.
+- Herbst and colleagues, [Domestic cat larynges can produce purring frequencies without neural input](https://doi.org/10.1016/j.cub.2023.09.014), *Current Biology* (2023). Title/DOI/authorship checked through Crossref; the publisher full text was unavailable during this implementation. It is background reading, not evidence for this synthetic purr's health effects.
+
+Night drift, somber and purr-like are listening presets. Soothing responses are personal. No preset is represented as medical treatment, guaranteed sleep improvement, a healing frequency or a substitute for care.

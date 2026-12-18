@@ -2,7 +2,7 @@
 
 **Make music with cells, manage a tiny ecosystem, explore seeded worlds and shape patterns in 3D.**
 
-[Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Play the harmonic instrument](https://mitchell-d00.github.io/emergence-lab/?view=instrument) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [JavaScript API](docs/JAVASCRIPT_API.md) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
+[Open the browser lab](https://mitchell-d00.github.io/emergence-lab/) · [Play the instrument & music games](https://mitchell-d00.github.io/emergence-lab/?view=instrument) · [Download the single-file edition](https://github.com/mitchell-d00/emergence-lab/raw/main/standalone.html) · [JavaScript API](docs/JAVASCRIPT_API.md) · [Explore Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/)
 
 Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required. Try an optional mini discovery, open a reproducible recipe, save a complete active experiment, or compare two frozen copies with one declared change.
 
@@ -43,7 +43,7 @@ Worlds offer 21×15, 35×23 or 49×33 tiles, connected floor and a reachable exi
 
 ## Mathematical rules and bounds
 
-Life is a 64×40 toroidal grid, defaulting to B3/S23. Edit Birth and Survival counts independently from 0–8; Death always remains the inverse of Survival. Presets include Conway, HighLife, Seeds and Day & Night. Counts, generation totals and the displayed rule update from the actual transition. Rule changes affect the next generation without reseeding. Births trigger sampled notes: at most four new voices per generation and twelve simultaneous audio voices. Harmonic sound multiplies a selectable musical root (default A2, 110 Hz) by the three ratios. Ratios can be fractional. Pulse plays short notes; Drone holds three oscillators for live slider retuning; Keys provides a 13-key touch/computer instrument with up to four three-voice chords. Pitch glide smooths held-note changes. Pause freezes the visual waves, while held notes remain playable. Release keys, press Escape or use Stop all sound to stop voices. Hiding the page or leaving the module stops held voices.
+Life is a 64×40 toroidal grid, defaulting to B3/S23. Edit Birth and Survival counts independently from 0–8; Death always remains the inverse of Survival. Presets include Conway, HighLife, Seeds and Day & Night. Counts, generation totals and the displayed rule update from the actual transition. Rule changes affect the next generation without reseeding. Cellular events trigger sampled, scale-constrained notes on a tempo grid, with at most four notes per beat and twelve cellular carrier voices. Harmonic sound multiplies a selectable musical root (default A2, 110 Hz) by the three ratios. Ratios can be fractional. Independent pulse and continuous-wave backgrounds can play beneath the 13-key touch/computer keyboard, with up to four held three-axis notes. Pitch glide smooths held-note changes. Pause freezes the visual waves, while held notes remain playable. Release keys, press Escape or use Stop all sound to stop voices. Hiding the page or leaving the module stops held voices.
 
 The harmonic field is the mean of two separable standing waves, sampled at **14³ = 2,744 points**. The controls show its formula. Points with absolute field value below the thickness threshold form the nodal sculpture. Rotation is a view transform. Frequencies, phase and thresholds determine the visual structure; no physical units or material simulation are claimed.
 
@@ -55,7 +55,7 @@ Plain HTML, Canvas, JavaScript and Web Audio; Python’s standard library rebuil
 
 ```sh
 python build.py
-node --test tests/engine.test.cjs tests/fieldkit.test.cjs
+node --test tests/engine.test.cjs tests/fieldkit.test.cjs tests/music.test.cjs tests/lessons.test.cjs
 python build.py --check
 ```
 
@@ -189,3 +189,29 @@ Cellular music adds Orchid and Citrus palettes and a visible Plant / Erase / Gli
 An AI with browser execution tools can use **`window.EmergenceLab`** to discover settings, create seeded experiments, load portable checkpoints, advance exact steps, inspect measurements and run reproducible A/B contrasts. New experiments use the same five models and files as the touch UI. [API guide and examples](docs/JAVASCRIPT_API.md). Everything remains browser-local, including the offline edition.
 
 Run `python tests/performance_api_qa.py` for real pointer sliding, multi-touch voice ownership, cancellation/mute, pattern brushes and the API. The checks use Chromium touch emulation and actual Web Audio oscillators; they do not establish physical iPad/Safari performance or human listening quality.
+
+
+## A layered tone studio that teaches · v1.7
+
+**Continuous wave** and **Pulsed notes** are independent checkboxes underneath the touch keyboard. Keep either or both playing while you slide notes and hold chords. The pulse now has a **30–240 BPM metronome**, tap tempo, optional first-beat accents and 1–6 beats per bar. Its bouncing ball follows scheduled Web Audio time. Pause freezes the sculpture while background audio keeps its own clock; Stop all sound and Escape stop the sources.
+
+Blend nine synthesized voice choices, shape brightness/attack/release, or try Night drift, Somber strings and Cat-like purr. Choose musical-root/XYZ ratios or direct X/Y/Z frequency targets. The purr separates 25 Hz modulation from its 40/60/80 Hz carriers. These are listening presets, with no therapeutic-frequency claims. [Acoustics, implementation and sources](docs/SOUND_AND_LEARNING.md).
+
+Tone reaction gives the same sorted frequency set the same repeatable geometry tag. Combining keys makes a new tone combination. Choose cloud, orb, ring or ribbon; retain the last shape for inspection, or let it follow release. Wave phase and view settings remain part of the complete image. New sound/view settings travel in experiment files and play-view links, which open silently.
+
+Cellular music gains somber/minor-pentatonic, Dorian, whole-tone and chromatic choices; root/register/tuning, tempo, rhythmic subdivision, arpeggios/chords, note density, envelopes and event/voice-layer checkboxes. Sound presets do not change cellular rules or reseed the grid.
+
+### Learn with a ball and lighted keys
+
+Open **Play & learn** in the instrument:
+
+- **Demo:** the piece plays itself while the matching keys light up and the ball keeps time. Slow it down to follow along.
+- **Follow the lights:** free time; the next key or chord waits for you.
+- **Timed challenge:** play the highlighted notes against the audio clock.
+- **Beat timing game:** a one-bar count-in and sixteen taps, using the large button or Space.
+
+Six teaching arrangements run from a two-note exercise through Twinkle, Frère Jacques and an Ode to Joy theme, then original chord and syncopation studies. They fit the existing 13-key keyboard and transpose with its root. Start opens the large keys with a visible stop button. Saved practice results distinguish hits, missed targets, extra attempts, software timing offsets and any demo audio omissions. These summaries are not calibrated human-skill assessments.
+
+AI guides can inspect `EmergenceLab.lessons()` and register a validated score with `EmergenceLab.addLesson(score)`. Save/load teaching-score JSON to bring your own tune. Scores stay local, have bounded notes/durations and cannot overwrite built-ins. [API reference](docs/JAVASCRIPT_API.md).
+
+Additional checks: `node --test tests/music.test.cjs tests/lessons.test.cjs`, `python tests/tone_studio_qa.py`, and `python tests/music_games_qa.py`. Desktop/tablet/phone automation is separate from physical iPad, listening or medical validation.
