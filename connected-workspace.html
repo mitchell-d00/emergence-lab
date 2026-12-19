@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nabu connected workspace · Emergence Lab</title>
+  <meta name="description" content="Discover capabilities, authorize a bounded lab experiment, and retain its reported result in MPLPB.">
+  <meta property="og:title" content="Connections | Nabu">
+  <meta property="og:description" content="Discover capabilities, authorize a bounded lab experiment, and retain its reported result in MPLPB.">
+  <meta property="og:url" content="https://nabu-observation-index.games-inc-5395.chatgpt.site/connections/">
+  <meta property="og:image" content="https://nabu-observation-index.games-inc-5395.chatgpt.site/assets/tablet.webp">
+  <link rel="canonical" href="https://nabu-observation-index.games-inc-5395.chatgpt.site/connections/">
+  <link rel="icon" href="https://nabu-observation-index.games-inc-5395.chatgpt.site/assets/favicon.png" type="image/png">
+  
+  
+  
+  <style>:root {
+  color-scheme: light;
+  --ground: #f8f5f2;
+  --paper: #fffdfb;
+  --ink: #281e27;
+  --subtle: #625560;
+  --line: #e2d9df;
+  --wine: #302132;
+  --deep: #211a25;
+  --light: #fff4ef;
+  --pink: #fabca9;
+  --accent: #793850;
+  --heading: "Instrument Serif", Georgia, serif;
+  --body: Inter, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.6 var(--body); }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .12em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #b54e78; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font: 400 2rem/1.02 var(--heading); }
+button, input, select { font: inherit; }
+.wrap { width: min(100% - 5rem, 72rem); margin-inline: auto; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: absolute; z-index: 3; top: .5rem; left: .5rem; padding: .5rem .8rem; background: white; }
+
+.site-header { background: var(--deep); color: var(--light); border-bottom: 1px solid #ffffff1f; }
+.header-inner { min-height: 4.625rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; }
+.wordmark { width: fit-content; color: inherit; font: 400 2.2rem/.95 var(--heading); letter-spacing: -.04em; text-decoration: none; }
+.wordmark span { color: #d36d83; }
+.header-inner nav, .footer-inner nav { display: flex; gap: 1.75rem; align-items: center; }
+.header-inner nav a, .github-link { color: #ede2eb; font-size: .875rem; font-weight: 600; text-decoration: none; }
+.header-inner nav a[aria-current="page"], .header-inner nav a:hover, .github-link:hover { color: var(--pink); }
+.github-link { justify-self: end; padding: .46rem .83rem; border: 1px solid #ffffff40; border-radius: .25rem; }
+
+.hero { position: relative; overflow: hidden; isolation: isolate; background: var(--wine); color: var(--light); }
+.hero-inner { position: relative; min-height: 29.5rem; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.hero-copy { position: relative; z-index: 1; max-width: 36rem; padding: 3.55rem 0 3.7rem; }
+.eyebrow, .card-type { color: var(--accent); font-size: .875rem; font-weight: 700; letter-spacing: .045em; }
+.hero .eyebrow, .subhero .eyebrow { color: var(--pink); }
+.hero h1 { max-width: 8.4ch; margin-top: .9rem; font-size: clamp(4.25rem, 7.65vw, 7.2rem); letter-spacing: -.038em; line-height: .86; }
+.hero h1 em { color: #ffd4c7; font-weight: 400; white-space: nowrap; }
+.hero-lede { max-width: 29rem; margin-top: 1.8rem; color: #f4e5ed; font-size: 1.045rem; line-height: 1.65; }
+.primary-link { display: inline-block; margin-top: 1.65rem; padding: .75rem 1.12rem; border-radius: .25rem; color: #36222d; background: var(--pink); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.primary-link:hover { background: #ffd6ca; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: 1.65rem; }
+.hero-actions .primary-link { margin: 0; }
+.hero-actions a:not(.primary-link) { color: var(--light); font-size: .9rem; font-weight: 600; }
+.hero-image { position: absolute; z-index: 0; inset: 0 max(-2.6rem, calc((72rem - 100vw) / 2)) 0 41%; overflow: hidden; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 47%; }
+.hero-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, var(--wine) 0%, #302132df 12%, #30213228 44%, transparent 66%); }
+
+.featured { padding-top: 3.2rem; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; }
+.section-heading h2 { font-size: clamp(2.8rem, 5vw, 3.8rem); letter-spacing: -.025em; }
+.section-heading > a, #result-count { font-size: .875rem; font-weight: 600; }
+#result-count { color: var(--subtle); }
+.card-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.card { border: 1px solid var(--line); border-radius: .43rem; background: var(--paper); color: var(--ink); }
+.card a { display: flex; flex-direction: column; align-items: flex-start; gap: .47rem; height: 100%; padding: 1.15rem 1.15rem 1.05rem; color: inherit; text-decoration: none; }
+.card a:hover h3 { text-decoration: underline; text-decoration-thickness: .04em; }
+.card h3 { font-size: clamp(2.15rem, 3.1vw, 2.7rem); letter-spacing: -.018em; }
+.card p { margin-bottom: .55rem; color: var(--subtle); font-size: .95rem; line-height: 1.5; }
+.path-intro { max-width: 66ch; margin-bottom: 1.25rem; color: var(--subtle); }
+.path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.path-grid h3 { font-size: clamp(1.9rem, 3vw, 2.35rem); }
+.path-grid p { font-size: 1rem; }
+.card .status { margin-top: auto; }
+.card-dark { background: #412a3d; border-color: #412a3d; color: var(--light); }
+.card-dark .card-type { color: #f8bba9; }
+.card-dark p { color: #f1dfeb; }
+.card-dark .status, .subhero .status { color: #f9e9ef; background: #ffffff12; border-color: #ffffff42; }
+.status { display: inline-flex; align-items: center; gap: .38rem; padding: .15rem .5rem; border: 1px solid #e6d7e0; border-radius: .2rem; color: #694059; background: #f7edf2; font-size: .81rem; font-weight: 600; }
+.status::before { content: ""; inline-size: .36rem; block-size: .36rem; background: currentColor; border-radius: 50%; }
+
+.directory { padding-block: 4.6rem 4.7rem; scroll-margin-top: 1.5rem; }
+.search-form { display: grid; grid-template-columns: 1fr minmax(10.5rem, 13rem); gap: .65rem; margin-block: 0 1.25rem; }
+.search-box, .category-box { display: flex; position: relative; align-items: center; border: 1px solid #cbbdc7; border-radius: .37rem; background: var(--paper); }
+.search-box input, .category-box select { width: 100%; min-height: 3rem; border: 0; border-radius: .37rem; color: var(--ink); background: transparent; }
+.search-box input { position: relative; padding: .62rem .8rem .62rem 2.55rem; }
+.search-box input::placeholder { color: #6a5966; }
+.search-icon { position: absolute; margin-left: 1rem; width: .78rem; height: .78rem; border: 1.6px solid #6a5966; border-radius: 50%; }
+.search-icon::after { content: ""; position: absolute; width: .37rem; height: 1.5px; background: #6a5966; right: -.3rem; bottom: -.14rem; transform: rotate(43deg); }
+.category-box select { appearance: none; padding: .6rem 2rem .6rem .8rem; }
+.category-box::after { position: absolute; right: .9rem; content: ""; width: .45rem; height: .45rem; border-bottom: 2px solid #725e70; border-right: 2px solid #725e70; transform: rotate(45deg) translate(-2px, -2px); pointer-events: none; }
+.directory-list, .archive-list, .source-list, .tag-list { list-style: none; padding: 0; margin: 0; }
+.directory-row { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(15rem, 2.2fr) 7rem; align-items: baseline; gap: 1rem; padding: .87rem 0; border-top: 1px solid var(--line); }
+.directory-row:last-child { border-bottom: 1px solid var(--line); }
+.directory-row > a { color: var(--ink); font-weight: 650; text-decoration-color: #ba9aab; }
+.directory-row p { color: var(--subtle); font-size: .925rem; line-height: 1.55; }
+.directory-kind { justify-self: end; color: var(--subtle); font-size: .875rem; }
+.empty-search { display: block; padding: 1rem 0; color: var(--subtle); }
+.empty-search button { padding: 0 .26em; color: var(--accent); border: 0; background: transparent; text-decoration: underline; cursor: pointer; }
+
+.subhero { background: var(--wine); color: var(--light); padding-block: 2.45rem 3rem; }
+.subhero h1 { max-width: 19ch; margin: .38em 0 .22em; font-size: clamp(3.3rem, 7vw, 6rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.subhero-lede { max-width: 45rem; margin-bottom: .85rem; color: #f0e1ed; font-size: clamp(1.1rem, 2vw, 1.27rem); }
+.symbol-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
+.project-symbol { margin: 0; }
+.project-symbol img { width: 100%; height: auto; border-radius: .43rem; }
+.project-symbol figcaption { margin-top: .55rem; color: #f0e1ed; font-size: .875rem; }
+.breadcrumb { display: inline-block; margin-bottom: 1rem; color: #ffe0e2; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: clamp(2rem, 7vw, 6rem); padding-block: 3rem 4.3rem; }
+.detail-main section + section { margin-top: 2.3rem; }
+.detail-main h2 { font-size: 2.65rem; margin-bottom: .65rem; }
+.detail-main p { max-width: 65ch; color: var(--subtle); }
+.detail-aside { align-self: start; padding: 1.2rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); overflow-wrap: anywhere; }
+.detail-aside h2 { font-size: 1.65rem; margin-bottom: .35rem; }
+.detail-aside h2:not(:first-child) { margin-top: 1.1rem; }
+.source-list li { margin-block: .35rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag-list li { padding: .12rem .42rem; background: #f6ebf0; border-radius: .2rem; color: #633a51; font-size: .875rem; }
+.metadata { margin-top: .75rem; font-size: .875rem; }
+.archive-content { max-width: 60rem; padding-block: 2.8rem 4.6rem; }
+.archive-content h2 { font-size: 2.65rem; margin-bottom: .75rem; }
+.archive-content section + section { margin-top: 2.3rem; }
+.revision-list { list-style: none; margin: .65rem 0 0; padding: 0; }
+.revision-list li { display: flex; justify-content: space-between; gap: .7rem; border-top: 1px solid var(--line); padding-block: .55rem; }
+.revision-list li:last-child { border-bottom: 1px solid var(--line); }
+.archive-row { display: grid; grid-template-columns: 8rem 1fr; gap: .75rem; padding-block: 1.07rem; border-top: 1px solid var(--line); }
+.archive-row:last-child { border-bottom: 1px solid var(--line); }
+.archive-row time, .archive-project { font-size: .875rem; }
+.archive-title { display: block; font: 400 1.75rem/1.2 var(--heading); }
+.archive-row p { margin-top: .34rem; color: var(--subtle); }
+pre { max-width: 100%; overflow: auto; padding: .95rem; border-radius: .37rem; background: var(--deep); color: var(--light); font-size: .875rem; }
+code { overflow-wrap: anywhere; }
+
+.site-footer { background: #efe7ec; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; }
+.footer-inner p { color: var(--subtle); margin-top: .45rem; font-size: .9rem; }
+.footer-inner nav a { white-space: nowrap; font-size: .875rem; }
+
+@media (max-width: 57rem) {
+  .wrap { width: min(100% - 3rem, 72rem); }
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-inner { min-height: 27rem; }
+  .hero-image { inset-inline: 38% -1.5rem; }
+}
+
+@media (max-width: 44rem) {
+  .wrap { width: min(100% - 2rem, 72rem); }
+  .hero-inner { min-height: 26rem; }
+  .hero-copy { grid-column: 1 / -1; }
+  .hero-lede { max-width: 21rem; }
+  .hero-image { inset-inline: 28% -1rem; opacity: .6; }
+  .hero-image::after { background: linear-gradient(90deg, var(--wine) 0%, #30213299 26%, #30213228 75%); }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .path-grid { grid-template-columns: 1fr; }
+  .directory-row { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; }
+  .directory-row p { grid-column: 1 / -1; grid-row: 2; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .symbol-hero { grid-template-columns: 1fr; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 28rem) {
+  .header-inner { min-height: 4rem; gap: .65rem; }
+  .header-inner nav, .footer-inner nav { gap: .75rem; }
+  .header-inner .wordmark { font-size: 1.85rem; }
+  .github-link { padding: .3rem .48rem; }
+  .hero h1 { font-size: clamp(3.8rem, 15vw, 4.5rem); }
+  .hero-copy { padding-block: 3rem; }
+  .section-heading a { max-width: 6.25rem; text-align: right; }
+  .card a { padding: .84rem; }
+  .card h3 { font-size: 2rem; }
+  .search-form { grid-template-columns: 1fr; }
+  .archive-row { grid-template-columns: 1fr; gap: .35rem; }
+}
+
+/* Review entry: readable on the dark hero and narrow screens. */
+.review-entry { max-width: 32rem; margin-top: 1rem; line-height: 1.65; }
+.review-entry a { color: var(--pink); font-weight: 600; }
+.archive-content { overflow-wrap: anywhere; }
+@media (max-width: 28rem) {
+  .header-inner { grid-template-columns: 1fr auto; padding-block: .75rem; row-gap: .6rem; }
+  .header-inner nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
+  .github-link { grid-column: 2; grid-row: 1; }
+}
+</style>
+  <style>/* Longer task descriptions need wider cards than the compact project index. */
+ul.card-grid.tool-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.tool-choices > li { min-width: 0; }
+.tool-choice { height: 100%; padding: 1.25rem; border: 1px solid var(--line); border-radius: .43rem; background: var(--paper); overflow-wrap: anywhere; }
+.tool-choice h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.2; margin-bottom: .75rem; }
+.tool-choice p { margin-block: .75rem; }
+.tool-choice details { margin-top: 1rem; }
+.tool-choice summary { cursor: pointer; }
+@media (max-width: 48rem) { ul.card-grid.tool-choices { grid-template-columns: 1fr; } }
+</style>
+  <style>.imp-home { margin-top: 2.8rem; margin-bottom: 1rem; }
+.imp-current { padding: clamp(1.4rem, 4vw, 2.6rem); background: #302132; color: #fff7f2; border-radius: .4rem; }
+.imp-current a { color: #ffceba; text-underline-offset: .23em; }
+.imp-current h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2.3rem, 4vw, 3.4rem); line-height: 1.1; margin: 1.1rem 0; font-weight: 400; }
+.imp-current-top, .imp-current-footer, .imp-turn-route { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.imp-current .eyebrow { color: #ffceba; margin: 0; }
+.imp-phase { display: inline-block; font-size: .875rem; border: 1px solid currentColor; border-radius: 2rem; padding: .35rem .7rem; line-height: 1.4; white-space: nowrap; }
+.imp-lede { max-width: 50rem; font-size: 1.125rem; line-height: 1.6; }
+.imp-facts { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 1.7rem; margin: 2rem 0; }
+.imp-facts div { border-top: 1px solid #745d73; padding-top: 1rem; }
+.imp-facts dt { text-transform: uppercase; letter-spacing: .09em; font-size: .875rem; color: #e0c8d5; margin-bottom: .6rem; }
+.imp-facts dd { margin: 0; line-height: 1.6; }
+.imp-basis, .imp-limit { font-size: .925rem; line-height: 1.7; }
+.imp-current .imp-basis, .imp-current .imp-limit { color: #e0cedc; }
+.imp-current-footer { border-top: 1px solid #745d73; padding-top: 1.2rem; font-size: .875rem; line-height: 1.7; }
+.imp-current-footer p { margin: 0; }
+.imp-current-footer a { font-size: 1rem; font-weight: 600; }
+.imp-body { padding-top: 2.5rem; padding-bottom: 4rem; }
+.imp-section { margin-top: 3.8rem; }
+.imp-section > h2, .imp-blind h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.3rem; }
+.imp-paths, .imp-people { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.imp-paths li { background: #fffdfb; border: 1px solid #d7ccd1; border-radius: .3rem; }
+.imp-paths a { display: block; padding: 1.4rem; height: 100%; color: inherit; text-decoration: none; }
+.imp-paths a:hover h3, .imp-paths a:focus-visible h3 { text-decoration: underline; }
+.imp-paths h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2rem; margin: .6rem 0; }
+.imp-paths p { line-height: 1.6; }
+.imp-history { padding: 0; list-style: none; margin: 1.3rem 0; }
+.imp-turn { padding: 1.7rem 0 1.7rem 1.6rem; border-left: 2px solid #b999a8; border-bottom: 1px solid #ded4d7; }
+.imp-turn-route { color: #6e3b54; font-size: .925rem; }
+.imp-turn h3 { margin: 1.1rem 0 .65rem; font-size: 1.2rem; }
+.imp-turn p { max-width: 59rem; line-height: 1.7; }
+.imp-basis { color: #625560; }
+.imp-tags { color: #793850; font-size: .875rem; margin-bottom: 0; }
+.imp-filter { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.imp-filter label { font-weight: 600; }
+.imp-filter select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23793850' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; font: inherit; color: #281e27; background-color: #fffdfb; border: 1px solid #9d7a8a; border-radius: .25rem; padding: .8rem 2.8rem .8rem 1rem; min-height: 48px; }
+.imp-filter[hidden], .imp-turn[hidden], .imp-empty[hidden] { display: none; }
+.imp-empty { background: #efe4e8; padding: 1.4rem; line-height: 1.7; }
+.imp-people { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.imp-people li { padding: 1.2rem; border-top: 1px solid #c8b5bf; }
+.imp-people h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.imp-people p { line-height: 1.6; }
+.imp-kind { font-size: .875rem; color: #793850; }
+.imp-blind { margin-top: 3.5rem; background: #ede3e8; padding: clamp(1.4rem,4vw,2.5rem); border-radius: .3rem; }
+.imp-blind p { max-width: 59rem; line-height: 1.8; }
+.imp-maintenance { max-width: 56rem; line-height: 1.7; }
+@media (max-width: 760px) { .imp-facts { grid-template-columns: 1fr; gap: 1rem; } .imp-paths, .imp-people { grid-template-columns: repeat(2,minmax(0,1fr)); } .imp-turn { padding-left: 1rem; } }
+@media (max-width: 430px) { .imp-paths, .imp-people { grid-template-columns: 1fr; } .imp-section .section-heading { align-items: start; gap: .7rem; flex-wrap: wrap; } }
+
+.path-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media (max-width: 900px) { .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { .path-grid { grid-template-columns: 1fr; } .site-header .header-inner { flex-wrap: wrap; } .site-header nav { gap: .85rem; } }
+
+/* Receipt monitoring stays within the existing frame and three-column facts. */
+.imp-current-footer .imp-monitor {max-width:72ch;flex:1}
+.imp-monitor-title {font-weight:700;font-size:1rem;margin:0 0 .45rem!important}
+.imp-monitor p {margin:.35rem 0;font-size:.9rem;line-height:1.6}
+.imp-monitor .imp-ticker-return {font-size:1rem;margin:.65rem 0}
+.imp-ticker-return .imp-phase {display:inline-block;margin-right:.35rem;white-space:normal}
+.imp-phase-key {color:#f1c6b8}
+.imp-refresh {color:#d7cbd5}
+.imp-refresh-button {font:inherit;font-size:.875rem;padding:.4rem .7rem;margin-top:.45rem;background:transparent;border:1px solid #ad8b9c;border-radius:.25rem;color:inherit;cursor:pointer}
+.imp-refresh-button:focus-visible {outline:2px solid #f6b7a4;outline-offset:3px}
+@media(max-width:700px){.imp-current-footer{align-items:flex-start}.imp-monitor{min-width:0}.imp-ticker-return{overflow-wrap:anywhere}}
+
+/* Current receipt and dated history remain distinct inside the existing card. */
+.imp-current .imp-lede,.imp-current dd{overflow-wrap:anywhere}
+.imp-checkpoint{margin:1.5rem 0;border-top:1px solid #745d73;padding-top:1rem}
+.imp-checkpoint summary{font-size:1rem;cursor:pointer;color:#f1c6b8}
+.imp-checkpoint h3{font-size:1.2rem;font-weight:600;margin-top:1rem}
+.imp-checkpoint .imp-facts{margin:1.2rem 0}
+</style>
+  <style>.cast-art { display: block; width: 100%; height: auto; overflow: hidden; border-radius: .35rem; background: #28080d; }
+.project-symbol .cast-art { max-width: 34rem; margin-inline: auto; }
+.cast-group { margin: 2.5rem 0; }
+.cast-group > h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; font-weight: 400; margin-bottom: 1rem; }
+.cast-gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; }
+.cast-gallery > li { border: 1px solid #d9cbd1; background: #fffdfb; border-radius: .4rem; overflow: hidden; }
+.cast-gallery a { display: block; color: inherit; text-decoration: none; height: 100%; }
+.cast-gallery a:hover h3, .cast-gallery a:focus-visible h3 { text-decoration: underline; text-underline-offset: .2em; }
+.cast-gallery-image .cast-art { border-radius: 0; aspect-ratio: 1; object-fit: contain; }
+.cast-gallery-copy { padding: 1.2rem 1.25rem; }
+.cast-gallery-copy h3 { margin: 0 0 .55rem; font-size: 1.35rem; }
+.cast-gallery-copy p { margin: 0; line-height: 1.6; }
+.cast-art-note { color: #625560; font-size: .925rem; line-height: 1.7; margin-top: 2rem; }
+.card { overflow: hidden; }
+.card .cast-mini { align-self: stretch; width: calc(100% + 2.3rem); flex-shrink: 0; margin: -1.15rem -1.15rem 1rem; }
+.card .cast-mini .cast-art { border-radius: 0; aspect-ratio: 1; object-fit: contain; }
+
+.imp-paths .cast-mini { margin: -1.4rem -1.4rem 1.1rem; }
+.imp-people .cast-mini { margin-bottom: 1.1rem; }
+.imp-people .cast-mini { max-width: 16rem; margin-inline: auto; }
+.imp-current-illustration { width: 6rem; flex: 0 0 6rem; }
+.imp-current-top { align-items: center; }
+@media (max-width: 560px) { .cast-gallery { grid-template-columns: 1fr; } }
+
+.illustration-link { margin-top: 1.2rem; display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; line-height: 1.6; }
+.illustration-link span { color: #625560; font-size: .925rem; }
+.illustration-progress { display: block; width: min(32rem,100%); height: .7rem; border: 0; border-radius: 1rem; overflow: hidden; margin-top: 1.5rem; accent-color: #fabca9; }
+.illustration-progress::-webkit-progress-bar { background: #625062; }
+.illustration-progress::-webkit-progress-value { background: #fabca9; }
+.illustration-progress::-moz-progress-bar { background: #fabca9; }
+.illustration-collection { padding-block: 2rem 4rem; }
+.illustration-categories { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; padding-block: .5rem 1.5rem; border-bottom: 1px solid #d9cbd1; line-height: 1.7; }
+.illustration-group { margin-top: 3.2rem; scroll-margin-top: 1.5rem; }
+.illustration-group > h2, .illustration-pending h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.5rem; font-weight: 400; }
+.illustration-group .cast-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.illustration-group .cast-gallery-copy h3 { font-size: 1.2rem; overflow-wrap: anywhere; }
+.illustration-pending { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #d9cbd1; scroll-margin-top: 1.5rem; }
+.illustration-pending > ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 2rem; }
+.illustration-pending li { padding-block: .8rem; border-bottom: 1px solid #e2d8dd; line-height: 1.6; }
+.illustration-pending li span { display: block; font-size: .875rem; color: #625560; margin-top: .25rem; }
+@media (max-width: 850px) { .illustration-group .cast-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { .illustration-group .cast-gallery, .illustration-pending > ul { grid-template-columns: 1fr; } }
+
+.cast-gallery > li { display: flex; flex-direction: column; }
+.cast-gallery > li > a { height: auto; flex: 1; }
+.cast-starter { padding: 1rem 1.25rem; border-top: 1px solid #d9cbd1; background: #f8f2f4; color: #342736; }
+.cast-starter summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
+.cast-starter p { font-size: .925rem; line-height: 1.6; margin: .8rem 0; }
+.cast-starter pre { margin: .75rem 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; background: #fffdfb; padding: .8rem; border: 1px solid #d9cbd1; border-radius: .3rem; }
+.cast-starter code { font-size: .9rem; line-height: 1.65; }
+.cast-starter button { font: inherit; font-size: .925rem; padding: .6rem .85rem; color: #342736; background: #fabca9; border: 1px solid #aa796b; border-radius: .3rem; cursor: pointer; }
+.cast-starter button:focus-visible, .cast-starter summary:focus-visible { outline: 3px solid #714759; outline-offset: 3px; }
+.cast-starter .starter-status { display: block; font-size: .9rem; min-height: 1.5em; margin-top: .45rem; }
+.cast-starter .starter-scope { color: #625560; }
+.imp-people .cast-starter { margin-top: 1rem; text-align: left; }
+
+.cast-starter pre, .cast-starter code { color: #342736; }
+.cast-gallery { align-items: start; }
+
+.section-illustration{display:block;width:18rem;max-width:100%;height:auto;border-radius:.5rem;margin:1rem 0;}
+
+.comfort-map-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.5rem;align-items:start}.comfort-map-grid>li{padding:1.25rem;border:1px solid #d7cbd2;border-radius:.5rem}.comfort-map-grid h3{margin-top:0}.comfort-map-content{padding-top:2rem;padding-bottom:3rem}.comfort-map-content>section{margin:2.5rem 0}.comfort-entry{margin:0 0 1.5rem}.cast-name-reason{font-size:.95rem;line-height:1.5;}
+
+/* Readable guide layouts: no narrow article/sidebar split around cast diagrams. */
+.detail-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.detail-main, .detail-aside, .card-grid > li, .cast-gallery > li { min-width: 0; }
+.detail-aside { width: 100%; margin-top: .5rem; }
+.detail-main h2 { font-size: clamp(1.9rem, 3.2vw, 2.65rem); }
+.detail-main h3 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.25; margin: 1.6rem 0 .8rem; }
+.card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.card h3 { font-size: clamp(1.4rem, 2.1vw, 1.85rem); line-height: 1.25; overflow-wrap: anywhere; max-width: 100%; }
+.card a, .cast-gallery-copy { min-width: 0; }
+.boa-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 1.25rem 0 2rem; }
+.boa-role-grid h3 { margin: 0; }
+.boa-role-grid .role-name { display: block; font-size: 2rem; }
+.boa-role-grid .role-function { display: block; font: 600 1.05rem/1.5 system-ui, sans-serif; margin-top: .45rem; letter-spacing: normal; }
+.boa-role-grid .card p { font-size: 1rem; }
+.boa-table-wrap { width: 100%; margin: 1rem 0 2rem; }
+.boa-table { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fffdfb; }
+.boa-table th, .boa-table td { padding: 1rem 1.1rem; text-align: left; vertical-align: top; border: 1px solid #d9cbd1; overflow-wrap: anywhere; line-height: 1.65; }
+.boa-table thead { background: #eee5e9; }
+.boa-table th:first-child { width: 27%; }
+.boa-table thead th { font-size: 1rem; }
+.boa-table tbody th { font-size: 1.05rem; }
+.boa-table tbody tr:nth-child(even) { background: #f8f2f4; }
+#boa-rpg-guide > details { padding: 1rem 1.2rem; border: 1px solid #d9cbd1; border-radius: .4rem; margin: .75rem 0; background: #fffdfb; }
+#boa-rpg-guide > details summary { cursor: pointer; font-weight: 600; }
+#boa-rpg-guide > details li { margin: 1rem 0; }
+.cast-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
+.cast-gallery-copy h3 { font-size: 1.5rem; line-height: 1.35; overflow-wrap: anywhere; }
+.cast-user-note { margin: 0; padding: 1rem 1.25rem; border-top: 1px solid #d9cbd1; line-height: 1.65; }
+@media (max-width: 64rem) {
+  .boa-role-grid { grid-template-columns: 1fr; }
+  .boa-role-grid .card > a { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .5rem 1.2rem; padding: 1rem; }
+  .boa-role-grid .card .cast-mini { width: 7rem; margin: 0; grid-row: 1 / span 2; grid-column: 1; }
+  .boa-role-grid h3, .boa-role-grid .card p { grid-column: 2; }
+  .boa-role-grid h3 { grid-row: 1; }
+  .boa-role-grid .card p { grid-row: 2; }
+}
+@media (max-width: 48rem) {
+  .boa-table, .boa-table tbody, .boa-table tr, .boa-table td, .boa-table tbody th { display: block; width: 100%; }
+  .boa-table { table-layout: auto; background: transparent; }
+  .boa-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .boa-table tbody tr { border: 1px solid #d9cbd1; border-radius: .4rem; margin-bottom: 1rem; background: #fffdfb; }
+  .boa-table tbody th, .boa-table td { border: 0; padding: .85rem 1rem; }
+  .boa-table tbody th { background: #eee5e9; }
+  .boa-table tbody th:first-child { width: 100%; }
+  .boa-table td + td { border-top: 1px solid #eee5e9; }
+  .boa-table [data-label]::before { content: attr(data-label); display: block; font-weight: 600; font-size: .925rem; color: #625560; margin-bottom: .3rem; }
+  .cast-gallery > li > a { display: grid; grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr); align-items: start; }
+  .cast-gallery-copy { padding: 1rem; }
+  .cast-gallery-copy h3 { font-size: 1.25rem; }
+}
+@media (max-width: 28rem) {
+  .boa-role-grid .card > a { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .5rem .9rem; }
+  .boa-role-grid .card .cast-mini { width: 5.5rem; }
+  .boa-role-grid .role-name { font-size: 1.65rem; }
+  .boa-role-grid .role-function { font-size: 1rem; }
+}
+
+/* Isolate each atlas panel before fitting its complete art into a card frame. */
+.cast-gallery-image { aspect-ratio: 1; overflow: hidden; background: #28080d; }
+.cast-gallery-image .cast-art { width: 100%; height: 100%; object-fit: contain; }
+
+/* A live application is a separate destination from its catalog record. */
+.live-site-link { display: inline-block; font: 600 1rem/1.5 Inter, sans-serif; color: #742d40; text-decoration: underline; text-underline-offset: .2em; padding: .5rem 0; }
+.card > .live-site-link { margin: 0 1.15rem 1rem; align-self: flex-start; }
+.cast-gallery > li > .live-site-link { display: block; height: auto; padding: .7rem 1.25rem 1.1rem; }
+.cast-gallery > li > a:first-child { height: auto; }
+.directory-row p .live-site-link { display: block; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.project-actions .live-site-link { padding: .7rem 1rem; border: 1px solid currentColor; border-radius: .25rem; }
+
+/* Keep the illustrated catalog reachable in the expanded navigation. */
+.header-inner nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (max-width: 57rem) {
+  .header-inner { grid-template-columns: 1fr auto; padding-block: .75rem; row-gap: .6rem; }
+  .header-inner nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: .75rem 1.25rem; }
+}
+
+/* Three descriptions share one identity; technical reading stays optional. */
+.form-label { display:block; font-family:Inter,sans-serif; font-size:.875rem; line-height:1.5; font-weight:600; margin-bottom:.35rem; }
+.technical-line { display:block; margin-top:.5rem; line-height:1.6; }
+.entry-technical { padding:.65rem 1rem; overflow-wrap:anywhere; }
+.entry-technical summary { cursor:pointer; min-height:2.75rem; padding:.35rem 0; line-height:1.5; font-size:1rem; font-weight:600; }
+.entry-technical p { line-height:1.65; }
+.name-form-definitions dt { margin-top:1rem; font-weight:700; }
+.name-form-definitions dd { margin:.35rem 0 1rem; line-height:1.65; }
+.name-form-example { padding:1.25rem; }
+.name-form-example a { display:inline; height:auto; padding:0; }
+.footer-inner nav { flex-wrap:wrap; }
+</style>
+  <style>.clio-snapshot { color: #71506a; font-size: .95rem; }
+.clio-trails-heading { font-family: 'Instrument Serif', serif; font-size: 1.9rem; font-weight: 400; }
+.clio-trail { background: #f5edf2; padding: 1.1rem 1.3rem; border-radius: .4rem; margin: 1rem 0; }
+.clio-trail h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.clio-switches { list-style: none; padding: 0; display: grid; gap: 1rem; margin: 1.5rem 0; }
+.clio-switch { border: 1px solid #cbbbc5; border-left: 4px solid #875740; border-radius: .4rem; padding: 1.25rem; background: #fcfafb; }
+.clio-switch h3 { margin: .35rem 0 .75rem; font-size: 1.1rem; }
+.clio-switch-state { display: inline-block; padding: .25rem .6rem; color: #302132; background: #eadde6; border-radius: .2rem; font-size: .8rem; letter-spacing: .04em; }
+.clio-switch details summary { cursor: pointer; color: #68425c; font-size: .9rem; }
+.clio-event-list { padding-left: 1.3rem; }
+.clio-event-list li { margin: 1rem 0; }
+.clio-stages { list-style: none; padding: 0; margin: 2rem 0 3rem; }
+.clio-stages > li { border-left: 3px solid #bc826c; padding: .25rem 0 1.1rem 1.5rem; margin-bottom: 1.1rem; }
+.clio-stages h3 { font-family: 'Instrument Serif', serif; font-size: 1.8rem; font-weight: 400; line-height: 1.15; margin: .3rem 0 .7rem; }
+.clio-range { color: #805542; font-size: .85rem; font-weight: 700; letter-spacing: .04em; margin: 0; }
+.clio-pins { font-size: .9rem; line-height: 2; }
+.clio-filters { display: grid; gap: .8rem; margin: 1.5rem 0; }
+.clio-filters[hidden] { display: none; }
+.clio-filters label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 600; }
+.clio-filters input, .clio-filters select { box-sizing: border-box; width: 100%; max-width: 100%; padding: .75rem; color: #302132; background: white; border: 1px solid #cbbdca; border-radius: .3rem; font: inherit; font-size: 1rem; }
+.clio-filters select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%235b3c54' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .8rem center; }
+.clio-table-wrap { overflow-x: auto; }
+.clio-table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.5; }
+.clio-table caption { text-align: left; padding-bottom: 1rem; color: #675b66; }
+.clio-table th, .clio-table td { padding: .85rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ded5dc; }
+.clio-table th { color: #493047; }
+.clio-state { display: inline-block; font-size: .85rem; color: #6b4c63; }
+.clio-notes { margin: 2rem 0; padding: 1rem; border: 1px solid #ded5dc; border-radius: .3rem; }
+.clio-notes summary { cursor: pointer; font-weight: 600; }
+.clio-notes li { margin: .6rem 0; }
+@media (max-width: 35rem) { .clio-table { min-width: 32rem; } }
+</style>
+  <style>.creator-section{padding-block:1rem 4rem}.creator-card{display:grid;grid-template-columns:minmax(200px,32%) 1fr;background:#f0e7de;border:1px solid #d7c8bb;border-radius:8px;overflow:hidden}.creator-art{display:block;background:#27000b;align-content:center}.creator-tablet{display:block;width:100%;height:auto;aspect-ratio:1}.creator-copy{padding:clamp(1.5rem,4vw,3.4rem);align-self:center}.creator-copy h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2rem,3.4vw,3rem);margin:.3rem 0 1rem}.creator-copy p{max-width:58ch}.creator-quick-links{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem}.creator-quick-links a,.creator-more{font-weight:600}.creator-more{display:inline-block;margin-top:.7rem}.creator-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,33%);gap:clamp(2rem,6vw,5rem);padding-block:3rem 5rem}.creator-about section{margin-bottom:2.7rem}.creator-about h2{font-family:'Instrument Serif',serif;font-size:2rem;font-weight:400}.creator-profiles{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem}.creator-profiles li{padding:.8rem 0;border-bottom:1px solid #d7c8bb}.creator-profiles a{font-weight:600}.creator-profiles span{display:block;font-size:.9rem;margin-top:.3rem}.creator-about-aside figure{margin:0;background:#27000b;color:#f1e8e0;border-radius:6px;overflow:hidden}.creator-about-aside figcaption{padding:1rem 1.25rem;font-size:.85rem;line-height:1.6}.creator-role-note{margin:2rem 0;padding-top:1rem;border-top:1px solid #d7c8bb}.creator-writing{padding-left:1.2rem}.creator-writing li{margin-bottom:1.1rem}.creator-writing p{margin:.3rem 0}.creator-source-note{font-size:.9rem;border-top:1px solid #d7c8bb;padding-top:1rem}.creator-source-note h2{font-size:1.5rem}@media(max-width:760px){.creator-card,.creator-about{grid-template-columns:1fr}.creator-art{max-height:330px;overflow:hidden}.creator-art .creator-tablet{width:min(100%,330px);margin:auto}.creator-about-aside{max-width:420px}.creator-profiles{grid-template-columns:1fr}.header-inner nav{flex-wrap:wrap;justify-content:center}}
+.creator-signature{font-family:'Instrument Serif',serif;font-size:1.35rem;color:#633249;margin-block:1.2rem}
+
+.product-card{border:1px solid #d7c8bb;border-radius:8px;padding:clamp(1.4rem,4vw,3rem);background:#f0e7de}.product-card h2{margin-top:.35rem}.product-card p{max-width:72ch}
+</style>
+  <style>.lg-page { max-width: 70rem; padding-block: 2.5rem 4rem; font-size: 1rem; }
+.lg-intro { max-width: 53rem; }
+.lg-kicker { color: #71384f; font-size: 1rem; font-weight: 600; }
+.lg-page h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2.5rem,6vw,4rem); font-weight: 400; line-height: 1.1; margin: .6rem 0 1.3rem; }
+.lg-page p, .lg-page li { line-height: 1.7; }
+.lg-lede { font-size: 1.25rem; }
+.lg-subscribe { display:flex; flex-wrap:wrap; gap: .5rem 1.4rem; margin: 1.1rem 0; }
+.lg-subscribe a { display:inline-flex; align-items:center; min-height:44px; }
+.lg-filters { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: .8rem; align-items:end; margin:2rem 0 1rem; }
+.lg-filters label { display:grid; gap:.5rem; font-size:1rem; }
+.lg-filters input,.lg-filters select,.lg-filters button { font:inherit; font-size:1rem; min-height:48px; width:100%; max-width:100%; border:1px solid #927e89; border-radius:.4rem; background:#fff; color:#30232e; padding:.65rem .8rem; }
+.lg-filters select { appearance:none; padding-right:2rem; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%23553a4d' stroke-width='2'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .7rem center; }
+.lg-filters button { background:#61364e; color:#fff; cursor:pointer; }
+.lg-entries { display:grid; gap:1.4rem; max-width:60rem; }
+.lg-entry { padding:1.4rem; border:1px solid #cbbdc6; border-radius:.6rem; background:#fff; scroll-margin-top:2rem; overflow-wrap:anywhere; }
+.lg-entry h2 { font-family:'Instrument Serif',Georgia,serif; font-size:2rem; font-weight:400; line-height:1.2; margin:.8rem 0; }
+.lg-entry h2 a { color:inherit; text-decoration-thickness:1px; text-underline-offset:.16em; }
+.lg-entry-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; font-size:.9375rem; color:#594552; }
+.lg-status { border:1px solid #78616e; border-radius:1rem; padding:.15rem .65rem; color:#493042; background:#f4edf1; }
+.lg-page details { border-top:1px solid #dfd3da; padding-top:.3rem; }
+.lg-page summary { display:list-item; cursor:pointer; min-height:44px; padding:.65rem .2rem; font-size:1rem; }
+.lg-evidence { padding-left:1.2rem; }
+.lg-evidence p { margin:.3rem 0; }
+.lg-page code { overflow-wrap:anywhere; font-size:.9375rem; }
+.lg-page dt { font-weight:600; margin-top:.9rem; }
+.lg-page dd { margin:.25rem 0 0; line-height:1.65; }
+.lg-scope { max-width:54rem; margin-top:2rem; }
+.lg-page :focus-visible { outline:3px solid #71384f; outline-offset:3px; }
+.lg-page [hidden] { display:none !important; }
+@media(max-width:1000px) { .lg-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .lg-search { grid-column:1 / -1; } }
+@media(max-width:520px) { .lg-filters { grid-template-columns:minmax(0,1fr); } .lg-entry { padding:1rem; } }
+.header-inner nav a { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:70rem) {
+  .header-inner { grid-template-columns:1fr auto; padding-block:.65rem; row-gap:.3rem; }
+  .header-inner nav { grid-column:1 / -1; grid-row:2; flex-wrap:wrap; gap:.3rem 1.2rem; }
+  .header-inner .github-link { grid-column:2; grid-row:1; }
+}
+
+.lg-correction { padding:.75rem 1rem; border:1px solid #99788a; border-radius:.4rem; background:#f5edf2; }
+</style>
+  <link rel="alternate" type="application/json" href="https://nabu-observation-index.games-inc-5395.chatgpt.site/api/v1/projects.json" title="Nabu project catalog">
+
+  <style>.connection-wrap{padding:2rem 0 4rem}.connection-registry{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1.4rem 0 2rem}.connection-card,.connection-panel{padding:1.2rem;border:1px solid #c9bfb9;border-radius:.7rem;background:#fffdfb}.connection-card h2{font:600 1.25rem/1.35 sans-serif;margin:.2rem 0 .7rem}.connection-wrap input,.connection-wrap textarea{font:inherit;width:100%;min-width:0;padding:.7rem;border:1px solid #9e8b91;border-radius:.4rem;box-sizing:border-box}.connection-wrap label{display:block;font-weight:600;margin:1rem 0 .3rem}.connection-wrap button{font:600 1rem/1.4 sans-serif;min-height:48px;padding:.65rem 1rem;border:1px solid #6e3749;border-radius:.45rem;background:#713c50;color:white;cursor:pointer}.connection-wrap button.secondary{background:#f2ebe7;color:#552c3b}.connection-wrap button:disabled{opacity:.5;cursor:default}.connection-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}.connection-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(6rem,1fr);gap:1rem}.connection-wrap pre{max-height:32rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#efe9e5;padding:1rem;border-radius:.4rem;font-size:.9rem}.connection-wrap code{overflow-wrap:anywhere}.connection-wrap details{margin:1rem 0}.connection-wrap summary{cursor:pointer;font-weight:600;min-height:44px}.connection-wrap iframe{width:100%;height:740px;border:1px solid #7c8d95;border-radius:.6rem;background:#101b24}.connection-status{font-weight:650}.connection-note{font-size:.95rem}.connection-tag{display:inline-block;padding:.25rem .55rem;background:#ece1d8;border-radius:.3rem;font-size:.9rem}.connection-log{padding-left:1.3rem;max-height:20rem;overflow:auto}.connection-log li{margin:.5rem 0;overflow-wrap:anywhere}.connection-wrap [hidden]{display:none!important}.connection-schema{font-size:.9rem} @media(max-width:500px){.connection-form{grid-template-columns:1fr}.connection-wrap iframe{height:830px}.connection-panel{padding:1rem}.connection-actions button{flex:1 1 11rem}}
+
+.connection-wrap{overflow-wrap:anywhere}.connection-wrap #tool-panel{margin:1rem 0;padding:.6rem;border:1px solid #b8b0aa;border-radius:.45rem}.connection-wrap #tool-panel[open]{padding:.6rem}.connection-wrap #tool-panel>summary{padding:.5rem;font-size:1rem}
+</style>
+  
+
+
+
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="https://nabu-observation-index.games-inc-5395.chatgpt.site/" aria-label="Nabu home">Nabu<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/">Index</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/connections/" aria-current="page">Connections</a><a href="https://mitchell-d00.github.io/OneOwner-powered-by-MPLPB/">OneOwner</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/illustrations/">Illustrated catalog</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/looking-glass/">Looking Glass</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/projects/eleos/">Help</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/about/">About</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/turns/">Turns</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/archive/">Archive</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/developers/">API</a></nav>
+    <a class="github-link" href="https://github.com/mitchell-d00">GitHub</a>
+  </div></header>
+  <main id="content"><section class="subhero"><div class="wrap"><p class="eyebrow">Nabu · independent tools, explicit connections</p><h1>Find a capability.<br>Choose what runs.</h1><p class="subhero-lede">Discover a tool, approve a bounded experiment, and keep its result and evidence. Each project still works independently.</p></div></section><div class="wrap connection-wrap">
+<section aria-labelledby="registry-heading"><h2 id="registry-heading">Capability registry</h2><p>These are owner-published registrations. An advertised interface, an approved connection and a supported answer are separate claims.</p><label for="registry-search">Find a tool or capability</label><input id="registry-search" type="search" placeholder="Try experiment, source, collection or discovery"><div class="connection-registry"><article class="connection-card" data-connection-id="nabu"><span class="connection-tag">Discovery available</span><h2>Nabu</h2><p>Find independent projects, capabilities and retained evidence.</p><p class="connection-note">Public read-only HTTPS JSON discovery and a page-local browser connection client.</p><p><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/developers/">Read the contract</a></p></article><article class="connection-card" data-connection-id="emergence-lab"><span class="connection-tag">Candidate integration checked · approve before use</span><h2>Emergence Lab</h2><p>Run a bounded cellular contrast and retain its reported result in MPLPB.</p><p class="connection-note">A versioned MessageChannel adapter exposes fixed operations over the existing page-local EmergenceLab and MPLPB APIs, with explicit session/save approval and source-byte inventory.</p><p><a href="https://github.com/mitchell-d00/emergence-lab/blob/main/docs/NABU_CONNECTIONS.md">Read the contract</a></p></article><article class="connection-card" data-connection-id="mplpb"><span class="connection-tag">Through the lab adapter</span><h2>MPLPB source checker</h2><p>Retain this reported result in a new local collection and inspect its source support.</p><p class="connection-note">The lab adapter invokes the existing native createCollection/importSource/query/exportCollection API in a separate same-origin MPLPB frame; no other collection selector is exposed.</p><p><a href="https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages/blob/main/JAVASCRIPT-API.md">Read the contract</a></p></article><article class="connection-card" data-connection-id="oneowner"><span class="connection-tag">Not connected · not run</span><h2>OneOwner</h2><p>Use the everyday collection workspace independently.</p><p class="connection-note">Existing product and page-local API; an automatic OneOwner connection is not implemented by this first adapter.</p><p><a href="https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB/blob/main/docs/API.md">Read the contract</a></p></article></div>
+<p><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/api/v1/connections.json">Registry JSON</a> · <a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/api/v1/connection-protocol.js">Portable protocol</a> · <a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/api/v1/connections.js">Browser connection client</a> · <a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/connections/guide.html">API setup and limits</a> · <a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/connections/Nabu_Connections_Client_v1.0.zip">Download portable client ZIP</a></p></section>
+<section class="connection-panel" id="worked-connection"><h2>Try a connected experiment</h2><p><a href="https://mitchell-d00.github.io/emergence-lab/connected-workspace.html" target="_blank" rel="noopener">Open the tool-hosted workspace in its own tab</a> if embedded storage is blocked. It keeps the controls and engines together on the tool’s origin.</p><p>Run the same five-cell glider under Conway rules and a separate survival-at-two contrast. The existing lab supplies the results. Save them in a new MPLPB collection only if you choose.</p><p id="connection-state" class="connection-status" role="status" aria-live="polite">Not run. Connect the tool to begin.</p><div class="connection-actions"><button id="connect-tool">Connect Emergence Lab</button><button id="disconnect-tool" class="secondary" disabled>Disconnect</button></div>
+<details id="tool-panel" open><summary>Tool connection and approval panel</summary><div id="tool-frame" aria-label="Tool connection and approval"></div></details>
+<div class="connection-form"><div><label for="connection-seed">Experiment seed</label><input id="connection-seed" value="nabu-first-connection" maxlength="64"></div><div><label for="connection-steps">Generations · 1–120</label><input id="connection-steps" type="number" min="1" max="120" step="1" value="4"></div></div>
+<div class="connection-actions"><button id="run-comparison" disabled>Run comparison</button><button id="download-run" class="secondary" disabled>Download run receipt</button></div><p id="run-summary">No experiment executed through this page yet.</p><p id="receipt-check"></p><details><summary>Receipt digest</summary><code id="run-digest">Not run</code></details>
+<h3>Retain and question the source</h3><p>Saving is separate from running. The tool panel asks before a new local collection is created. Native Strict checks concern the explicitly supplied result text; they do not independently rerun the experiment.</p><div class="connection-actions"><button id="retain-run" disabled>Save in MPLPB</button><button id="export-source" class="secondary" disabled>Export source collection</button></div><p id="native-state">No source collection created by this connection.</p><p id="native-answer-summary" class="connection-status"></p><p id="native-citation" class="connection-note"></p><label for="native-question">Question for the native Strict reader</label><input id="native-question" maxlength="300" value="Save a run first to select its actual native record ID."><div class="connection-actions"><button id="ask-run" disabled>Ask about this source</button></div><details><summary>Native answer, citation and support fields</summary><pre id="native-reply">Not run</pre></details></section>
+<section class="connection-panel"><h2>Connection log</h2><p>Device-local operation outcomes include passed, failed, not run and not established. A lost response may leave an effect unknown; the client does not retry it automatically. The downloaded log includes the original requests and returned data, including native support and failure details. Download only what you choose to share.</p><ol id="connection-log" class="connection-log"></ol><div class="connection-actions"><button id="download-log" class="secondary" disabled>Download operation log</button></div></section>
+<section class="connection-panel"><h2>Register a candidate in your own instance</h2><p>Paste a compatible project manifest to validate and keep a device-local proposal. This does not alter Nabu's shared registry. Public registrations are reviewed and published by its owner; other operators control their own instances.</p><details><summary>Validate or export a project announcement</summary><label for="candidate-json">Manifest or candidate JSON · nabu-project-v1 / nabu-candidate-v1</label><textarea id="candidate-json" rows="9" maxlength="100000" spellcheck="false"></textarea><div class="connection-actions"><button id="validate-candidate">Validate local candidate</button><button id="download-candidate" class="secondary" disabled>Download candidate</button><button id="clear-candidates" class="secondary">Clear local candidates</button></div><p id="candidate-state" role="status">No candidate submitted through this page.</p></details></section>
+<p class="connection-note">The discovery service is public and read-only. Execution uses an explicitly approved browser connection, not a remote Nabu execution server. Your other collections and conversations are outside this adapter's method list. OneOwner's automatic connection remains not run; the native MPLPB reader is the connected checker in this demonstration.</p></div></main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <div><a class="wordmark" href="https://nabu-observation-index.games-inc-5395.chatgpt.site/" aria-label="Nabu home">Nabu<span>.</span></a><p>Public component hub and evidence index of Mitchell D. McPhetridge.</p></div>
+    <nav aria-label="Archive formats"><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/looking-glass/">Looking Glass</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/names/">How names work</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/illustrations/">Illustrations</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/archive/">Archive</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/llms.txt">AI index</a><a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/api/v1/projects.json">JSON catalog</a></nav>
+  </div></footer>
+
+<script>globalThis.NabuConnectionRegistry={"schema":"nabu-connections-v1","version":"1.0.0","reviewed_on":"2026-12-19","publication_policy":"Shared registrations are reviewed and owner-published. Browser announcements are device-local candidate proposals, not remote writes.","execution_policy":"Discovery grants no execution authority. Session approval and the separate local save action remain explicit.","projects":[{"id":"nabu","name":"Nabu","simple":"Find independent projects, capabilities and retained evidence.","technical":"Public read-only HTTPS JSON discovery and a page-local browser connection client.","registration":"owner-published","connection_state":"Discovery available","guide":"https://nabu-observation-index.games-inc-5395.chatgpt.site/developers/","operations":["catalog.search","connections.find"],"last_check":{"status":"passed","reviewed_on":"2026-12-19","scope":"Authored candidate integration: 22/22 checks on actual lab/native engines, including native support and withholding, export, approvals and stale/withdrawn/missing and injected partial-import controls. Candidate fixture, not live publication or independent usability.","report":"https://github.com/mitchell-d00/emergence-lab/blob/main/docs/connections/QUALIFICATION.md"},"tags":["discovery","catalog","API"]},{"id":"emergence-lab","name":"Emergence Lab","simple":"Run a bounded cellular contrast and retain its reported result in MPLPB.","technical":"A versioned MessageChannel adapter exposes fixed operations over the existing page-local EmergenceLab and MPLPB APIs, with explicit session/save approval and source-byte inventory.","registration":"owner-published","connection_state":"Candidate integration checked · approve before use","entry":"https://mitchell-d00.github.io/emergence-lab/connections.html","manifest_digest":"89fa3624da9655962d30a57e86cf1f320b7308af20d73b36598b9f7c5afbd5fd","manifest_url":"https://mitchell-d00.github.io/emergence-lab/.well-known/nabu-project.json","guide":"https://github.com/mitchell-d00/emergence-lab/blob/main/docs/NABU_CONNECTIONS.md","operations":["describe","lab.compare"],"last_check":{"status":"passed","reviewed_on":"2026-12-19","scope":"Authored candidate integration: 22/22 checks on actual lab/native engines, including native support and withholding, export, approvals and stale/withdrawn/missing and injected partial-import controls. Candidate fixture, not live publication or independent usability.","report":"https://github.com/mitchell-d00/emergence-lab/blob/main/docs/connections/QUALIFICATION.md"},"tags":["experiment","simulation","cellular automata","comparison"]},{"id":"mplpb","name":"MPLPB source checker","simple":"Retain this reported result in a new local collection and inspect its source support.","technical":"The lab adapter invokes the existing native createCollection/importSource/query/exportCollection API in a separate same-origin MPLPB frame; no other collection selector is exposed.","registration":"owner-published","connection_state":"Through the lab adapter","guide":"https://github.com/mitchell-d00/Combined-MPLPB-A-closed-local-ledger-of-pages-that-answers-only-from-those-pages/blob/main/JAVASCRIPT-API.md","operations":["ledger.retain","ledger.query","ledger.export"],"last_check":{"status":"passed","reviewed_on":"2026-12-19","scope":"Authored candidate integration: 22/22 checks on actual lab/native engines, including native support and withholding, export, approvals and stale/withdrawn/missing and injected partial-import controls. Candidate fixture, not live publication or independent usability.","report":"https://github.com/mitchell-d00/emergence-lab/blob/main/docs/connections/QUALIFICATION.md"},"tags":["source","evidence","collection","strict"],"connection_via":"emergence-lab"},{"id":"oneowner","name":"OneOwner","simple":"Use the everyday collection workspace independently.","technical":"Existing product and page-local API; an automatic OneOwner connection is not implemented by this first adapter.","registration":"declared","connection_state":"Not connected · not run","guide":"https://github.com/mitchell-d00/OneOwner-powered-by-MPLPB/blob/main/docs/API.md","operations":[],"last_check":{"status":"not-run","scope":"No OneOwner bridge execution claimed."},"tags":["workspace","notes","collection"]}],"statuses":"Keep registration, call outcome, integrity and native support distinct. Failed, not-run, withdrawn and not-established remain visible.","status_reference":"https://nabu-observation-index.games-inc-5395.chatgpt.site/api/v1/work-status.json"};</script>
+<script>'use strict';
+(() => {
+  for (const button of document.querySelectorAll('[data-copy-starter]')) {
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copyStarter);
+      const status = button.parentElement.querySelector('.starter-status');
+      if (!source || !status) return;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = 'Copied. Paste it into your chat.';
+      } catch {
+        status.textContent = 'Select the starter text above and copy it manually.';
+      }
+    });
+  }
+})();
+</script>
+<script>/* Nabu connection protocol v1. MIT; Mitchell D. McPhetridge. */
+(function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.NabuConnectionProtocol=api;})(globalThis,function(){
+ 'use strict';
+ const PROTOCOL='nabu-connection-v1';
+ function object(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+ function keys(v,allowed,required=allowed){if(!object(v)||Object.keys(v).some(k=>!allowed.includes(k))||required.some(k=>!Object.hasOwn(v,k)))throw Error('Unexpected or missing fields');}
+ function text(v,max=120){if(typeof v!=='string'||!v.trim()||v.length>max||/[\u0000-\u001f]/u.test(v))throw Error('Invalid text');return v;}
+ function canonical(v,depth=0){if(depth>40)throw Error('Object too deep');if(v===null||typeof v==='boolean'||typeof v==='string')return JSON.stringify(v);if(typeof v==='number'&&Number.isFinite(v))return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(x=>canonical(x,depth+1)).join(',')+']';if(object(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k],depth+1)).join(',')+'}';throw Error('Value is not JSON');}
+ async function digest(v){const bytes=new TextEncoder().encode(canonical(v));if(bytes.length>2000000)throw Error('Packet exceeds two megabytes');const crypto=globalThis.crypto||(typeof require==='function'?require('node:crypto').webcrypto:null);if(!crypto?.subtle)throw Error('Secure-context digest support is unavailable');return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+ function schema(spec,depth=0){if(depth>8||!object(spec))throw Error('Invalid input schema');if(spec.type==='object'){keys(spec,['type','properties','required','additionalProperties']);if(spec.additionalProperties!==false||!object(spec.properties)||Object.keys(spec.properties).length>30||!Array.isArray(spec.required)||new Set(spec.required).size!==spec.required.length||spec.required.some(x=>!Object.hasOwn(spec.properties,x)))throw Error('Invalid object schema');for(const [key,value] of Object.entries(spec.properties)){if(!/^[a-zA-Z][a-zA-Z0-9_]{0,79}$/u.test(key))throw Error('Invalid argument name');schema(value,depth+1);}}
+  else if(spec.type==='string'){keys(spec,['type','minLength','maxLength']);if(!Number.isInteger(spec.minLength)||!Number.isInteger(spec.maxLength)||spec.minLength<0||spec.maxLength<spec.minLength||spec.maxLength>10000)throw Error('Invalid text bounds');}
+  else if(['integer','number'].includes(spec.type)){keys(spec,['type','minimum','maximum']);if(!Number.isFinite(spec.minimum)||!Number.isFinite(spec.maximum)||spec.minimum>spec.maximum||Math.abs(spec.maximum)>1e12||Math.abs(spec.minimum)>1e12)throw Error('Invalid numeric bounds');}
+  else if(spec.type==='boolean')keys(spec,['type']);else throw Error('Unsupported schema type');return spec;
+ }
+ function input(value,spec){schema(spec);if(spec.type==='object'){keys(value,Object.keys(spec.properties),spec.required);for(const [key,v] of Object.entries(value))input(v,spec.properties[key]);}else if(spec.type==='string'){if(typeof value!=='string'||value.length<spec.minLength||value.length>spec.maxLength||/[\u0000-\u001f]/u.test(value))throw Error('Invalid text');}else if(spec.type==='boolean'){if(typeof value!=='boolean')throw Error('Invalid boolean');}else if(typeof value!=='number'||!Number.isFinite(value)||(spec.type==='integer'&&!Number.isInteger(value))||value<spec.minimum||value>spec.maximum)throw Error('Number outside declared bounds');return value;}
+ function request(v,session,declared){keys(v,['protocol','session','id','operation','args']);if(v.protocol!==PROTOCOL||v.session!==session)throw Error('Protocol or session mismatch');text(v.id,80);if(!object(declared)||!Object.hasOwn(declared,v.operation))throw Error('Unknown operation');input(v.args,declared[v.operation].input);return v;}
+ function manifest(v){keys(v,['schema','id','name','simple','technical','version','status','transport','entry','operations','limits','assets','guide']);if(v.schema!=='nabu-project-v1')throw Error('Unknown manifest schema');if(!/^[a-z][a-z0-9-]{1,79}$/u.test(v.id))throw Error('Invalid project ID');for(const k of ['name','simple','technical','version','status','guide'])text(v[k],k==='technical'?1500:500);if(v.transport!==PROTOCOL)throw Error('Unsupported connection transport');for(const field of ['entry','guide']){const u=new URL(v[field]);if(u.protocol!=='https:'&&!(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname)))throw Error('Entry and guide need HTTPS or explicit loopback');if(u.username||u.password||(field==='entry'&&u.hash))throw Error('Invalid connection URL');}
+  if(!object(v.operations)||!Object.keys(v.operations).length||Object.keys(v.operations).length>30)throw Error('Missing capabilities');for(const [name,op] of Object.entries(v.operations)){if(!/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*$/u.test(name))throw Error('Invalid operation name');keys(op,['effect','input']);if(!['read','local-write'].includes(op.effect))throw Error('Unsupported operation effect');schema(op.input);}
+  if(!object(v.limits)||Object.keys(v.limits).length>20||Object.values(v.limits).some(x=>!Number.isInteger(x)||x<1||x>2000000))throw Error('Invalid execution limits');if(!object(v.assets)||!Object.keys(v.assets).length||Object.entries(v.assets).some(([k,s])=>k.startsWith('/')||k.includes('..')||!/^[a-f0-9]{64}$/u.test(s)))throw Error('Invalid asset inventory');return JSON.parse(canonical(v));
+ }
+ async function seal(body){return {...body,digest:await digest(body)};}
+ async function verify(receipt){if(!object(receipt)||receipt.schema!=='nabu-run-v1'||typeof receipt.digest!=='string')return false;const {digest:claimed,...body}=receipt;return /^[a-f0-9]{64}$/u.test(claimed)&&claimed===await digest(body);}
+ return Object.freeze({PROTOCOL,object,keys,text,canonical,digest,schema,input,request,manifest,seal,verify});
+});
+</script>
+<script>/* Nabu browser connection client. MIT; Mitchell D. McPhetridge. */
+'use strict';
+(() => {
+ const P=globalThis.NabuConnectionProtocol;
+ let registry=null;
+ const clone=v=>JSON.parse(P.canonical(v));
+ async function ready(){if(!registry && typeof globalThis.Nabu?.connections==='function')registry=clone(globalThis.Nabu.connections());if(!registry && globalThis.NabuConnectionRegistry)registry=clone(globalThis.NabuConnectionRegistry);if(!registry){const r=await fetch('/api/v1/connections.json',{cache:'no-store'});if(!r.ok)throw Error('Connection registry unavailable');const value=await r.json();if(value.schema!=='nabu-connections-v1'||!Array.isArray(value.projects))throw Error('Unsupported registry');registry=value;}return clone(registry);}
+ class Session{
+  constructor(record,host){this.record=record;this.host=host;this.pending=new Map();this.channel=null;this.session=null;this.frame=null;this.closed=false;this.connected=false;}
+  async open(){if(!(this.host instanceof HTMLElement))throw Error('Choose a visible tool panel');const entry=new URL(this.record.entry);if(entry.protocol!=='https:')throw Error('Published connections require HTTPS');
+   this.frame=document.createElement('iframe');this.frame.title=this.record.name+' connection approval';this.frame.src=entry.href;this.host.replaceChildren(this.frame);
+   return new Promise((resolve,reject)=>{const channel=new MessageChannel(),nonce=crypto.randomUUID();this.channel=channel.port1;let complete=false;
+    const timeout=setTimeout(()=>fail('Connection approval timed out; no engine action was requested.'),120000);
+    const fail=message=>{if(complete)return;complete=true;clearTimeout(timeout);this.close();reject(Error(message));};
+    this.channel.onmessage=async event=>{const r=event.data;if(complete){this.receive(r);return;}if(!r||r.protocol!==P.PROTOCOL||r.nonce!==nonce)return;if(r.type==='rejected'){fail(r.error||'Connection declined');return;}if(r.type!=='connected')return;
+     try{const manifest=P.manifest(r.manifest);if(manifest.status!=='declared')throw Error('This capability declaration is not active.');const digest=await P.digest(manifest);if(digest!==r.manifest_digest||digest!==this.record.manifest_digest)throw Error('Manifest differs from the owner-published registration. No operation was requested.');if(typeof r.session!=='string'||!r.session)throw Error('Missing adapter session');this.manifest=manifest;this.session=r.session;complete=true;this.connected=true;clearTimeout(timeout);resolve(this);}catch(e){fail(e.message);}};
+    this.channel.start();this.frame.addEventListener('load',()=>{if(!complete)this.frame.contentWindow.postMessage({protocol:P.PROTOCOL,type:'connect',nonce},entry.origin,[channel.port2]);},{once:true});
+   });
+  }
+  receive(r){if(this.closed)return;if(r?.protocol===P.PROTOCOL&&r.session===this.session&&r.type==='disconnected'){this.close();this.host.dispatchEvent(new CustomEvent('nabu-connection-closed'));return;}if(!r||r.protocol!==P.PROTOCOL||r.session!==this.session||!this.pending.has(r.id))return;const item=this.pending.get(r.id);this.pending.delete(r.id);clearTimeout(item.timer);if(!['passed','failed','not-run'].includes(r.status)){item.resolve({status:'not-established',error:'Unrecognized response; effect is not established.'});return;}item.resolve(clone(r));}
+  async invoke(operation,args={}){if(this.closed||!this.connected)return {status:'not-run',error:'Connect and approve a session first.'};if(this.pending.size)return {status:'not-run',error:'Wait for the current operation.'};const id=crypto.randomUUID();let request;
+   try{request={protocol:P.PROTOCOL,session:this.session,id,operation,args:clone(args)};P.request(request,this.session,this.manifest.operations);}catch(e){return {id,status:'not-run',error:e.message};}
+   return new Promise(resolve=>{const timer=setTimeout(()=>{this.pending.delete(id);resolve({id,status:'not-established',error:'No response before the timeout. The operation may have executed; it was not retried.',may_have_executed:true});},120000);this.pending.set(id,{resolve,timer});this.channel.postMessage(request);});
+  }
+  close(){this.closed=true;this.connected=false;this.channel?.close();this.frame?.remove();for(const [id,item] of this.pending){clearTimeout(item.timer);item.resolve({id,status:'not-established',error:'Connection closed after request; effect is not established.',may_have_executed:true});}this.pending.clear();}
+ }
+ async function candidates(){try{const rows=JSON.parse(localStorage.getItem('nabu-connection-candidates-v1')||'[]');return Array.isArray(rows)?rows.filter(x=>x?.schema==='nabu-candidate-v1').slice(0,50):[];}catch{return [];}}
+ async function announce(value){const manifest=P.manifest(value),id=await P.digest(manifest);const packet={schema:'nabu-candidate-v1',id,status:'proposed',publication:'device-local; not published in the shared registry',recorded_at:new Date().toISOString(),manifest};const rows=await candidates();if(!rows.some(x=>x.id===id)){if(rows.length>=50)throw Error('Local candidate limit reached; export or clear candidates first.');rows.push(packet);}let stored=true;try{localStorage.setItem('nabu-connection-candidates-v1',JSON.stringify(rows));}catch{stored=false;}return {...packet,stored};}
+ globalThis.NabuConnections=Object.freeze({version:'1.0.0',ready,async find(query=''){const r=await ready(),q=String(query).toLowerCase();return r.projects.filter(x=>P.canonical(x).toLowerCase().includes(q));},async connect(id,host){const r=await ready(),record=r.projects.find(x=>x.id===id);if(!record||record.registration!=='owner-published'||!record.entry)throw Error('This project has no owner-published executable connection.');return new Session(record,host).open();},announce,candidates,clearCandidates(){localStorage.removeItem('nabu-connection-candidates-v1');},verifyReceipt:P.verify});
+})();
+</script>
+<script>'use strict';
+(() => {
+ const A=globalThis.NabuConnections,$=id=>document.getElementById(id);let session=null,run=null,lastReceipt=null,retained=null,backup=null,candidate=null,busy=false;const log=[];
+ const tell=text=>{$('connection-state').textContent=text;};
+ function controls(){for(const id of ['run-comparison','retain-run','ask-run','export-source'])$(id).disabled=busy||!session||(id!=='run-comparison'&&!run)||(id==='ask-run'||id==='export-source')&&!retained;$('connect-tool').disabled=busy||!!session;$('disconnect-tool').disabled=!session;}
+ function download(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+ function record(operation,response,request=null){const item={recorded_at:new Date().toISOString(),operation,status:response.status,id:response.id||null,error:response.error||null,request:request===null?null:JSON.parse(JSON.stringify(request)),response:JSON.parse(JSON.stringify(response)),scope:'Operation outcome, receipt integrity and native support remain distinct.'};log.push(item);const row=document.createElement('li');row.textContent=operation+' · '+response.status+(response.error?' · '+response.error:'');$('connection-log').append(row);$('download-log').disabled=false;}
+ async function invoke(operation,args){if(busy)return;busy=true;controls();if(operation==='ledger.retain'){$('tool-panel').open=true;$('tool-panel').scrollIntoView({block:'start'});}tell(operation==='ledger.retain'?'Approve or decline saving inside the tool panel.':'Waiting for '+operation+'…');let response;try{response=await session.invoke(operation,args);}catch(e){response={status:'not-established',error:e.message};}record(operation,response,args);busy=false;controls();tell(response.status+(response.error?': '+response.error:''));return response;}
+ $('connect-tool').onclick=async()=>{const registry=await A.ready(),entry=registry.projects.find(x=>x.id==='emergence-lab');if(location.origin!==new URL(entry.entry).origin){location.assign(new URL('connected-workspace.html',entry.entry).href);return;}busy=true;controls();tell('In the tool panel, check this site’s address and allow or decline the connection.');try{$('tool-panel').open=true;session=await A.connect('emergence-lab',$('tool-frame'));$('tool-panel').open=false;tell('Connected. Choose a seed and run the comparison.');record('connect',{status:'passed'});}catch(e){tell('Connection not run: '+e.message);record('connect',{status:'not-run',error:e.message});}busy=false;controls();};
+ $('disconnect-tool').onclick=()=>{session?.close();session=null;run=null;retained=null;busy=false;controls();tell('Disconnected. Explicitly saved native collections remain in their browser storage.');record('disconnect',{status:'passed'});};
+ $('run-comparison').onclick=async()=>{const r=await invoke('lab.compare',{seed:$('connection-seed').value,steps:Number($('connection-steps').value)});if(r?.status==='passed'){run=r.data;lastReceipt=run;retained=null;backup=null;$('native-state').textContent='This new run is not yet saved. Previous saved sources remain separate.';$('native-answer-summary').textContent='';$('native-citation').textContent='';$('native-reply').textContent='Not run';$('run-summary').textContent='A: '+run.result.measurementA.living+' living cells; B: '+run.result.measurementB.living+' after '+run.result.executedA+' / '+run.result.executedB+' generations. Reported by the existing lab API.';$('run-digest').textContent=run.digest;$('download-run').disabled=false;$('receipt-check').textContent=await A.verifyReceipt(run)?'Receipt digest matches the retained bytes. Independent execution is not established by this check.':'Receipt integrity failed.';controls();}};
+ $('retain-run').onclick=async()=>{const r=await invoke('ledger.retain',{receiptId:run.id});if(r?.status==='passed'&&r.data.status==='saved'){retained=r.data;$('tool-panel').open=false;$('native-state').scrollIntoView({block:'nearest'});$('native-question').value='What is Experiment seed for record '+retained.import.id+'?';$('native-state').textContent='Saved in new native collection '+retained.corpus+'. This source is explicitly supplied local experiment output.';controls();}else if(r?.data?.corpus){$('native-state').textContent='Partial effect: collection '+r.data.corpus+' exists, but the source import failed. Inspect the operation log; no rollback is claimed.';}else if(r?.data?.reason)tell(r.data.reason);};
+ $('ask-run').onclick=async()=>{const r=await invoke('ledger.query',{receiptId:run.id,question:$('native-question').value});if(r?.status==='passed'){const reader=r.data.result.reader;$('native-reply').textContent=JSON.stringify(r.data.result,null,2);$('native-answer-summary').textContent='Native status: '+reader.kind+'. '+(reader.text||'');$('native-citation').textContent=reader.citation?'Citation: '+(typeof reader.citation==='string'?reader.citation:JSON.stringify(reader.citation)):'';$('native-state').textContent='Native call completed. Read its support label and citation separately from the operation status.';}};
+ $('export-source').onclick=async()=>{const r=await invoke('ledger.export',{receiptId:run.id});if(r?.status==='passed'){backup=r.data.backup;download(backup,'nabu-mplpb-collection-'+run.id+'.json');}};
+ $('download-run').onclick=()=>lastReceipt&&download(lastReceipt,'nabu-run-'+lastReceipt.id+'.json');$('download-log').onclick=()=>download({schema:'nabu-connection-log-v1',scope:'Device-local operations observed through this page; not a complete server activity history.',events:log},'nabu-connection-log.json');
+ $('validate-candidate').onclick=async()=>{try{let value=JSON.parse($('candidate-json').value);if(value?.schema==='nabu-candidate-v1'){if(await NabuConnectionProtocol.digest(NabuConnectionProtocol.manifest(value.manifest))!==value.id)throw Error('Candidate manifest digest differs');value=value.manifest;}candidate=await A.announce(value);$('candidate-state').textContent='Proposed on this device; '+(candidate.stored?'saved locally.':'storage unavailable; download it to keep it.')+' Shared catalog unchanged.';$('download-candidate').disabled=false;}catch(e){$('candidate-state').textContent='Candidate rejected: '+e.message;}};
+ $('download-candidate').onclick=()=>candidate&&download(candidate,'nabu-candidate-'+candidate.manifest.id+'.json');$('clear-candidates').onclick=()=>{A.clearCandidates();candidate=null;$('candidate-state').textContent='Device-local candidates cleared. Shared registrations were not modified.';$('download-candidate').disabled=true;};
+ $('registry-search').oninput=async()=>{const rows=await A.find($('registry-search').value);for(const card of document.querySelectorAll('[data-connection-id]'))card.hidden=!rows.some(r=>r.id===card.dataset.connectionId);};
+ $('tool-frame').addEventListener('nabu-connection-closed',()=>{session=null;run=null;retained=null;busy=false;controls();tell('The tool disconnected. Earlier displayed answers are prior observations; saved sources remain separate.');record('disconnect',{status:'passed'});});
+ addEventListener('pagehide',()=>session?.close());A.ready().then(registry=>{const entry=registry.projects.find(x=>x.id==='emergence-lab');if(location.origin!==new URL(entry.entry).origin){$('connect-tool').textContent='Open connected workspace';tell('Start on the tools’ origin to keep native browser storage available.');}controls();}).catch(e=>tell('Registry unavailable: '+e.message));controls();
+})();
+</script>
+</body>
+</html>

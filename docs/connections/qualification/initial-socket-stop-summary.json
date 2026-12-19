@@ -1,0 +1,7 @@
+{
+  "source_kind": "Retrospective summary of the observed tool return; not a byte-for-byte original stdout file.",
+  "outcome": "not-run",
+  "stage": "ThreadingHTTPServer socket creation before browser tests",
+  "error": "PermissionError: [Errno 1] Operation not permitted",
+  "resolution": "The authorized isolated project test was rerun with required execution permission."
+}

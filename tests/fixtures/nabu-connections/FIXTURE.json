@@ -1,0 +1,18 @@
+{
+  "scope": "Generated candidate Nabu UI and actual client sources. Isolated compatibility fixture, not deployed-site observation.",
+  "files": [
+    "/api/v1/connection-protocol.js",
+    "/api/v1/connections.js",
+    "/api/v1/connections.json",
+    "/assets/cast-prompts.js",
+    "/assets/cast.css",
+    "/assets/clio.css",
+    "/assets/connections-ui.js",
+    "/assets/connections.css",
+    "/assets/creator.css",
+    "/assets/imp.css",
+    "/assets/looking-glass.css",
+    "/assets/site.css",
+    "/assets/standalone-tools.css"
+  ]
+}

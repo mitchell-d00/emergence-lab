@@ -1,0 +1,118 @@
+{
+  "schema": "nabu-project-v1",
+  "id": "emergence-lab",
+  "name": "Emergence Lab",
+  "simple": "Run a bounded cellular contrast and retain its reported result in MPLPB.",
+  "technical": "A versioned MessageChannel adapter exposes fixed operations over the existing page-local EmergenceLab and MPLPB APIs, with explicit session/save approval and source-byte inventory.",
+  "version": "1.0.0",
+  "status": "declared",
+  "transport": "nabu-connection-v1",
+  "entry": "https://mitchell-d00.github.io/emergence-lab/connections.html",
+  "operations": {
+    "describe": {
+      "effect": "read",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "lab.compare": {
+      "effect": "read",
+      "input": {
+        "type": "object",
+        "properties": {
+          "seed": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "seed",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ledger.retain": {
+      "effect": "local-write",
+      "input": {
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "receiptId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ledger.query": {
+      "effect": "read",
+      "input": {
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "receiptId",
+          "question"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ledger.export": {
+      "effect": "read",
+      "input": {
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "receiptId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "limits": {
+    "comparison_steps": 120,
+    "requests_per_session": 50,
+    "receipt_bytes": 2000000
+  },
+  "assets": {
+    "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
+    "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
+    "app.js": "57412f18c247bd459b3d5b59d99e96f275e9997c2d1e06561fdf466e9774810b",
+    "connection-protocol.js": "e71af0c5136d57da255c535ddbf2ee6045f4eb1ad2ebe714d6cffb574aabc0a8",
+    "nabu-bridge.js": "211f16ec45d8d73f4c9813a4784ca8cf5ab93b579d922ed1145f01621916da11",
+    "connections.html": "10df766c38f13bb2b46e017fb2b81dfa9638e318a2c9a747698fc6f57893ff8c",
+    "standalone.html": "9253bae98a94f3e50053e9bc9e2b8acd9fae679e589fbf02beb7511b4b851c33",
+    "connection-contracts.json": "9f3d1860bb9c6f1ecb35f85f5904b468cda2dc25ecab9746aaefc4f484b84ae5"
+  },
+  "guide": "https://github.com/mitchell-d00/emergence-lab/blob/main/docs/NABU_CONNECTIONS.md"
+}

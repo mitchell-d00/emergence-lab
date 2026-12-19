@@ -228,3 +228,13 @@ A live, AI-operated walkthrough found unnamed sliders, stale notices after chang
 [Walkthrough, original demo result and regression evidence](docs/qualification-v1.7.1/README.md). This is software and usability evidence, with emulated tablet/phone controls. Physical iPad/Safari feel, output latency and listening remain user checks.
 
 **Cellular cat-purr check:** choose **Cat-like purr garden** in the listening presets, then enable sound. It uses a low one-octave register (about 33–58 Hz at A4 = 440 Hz), a 25 Hz amplitude pulse, fuller low overtones and long soft notes. Surviving cells can sustain the texture. Selecting only the Purr-like voice retains your current musical pitches. The preset changes sound settings, not cells or rules.
+
+## Connect through Nabu
+
+[Open the connected workspace](https://mitchell-d00.github.io/emergence-lab/connected-workspace.html) · [Discover it in Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/connections/) · [Adapter contract](docs/NABU_CONNECTIONS.md).
+
+The tool-hosted workspace combines a portable Nabu client/registry snapshot with an explicit browser connection to the existing lab and native MPLPB reader. Approve the session, run a bounded silent glider comparison, and separately choose whether to save its reported result in a new native collection. Strict questions use the actual imported record ID; native support remains distinct from receipt integrity and from independently reproducing an experiment. Download run/log JSON and a native source-collection backup.
+
+Using the tools’ own origin avoids the cross-site embedded-storage refusal retained in the qualification record. The reader's storage gate and proof rules are unchanged. Browsers can partition storage between contexts, so use collection exports for portability. OneOwner's automatic adapter remains not run. The original lab, portable standalone edition and individual APIs still work independently.
+
+Build the lab and capability manifest with `python build.py`; package the checked Nabu snapshot with `python build_connections.py`. Their `--check` options detect stale outputs. The common protocol uses ordinary JSON contracts and MessageChannel; no model provider, account or secret API key is required. Initial engine loading needs network, and the adapter expects MPLPB at its documented same-origin path. A completely disconnected multi-app installation is not asserted.
