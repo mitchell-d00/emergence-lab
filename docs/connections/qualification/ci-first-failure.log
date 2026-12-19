@@ -1,0 +1,103 @@
+##[group]Run python tests/connections_qa.py
+2026-12-19T23:09:19.0266516Z [36;1mpython tests/connections_qa.py[0m
+2026-12-19T23:09:19.0303944Z shell: /usr/bin/bash -e {0}
+2026-12-19T23:09:19.0304142Z env:
+2026-12-19T23:09:19.0304351Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:09:19.0304696Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T23:09:19.0305061Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:09:19.0305357Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:09:19.0305650Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:09:19.0305949Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T23:09:19.0306201Z ##[endgroup]
+2026-12-19T23:09:21.7892887Z no engine frame or source action before connection: True
+2026-12-19T23:09:22.0638809Z declined connection recorded as not run: True
+2026-12-19T23:09:22.1458078Z approval precedes engines: True
+2026-12-19T23:09:22.2476806Z connection approved with matching manifest: True
+2026-12-19T23:09:22.5137480Z real glider contrast returns five versus two: True
+2026-12-19T23:09:22.5162361Z receipt bytes verify: True
+2026-12-19T23:09:22.5191685Z running has not loaded native persistence: True
+2026-12-19T23:09:22.5759449Z excessive budget is not dispatched: True
+2026-12-19T23:09:22.7324462Z declining save creates no native frame: True
+2026-12-19T23:09:42.3384612Z actual native import succeeded: True
+2026-12-19T23:09:42.7184495Z native Strict supports the retained seed field: True
+2026-12-19T23:09:42.9998658Z missing evidence remains withheld: True
+2026-12-19T23:09:43.0825648Z portable native collection is exported: True
+2026-12-19T23:09:43.0826039Z no uncaught browser errors: True
+2026-12-19T23:09:43.2546951Z no page overflow at 820px: True
+2026-12-19T23:09:43.4000885Z no page overflow at 390px: True
+2026-12-19T23:09:43.5234479Z tool-side disconnect is reflected by its caller: True
+2026-12-19T23:09:44.5861114Z stale connection is rejected before an engine operation: True
+2026-12-19T23:09:45.4373355Z withdrawn connection is rejected before an engine operation: True
+2026-12-19T23:09:46.3103411Z missing connection is rejected before an engine operation: True
+2026-12-19T23:11:56.4982043Z Traceback (most recent call last):
+2026-12-19T23:11:56.4989859Z   File "/home/runner/work/emergence-lab/emergence-lab/tests/connections_qa.py", line 131, in <module>
+2026-12-19T23:11:56.4990591Z     if __name__=='__main__':main()
+2026-12-19T23:11:56.4990818Z                             ^^^^^^
+2026-12-19T23:11:56.4991225Z   File "/home/runner/work/emergence-lab/emergence-lab/tests/connections_qa.py", line 117, in main
+2026-12-19T23:11:56.4995001Z     tool=page.frame_locator('#tool-frame iframe');tool.get_by_role('button',name='Allow this session',exact=True).click();page.wait_for_function("document.getElementById('connection-state').textContent.startsWith('Connected')");page.get_by_role('button',name='Run comparison',exact=True).click();page.wait_for_function("!document.getElementById('download-run').disabled");page.get_by_role('button',name='Save in MPLPB',exact=True).click();tool.get_by_role('button',name='Save to a new MPLPB collection',exact=True).click();page.wait_for_function("document.getElementById('native-state').textContent.startsWith('Partial effect')",timeout=120000);check('failed native import retains the created collection effect','Partial effect' in page.locator('#native-state').inner_text());before_retry=page.locator('#connection-log li').count();page.get_by_role('button',name='Save in MPLPB',exact=True).click();page.wait_for_function("n=>document.querySelectorAll('#connection-log li').length>n && document.querySelector('#connection-log li:last-child').textContent.includes('failed')",arg=before_retry);native_frame=next(f for f in page.frames if f.url.startswith('https://mitchell-d00.github.io'+NATIVE));check('failed import retry does not create a duplicate collection',native_frame.evaluate('globalThis.testCreateCalls')==1);context.close();continue
+2026-12-19T23:11:56.4999653Z                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T23:11:56.5019684Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11599, in wait_for_function
+2026-12-19T23:11:56.5020517Z     self._sync(
+2026-12-19T23:11:56.5021165Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+2026-12-19T23:11:56.5021854Z     return task.result()
+2026-12-19T23:11:56.5022113Z            ^^^^^^^^^^^^^
+2026-12-19T23:11:56.5022657Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_page.py", line 1110, in wait_for_function
+2026-12-19T23:11:56.5023223Z     return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+2026-12-19T23:11:56.5023565Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T23:11:56.5024061Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 878, in wait_for_function
+2026-12-19T23:11:56.5024579Z     await self._channel.send("waitForFunction", self._timeout, params)
+2026-12-19T23:11:56.5025089Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 69, in send
+2026-12-19T23:11:56.5025559Z     return await self._connection.wrap_api_call(
+2026-12-19T23:11:56.5025807Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T23:11:56.5026272Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+2026-12-19T23:11:56.5026847Z     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+2026-12-19T23:11:56.5027469Z playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 120000ms exceeded.
+2026-12-19T23:11:56.5359590Z ##[error]Process completed with exit code 1.
+2026-12-19T23:11:56.5426231Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T23:11:56.5426457Z with:
+2026-12-19T23:11:56.5426631Z   name: browser-interaction-evidence
+2026-12-19T23:11:56.5426846Z   path: qa-output/
+2026-12-19T23:11:56.5427020Z   if-no-files-found: warn
+2026-12-19T23:11:56.5427207Z   compression-level: 6
+2026-12-19T23:11:56.5427382Z   overwrite: false
+2026-12-19T23:11:56.5427552Z   include-hidden-files: false
+2026-12-19T23:11:56.5427737Z env:
+2026-12-19T23:11:56.5427941Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:11:56.5428318Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T23:11:56.5428847Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:11:56.5429138Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:11:56.5429453Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:11:56.5429752Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T23:11:56.5430038Z ##[endgroup]
+2026-12-19T23:11:56.6809528Z (node:5316) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T23:11:56.6810094Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T23:11:56.6888938Z With the provided path, there will be 25 files uploaded
+2026-12-19T23:11:56.6893088Z Artifact name is valid!
+2026-12-19T23:11:56.6893563Z Root directory input is valid!
+2026-12-19T23:11:57.0427160Z Beginning upload of artifact content to blob storage
+2026-12-19T23:11:57.5915228Z (node:5316) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T23:11:58.5961208Z Uploaded bytes 8388608
+2026-12-19T23:11:58.8162230Z Uploaded bytes 16777216
+2026-12-19T23:11:59.1197357Z Uploaded bytes 24150552
+2026-12-19T23:11:59.2011429Z Finished uploading artifact content to blob storage!
+2026-12-19T23:11:59.2012175Z SHA256 digest of uploaded artifact zip is 9ea3d249a232133dd76a71a1331be1980fbebd5c9b17fa55387c325d98de58c6
+2026-12-19T23:11:59.2013343Z Finalizing artifact upload
+2026-12-19T23:11:59.5694888Z Artifact browser-interaction-evidence.zip successfully finalized. Artifact ID 17335766084
+2026-12-19T23:11:59.5695880Z Artifact browser-interaction-evidence has been successfully uploaded! Final size is 24150552 bytes. Artifact ID is 17335766084
+2026-12-19T23:11:59.5700902Z Artifact download URL: https://github.com/mitchell-d00/emergence-lab/actions/runs/50551606725/artifacts/17335766084
+2026-12-19T23:11:59.5956725Z Post job cleanup.
+2026-12-19T23:11:59.6664600Z [command]/usr/bin/git version
+2026-12-19T23:11:59.6733255Z git version 2.56.1
+2026-12-19T23:11:59.6766823Z Temporarily overriding HOME='/home/runner/work/_temp/967554f8-1906-4bd0-83f5-aca0c158692a' before making global git config changes
+2026-12-19T23:11:59.6767854Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T23:11:59.6771955Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/emergence-lab/emergence-lab
+2026-12-19T23:11:59.6807283Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T23:11:59.6838896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T23:11:59.7072091Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T23:11:59.7105554Z http.https://github.com/.extraheader
+2026-12-19T23:11:59.7119687Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T23:11:59.7145861Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T23:11:59.7401768Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T23:11:59.7433790Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T23:11:59.7782854Z Cleaning up orphan processes
+2026-12-19T23:11:59.8066335Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

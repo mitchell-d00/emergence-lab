@@ -28,6 +28,8 @@ The generic protocol checks cover method/input validation, integrity mismatches 
 | Initial question named the example `DOC-0001`, but native import assigned a `WEB-…` ID. | Preserve the withheld answer and bind the next question to the returned actual ID. No reader grammar was changed. |
 | Narrow layout overflowed on a long API-method token. | Allow long descriptive tokens to wrap. Keep their full text. The 390-pixel retest passed. |
 
+The first hosted run at candidate `84e4422136d80c7709823494a3c506e8bafc5491` passed its first 20 connection controls but timed out while waiting for the injected-import partial-effect status. All ordinary lab regressions and the engine/build job passed. The uploaded connection report and original job log are retained as `ci-first-failure.json` and `ci-first-failure.log` (run 50551606725). The exact same native runtime passed all 22 again locally; that does not erase or explain the hosted stop. The test now captures terminal failure state, negative-context browser errors and frame text, and runs in a separate CI job. The expected partial-effect and no-duplicate assertions are unchanged. Subsequent CI remains a separate result.
+
 The qualification directory retains the original returns and later completed run. No old grade is relabelled as a pass.
 
 ## Scope and remaining boundaries

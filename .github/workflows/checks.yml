@@ -35,9 +35,23 @@ jobs:
       - run: python tests/usability_qa.py
       - run: python tests/purr_voice_qa.py
       - run: python tests/performance_api_qa.py
-      - run: python tests/connections_qa.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-interaction-evidence
+          path: qa-output/
+  connected-workspace:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/connections_qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: connected-workspace-evidence
           path: qa-output/
