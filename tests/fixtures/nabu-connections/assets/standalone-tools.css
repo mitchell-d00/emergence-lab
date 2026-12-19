@@ -1,0 +1,9 @@
+/* Longer task descriptions need wider cards than the compact project index. */
+ul.card-grid.tool-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.tool-choices > li { min-width: 0; }
+.tool-choice { height: 100%; padding: 1.25rem; border: 1px solid var(--line); border-radius: .43rem; background: var(--paper); overflow-wrap: anywhere; }
+.tool-choice h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.2; margin-bottom: .75rem; }
+.tool-choice p { margin-block: .75rem; }
+.tool-choice details { margin-top: 1rem; }
+.tool-choice summary { cursor: pointer; }
+@media (max-width: 48rem) { ul.card-grid.tool-choices { grid-template-columns: 1fr; } }

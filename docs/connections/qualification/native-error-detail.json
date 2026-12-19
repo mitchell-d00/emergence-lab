@@ -1,0 +1,56 @@
+{
+  "scope": "Authored isolated candidate browser compatibility checks; not live publication or independent usability.",
+  "native_runtime_sha256": "5c13cbb13fcaeaf6bc091d8a4789e896232ac277470612219dd6130ddc765361",
+  "checks": [
+    {
+      "name": "no engine frame or source action before connection",
+      "passed": true
+    },
+    {
+      "name": "declined connection recorded as not run",
+      "passed": true
+    },
+    {
+      "name": "approval precedes engines",
+      "passed": true
+    },
+    {
+      "name": "connection approved with matching manifest",
+      "passed": true
+    },
+    {
+      "name": "real glider contrast returns five versus two",
+      "passed": true
+    },
+    {
+      "name": "receipt bytes verify",
+      "passed": true
+    },
+    {
+      "name": "running has not loaded native persistence",
+      "passed": true
+    },
+    {
+      "name": "excessive budget is not dispatched",
+      "passed": true
+    },
+    {
+      "name": "declining save creates no native frame",
+      "passed": true
+    },
+    {
+      "name": "actual native import succeeded",
+      "passed": false
+    }
+  ],
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "connection_text": "Connected. Choose a seed and run the comparison.",
+  "save_state": "failed: Browser storage is blocked; session resume cannot be guaranteed. Allow storage or use HTTPS hosting.",
+  "tool_state": "Emergence Lab \u00b7 scoped browser connection\n\nChoose what this connection may do.\n\nConnected. Choose an action in Nabu.\n\nConnected to http://127.0.0.1:43995. Each experiment is bounded and silent; saving asks separately.\n\nDisconnect\nLatest operation\n\nfailed\n\n{\n  \"status\": \"failed\",\n  \"operation\": \"ledger.retain\",\n  \"error\": \"Browser storage is blocked; session resume cannot be guaranteed. Allow storage or use HTTPS hosting.\"\n}\nInspect the actual lab frame\nInspect the actual MPLPB frame\n\nData stays in these page contexts until you explicitly export it. Closing the connection drops its in-memory run map. Collections you explicitly save remain in MPLPB's browser storage; keep an exported collection backup if you want portability.\n\nOpen Emergence Lab independently \u00b7 Capability manifest \u00b7 Connection guide",
+  "failure": "actual native import succeeded",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/emergence-lab/tests/connections_qa.py\", line 76, in main\n    check('actual native import succeeded','Saved in new native collection' in page.locator('#native-state').inner_text())\n  File \"/workspace/emergence-lab/tests/connections_qa.py\", line 27, in check\n    assert condition,name\n           ^^^^^^^^^\nAssertionError: actual native import succeeded\n"
+}

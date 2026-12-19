@@ -1,0 +1,91 @@
+{
+  "describe": {
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "lab.compare": {
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "seed",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "ledger.retain": {
+    "effect": "local-write",
+    "input": {
+      "type": "object",
+      "properties": {
+        "receiptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "receiptId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "ledger.query": {
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "receiptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "receiptId",
+        "question"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "ledger.export": {
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "receiptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "receiptId"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

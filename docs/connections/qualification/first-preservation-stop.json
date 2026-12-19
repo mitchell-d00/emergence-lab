@@ -1,0 +1,8 @@
+{
+  "stage": "initial Nabu checkout tests",
+  "suite_methods": 39,
+  "passed": 37,
+  "errors": 2,
+  "cause": "Two exact historical commits were omitted by the shallow source checkout; checks could not read their original files.",
+  "action": "Recover exact commits, then repeat the unchanged preservation checks. Product failure is not inferred from missing checkout inputs."
+}

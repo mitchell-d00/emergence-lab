@@ -1,0 +1,56 @@
+{
+  "scope": "Authored isolated candidate browser compatibility checks; not live publication or independent usability.",
+  "native_runtime_sha256": "5c13cbb13fcaeaf6bc091d8a4789e896232ac277470612219dd6130ddc765361",
+  "checks": [
+    {
+      "name": "no engine frame or source action before connection",
+      "passed": true
+    },
+    {
+      "name": "declined connection recorded as not run",
+      "passed": true
+    },
+    {
+      "name": "approval precedes engines",
+      "passed": true
+    },
+    {
+      "name": "connection approved with matching manifest",
+      "passed": true
+    },
+    {
+      "name": "real glider contrast returns five versus two",
+      "passed": true
+    },
+    {
+      "name": "receipt bytes verify",
+      "passed": true
+    },
+    {
+      "name": "running has not loaded native persistence",
+      "passed": true
+    },
+    {
+      "name": "excessive budget is not dispatched",
+      "passed": true
+    },
+    {
+      "name": "declining save creates no native frame",
+      "passed": true
+    },
+    {
+      "name": "actual native import succeeded",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "connection_text": "Connected. Choose a seed and run the comparison.",
+  "save_state": "passed",
+  "tool_state": "Emergence Lab \u00b7 scoped browser connection\n\nChoose what this connection may do.\n\nConnected. Choose an action in Nabu.\n\nConnected to https://mitchell-d00.github.io. Each experiment is bounded and silent; saving asks separately.\n\nDisconnect\nLatest operation\n\nsaved\n\n{\n  \"status\": \"saved\",\n  \"corpus\": \"mind-a32d6593345b46cea7fbb1d3066ab998\",\n  \"receiptId\": \"b34ec9d7-13d3-4160-88bd-d98c52517477\",\n  \"title\": \"Nabu experiment b34ec9d7-13d3-4160-88bd-d98c52517477\",\n  \"import\": {\n    \"corpus\": \"mind-a32d6593345b46cea7fbb1d3066ab998\",\n    \"title\": \"Nabu experiment b34ec9d7-13d3-4160-88bd-d98c52517477\",\n    \"id\": \"WEB-d28a0b076fbe06d2-0001\",\n    \"path\": \"web-d28a0b076fbe06d2-0001.html\",\n    \"hash\": \"sha256:99e1bc27175667ee9aea4b1d0ccea19607c2c508669fcd6896c97513a3f5914b\",\n    \"capture\": {\n      \"source_url\": \"https://mitchell-d00.github.io/emergence-lab/connections.html#b34ec9d7-13d3-4160-88bd-d98c52517477\",\n      \"title\": \"Nabu experiment b34ec9d7-13d3-4160-88bd-d98c52517477\",\n      \"observed_at\": \"2026-12-19T22:38:16.414000+00:00\",\n      \"source_sha256\": \"3efb8666c35e252253da90944d7e3761dfb41d478349ad57841095bd02d9164e\",\n      \"text_sha256\": \"3efb8666c35e252253da90944d7e3761dfb41d478349ad57841095bd02d9164e\",\n      \"transport\": \"user-pasted-text\",\n      \"authorship\": \"unknown\",\n      \"notice\": \"Captured bytes, not verified truth or authorship. Pasted text is user-supplied, not a verified download.\",\n      \"projection_version\": \"body-text-no-headings-v1\",\n      \"body_text_sha256\": \"90aba8e615e435ad3723def603dc804cbc781db7f3d3a2fce4979eedf1a7bfe1\"\n    },\n    \"collection_build\": {\n      \"operation\": \"captured_sealed_and_collection_rebuilt\",\n      \"transport\": \"user-pasted-text\",\n      \"source_origin\": \"machine\",\n      \"source_authorship\": \"unknown\",\n      \"current_sources\": 1,\n      \"external_delivery\": \"withheld\",\n      \"eligibility\": \"rechecked per question and delivery profile\",\n      \"derived_representations\": \"readable collection rebuilt now; passages and ranking constructed per query\",\n      \"engine_changed\": false,\n      \"application_code_changed\": false,\n      \"notice\": \"The collection grew. Question interpretation and application rules did not change.\"\n    }\n  }\n}\nInspect the actual lab frame\nInspect the actual MPLPB frame\n\nData stays in these page contexts until you explicitly export it. Closing the connection drops its in-memory run map. Collections you explicitly save remain in MPLPB's browser storage; keep an exported collection backup if you want portability.\n\nOpen Emergence Lab independently \u00b7 Capability manifest \u00b7 Connection guide",
+  "failure": "Expecting value: line 1 column 1 (char 0)",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/emergence-lab/tests/connections_qa.py\", line 81, in main\n    answer=json.loads(page.locator('#native-reply').inner_text());report['native_answer']=answer\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+}

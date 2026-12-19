@@ -1,0 +1,25 @@
+{
+  "scope": "Authored isolated candidate browser compatibility checks; not live publication or independent usability.",
+  "native_runtime_sha256": "5c13cbb13fcaeaf6bc091d8a4789e896232ac277470612219dd6130ddc765361",
+  "checks": [
+    {
+      "name": "no engine frame or source action before connection",
+      "passed": true
+    },
+    {
+      "name": "declined connection recorded as not run",
+      "passed": true
+    },
+    {
+      "name": "approval precedes engines",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "connection_text": "Connection not run: Runtime asset changed: standalone.html",
+  "failure": "Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#tool-frame iframe\").content_frame.locator(\"body\")\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/emergence-lab/tests/connections_qa.py\", line 58, in main\n    report['adapter_text']=tool.locator('body').inner_text()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 19446, in inner_text\n    self._sync(self._impl_obj.inner_text(timeout=to_milliseconds(timeout)))\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 498, in inner_text\n    return await self._frame.inner_text(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 743, in inner_text\n    return await self._channel.send(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#tool-frame iframe\").content_frame.locator(\"body\")\n\n"
+}

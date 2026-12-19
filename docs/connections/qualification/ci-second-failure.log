@@ -1,0 +1,92 @@
+##[group]Run python tests/connections_qa.py
+2026-12-19T23:16:12.2453869Z [36;1mpython tests/connections_qa.py[0m
+2026-12-19T23:16:12.2482066Z shell: /usr/bin/bash -e {0}
+2026-12-19T23:16:12.2482352Z env:
+2026-12-19T23:16:12.2482639Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:12.2483073Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T23:16:12.2483479Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:12.2483832Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:12.2484177Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:12.2484507Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T23:16:12.2484997Z ##[endgroup]
+2026-12-19T23:16:21.2671792Z no engine frame or source action before connection: True
+2026-12-19T23:16:21.5641592Z declined connection recorded as not run: True
+2026-12-19T23:16:21.6327070Z approval precedes engines: True
+2026-12-19T23:16:21.7628010Z connection approved with matching manifest: True
+2026-12-19T23:16:22.0257834Z real glider contrast returns five versus two: True
+2026-12-19T23:16:22.0293426Z receipt bytes verify: True
+2026-12-19T23:16:22.0323316Z running has not loaded native persistence: True
+2026-12-19T23:16:22.1376064Z excessive budget is not dispatched: True
+2026-12-19T23:16:22.2798086Z declining save creates no native frame: True
+2026-12-19T23:16:39.1704447Z actual native import succeeded: True
+2026-12-19T23:16:39.4838212Z native Strict supports the retained seed field: True
+2026-12-19T23:16:39.7313532Z missing evidence remains withheld: True
+2026-12-19T23:16:39.8235580Z portable native collection is exported: True
+2026-12-19T23:16:39.8236323Z no uncaught browser errors: True
+2026-12-19T23:16:40.0000321Z no page overflow at 820px: True
+2026-12-19T23:16:40.1339445Z no page overflow at 390px: True
+2026-12-19T23:16:40.2408939Z tool-side disconnect is reflected by its caller: True
+2026-12-19T23:16:41.1803239Z stale connection is rejected before an engine operation: True
+2026-12-19T23:16:41.9711894Z withdrawn connection is rejected before an engine operation: True
+2026-12-19T23:16:42.8226690Z missing connection is rejected before an engine operation: True
+2026-12-19T23:16:58.4681207Z failed native import retains the created collection effect: False
+2026-12-19T23:16:58.8650567Z Traceback (most recent call last):
+2026-12-19T23:16:58.8660717Z   File "/home/runner/work/emergence-lab/emergence-lab/tests/connections_qa.py", line 136, in <module>
+2026-12-19T23:16:58.8661828Z     if __name__=='__main__':main()
+2026-12-19T23:16:58.8662639Z                             ^^^^^^
+2026-12-19T23:16:58.8663626Z   File "/home/runner/work/emergence-lab/emergence-lab/tests/connections_qa.py", line 117, in main
+2026-12-19T23:16:58.8675232Z     tool=page.frame_locator('#tool-frame iframe');tool.get_by_role('button',name='Allow this session',exact=True).click();page.wait_for_function("document.getElementById('connection-state').textContent.startsWith('Connected')");page.get_by_role('button',name='Run comparison',exact=True).click();page.wait_for_function("!document.getElementById('download-run').disabled");page.get_by_role('button',name='Save in MPLPB',exact=True).click();tool.get_by_role('button',name='Save to a new MPLPB collection',exact=True).click();page.wait_for_function("document.getElementById('native-state').textContent.startsWith('Partial effect') || document.getElementById('native-state').textContent.startsWith('Saved in new') || ['failed','not-established','not-run'].some(s=>document.getElementById('connection-state').textContent.startsWith(s))",timeout=120000);report['fault_connection_state']=page.locator('#connection-state').inner_text();report['fault_native_state']=page.locator('#native-state').inner_text();check('failed native import retains the created collection effect','Partial effect' in page.locator('#native-state').inner_text());before_retry=page.locator('#connection-log li').count();page.get_by_role('button',name='Save in MPLPB',exact=True).click();page.wait_for_function("n=>document.querySelectorAll('#connection-log li').length>n && document.querySelector('#connection-log li:last-child').textContent.includes('failed')",arg=before_retry);native_frame=next(f for f in page.frames if f.url.startswith('https://mitchell-d00.github.io'+NATIVE));check('failed import retry does not create a duplicate collection',native_frame.evaluate('globalThis.testCreateCalls')==1);context.close();continue
+2026-12-19T23:16:58.8682254Z                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T23:16:58.8684503Z   File "/home/runner/work/emergence-lab/emergence-lab/tests/connections_qa.py", line 27, in check
+2026-12-19T23:16:58.8685284Z     assert condition,name
+2026-12-19T23:16:58.8685666Z            ^^^^^^^^^
+2026-12-19T23:16:58.8686066Z AssertionError: failed native import retains the created collection effect
+2026-12-19T23:16:58.9013884Z ##[error]Process completed with exit code 1.
+2026-12-19T23:16:58.9082612Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T23:16:58.9082908Z with:
+2026-12-19T23:16:58.9083148Z   name: connected-workspace-evidence
+2026-12-19T23:16:58.9083435Z   path: qa-output/
+2026-12-19T23:16:58.9083690Z   if-no-files-found: warn
+2026-12-19T23:16:58.9083926Z   compression-level: 6
+2026-12-19T23:16:58.9084220Z   overwrite: false
+2026-12-19T23:16:58.9084453Z   include-hidden-files: false
+2026-12-19T23:16:58.9084875Z env:
+2026-12-19T23:16:58.9085167Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:58.9085537Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T23:16:58.9085945Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:58.9086294Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:58.9086649Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T23:16:58.9087049Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T23:16:58.9087407Z ##[endgroup]
+2026-12-19T23:16:59.0336448Z (node:4079) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T23:16:59.0337383Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T23:16:59.0420321Z With the provided path, there will be 5 files uploaded
+2026-12-19T23:16:59.0421744Z Artifact name is valid!
+2026-12-19T23:16:59.0422471Z Root directory input is valid!
+2026-12-19T23:16:59.4234214Z Beginning upload of artifact content to blob storage
+2026-12-19T23:17:00.0942015Z (node:4079) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T23:17:01.2080937Z Uploaded bytes 8388608
+2026-12-19T23:17:01.4136266Z Uploaded bytes 16777216
+2026-12-19T23:17:01.6986750Z Uploaded bytes 22402108
+2026-12-19T23:17:01.7866853Z Finished uploading artifact content to blob storage!
+2026-12-19T23:17:01.7867981Z SHA256 digest of uploaded artifact zip is eaf054df571a96575cea8b6b50cfcd4c75d378df5add8c53d4f1288d8a68e5d6
+2026-12-19T23:17:01.7868441Z Finalizing artifact upload
+2026-12-19T23:17:02.1528577Z Artifact connected-workspace-evidence.zip successfully finalized. Artifact ID 17335641747
+2026-12-19T23:17:02.1529465Z Artifact connected-workspace-evidence has been successfully uploaded! Final size is 22402108 bytes. Artifact ID is 17335641747
+2026-12-19T23:17:02.1534269Z Artifact download URL: https://github.com/mitchell-d00/emergence-lab/actions/runs/50552569205/artifacts/17335641747
+2026-12-19T23:17:02.1727999Z Post job cleanup.
+2026-12-19T23:17:02.2377097Z [command]/usr/bin/git version
+2026-12-19T23:17:02.2412340Z git version 2.56.1
+2026-12-19T23:17:02.2444363Z Temporarily overriding HOME='/home/runner/work/_temp/e8988341-38f8-4b2b-800e-389881c41c0d' before making global git config changes
+2026-12-19T23:17:02.2445251Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T23:17:02.2449793Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/emergence-lab/emergence-lab
+2026-12-19T23:17:02.2485575Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T23:17:02.2513772Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T23:17:02.2704057Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T23:17:02.2732275Z http.https://github.com/.extraheader
+2026-12-19T23:17:02.2740750Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T23:17:02.2767792Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T23:17:02.2963114Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T23:17:02.2989894Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T23:17:02.3300826Z Cleaning up orphan processes
+2026-12-19T23:17:02.3567059Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
