@@ -131,3 +131,25 @@ The `?lab=harmonics&view=performance` URL opens the Art + keys UI. Its controls
 operate the original instrument settings, rather than another synthesis engine.
 This adds no remote execution surface. API creation, loading and advancement
 still run silently, and sound still requires a user's gesture.
+
+## Optional Life gardens and activity tempo · v1.9
+
+For each `kind` in `birth`, `survival`, `death`, `life-<kind>-garden` accepts
+`main`, `purr`, `bright`, `somber`, `glass` or `soft`; `life-<kind>-counter`
+accepts `off`, `2`, `4` or `octave`. Existing voice `main` now follows that
+part's garden voice, falling back to the shared waveform for garden `main`.
+
+`life-tempo-source` accepts `manual` or `births`. The optional `life-beat` switch
+is independent of the three event switches; `life-beat-voice`, `life-beat-note`
+and `life-beat-level` set its voice, scale note and 0–100 relative level.
+Use `describe()` for the declared selector options and current limits.
+
+`observe().measurement.sonification` includes the tempo source, estimated birth
+rate, target/effective BPM, sound permission state and the last scheduled
+notes per part (`midi`, `hz`, `generation`, `atAudioSeconds`). These are runtime observations;
+last notes and an in-flight audio clock are not resumed from an experiment file.
+Readouts and observation rows distinguish this estimate from raw event counts.
+
+Old files without the new fields load with shared gardens, single melodies,
+manual tempo and the optional beat off. `create`, `load` and `advance` remain
+silent. The original model snapshot/engine format remains 1.5.

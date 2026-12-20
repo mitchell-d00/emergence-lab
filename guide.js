@@ -20,6 +20,11 @@ globalThis.LabHelp={
   'clear-life':'Clears all living cells and transition totals but preserves the selected rule. A rule with Birth 0 can repopulate an empty grid.',
   'life-palette':'Changes cell colors, without changing rules or cell state.','life-color':'Age maps survival time to colors; Pitch maps note columns; Prism uses position and generation.',
   'life-glow':'Adds a soft visual glow. Turn it off to reduce rendering work on a slower device.','life-grid':'Shows cell boundaries; it does not change neighbor counting.',
+  'life-tempo-source':'Manual preserves the usual BPM slider. Birth activity maps the latest births × generation speed into 40–180 BPM, eased over roughly a second. This is an estimate and a musical mapping, not a biological clock.',
+  'life-beat':'Adds an independent four-beat bar at the current musical tempo. It can continue while cells are paused and never changes the grid. Turn it off to keep only cellular notes.',
+  'life-beat-voice':'The optional beat has its own synth voice; it is independent of all three event gardens.',
+  'life-beat-level':'Relative beat volume, multiplied by the master volume. Zero leaves the beat silent.',
+  'life-beat-note':'Choose a shared root, a third or fifth in the selected scale, or a lower root for the optional beat.',
   'music-scale':'Selects the note intervals used by cellular birth sounds.',waveform:'Sine is soft; triangle is warmer. Glass bell and Mellow reed use fixed synthesized overtone spectra. Purr-like adds a rolling pulse to your chosen pitches; Cat-like purr garden sets a low register, slower phrases and a deeper pulse. These are synthesized textures. Voice does not change cellular rules.', 'instrument-voice':'Changes the oscillator spectrum, including notes already held. Blend checkboxes mix normalized spectra without adding carrier oscillators. Voices are synthesized, not acoustic samples.', 'key-theme':'Classic, Prism and Midnight change key colors while retaining labels and pressed highlights.', 'brush-size':'Plant and erase a 1-, 3- or 5-cell square. Pattern stamps keep their own size.', 'brush-turn':'Rotates future Glider, Blinker and Ring stamps in 90-degree steps. Existing cells do not rotate.',
   environment:'Selects a seeded habitat layout and resets the flock. Water slows movement; refuge protects browsers from hunters.',
   'tool-palette':'Pan starts active. Each visible button activates its named tool directly. Pan is green; an active brush is amber. Text and aria-pressed expose the state as well as color.',
@@ -77,3 +82,9 @@ globalThis.LabHelp={
   'show-causes':'Outlines the source and target of the first actual tile reduction in the latest propagation. The list names removed shapes and the edge mismatch.'
  }
 };
+for(const [kind,label] of [['birth','Births'],['survival','Survivors'],['death','Deaths']]){
+ LabHelp.controls['life-'+kind+'-garden']=label+' can follow the shared garden or use a separate sound/register preset. All parts keep the shared root and scale, and choosing a garden never changes cellular rules or enables sound.';
+ LabHelp.controls['life-'+kind+'-voice']='Optional voice override for this part. Use garden / main voice restores its selected garden voice, or the shared voice if it follows the shared garden.';
+ LabHelp.controls['life-'+kind+'-counter']='Single melody preserves the original event notes. Add a companion a third, fifth or octave away in the shared scale; these are scale degrees, not always a fixed semitone interval.';
+ LabHelp.controls['life-'+kind+'-level']='Relative volume for this part only. Its note switch and the master volume also apply.';
+}

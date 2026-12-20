@@ -6,6 +6,15 @@
 
 Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required. Try an optional mini discovery, open a reproducible recipe, save a complete active experiment, or compare two frozen copies with one declared change.
 
+## Cycle of life in tone · v1.9
+
+The original birth-only tinkling remains the default. Below the cellular event
+counters, optionally give births, survivors and deaths separate gardens, voices,
+scale companion notes and levels. Hear any combination, sharing one key and scale.
+Choose birth activity to set a bounded, smoothly changing tempo, or keep manual
+BPM. Add an independent voiced beat if you want one. None of these sound settings
+changes the automaton. [Mapping, limits and sound controls](docs/SOUND_AND_LEARNING.md#cycle-of-life-orchestra--v19).
+
 ## Choose an experiment
 
 | Experiment | What it is | Try this first |
