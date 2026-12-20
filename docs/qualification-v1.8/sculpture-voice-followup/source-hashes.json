@@ -1,0 +1,7 @@
+{
+  "app.js": "aaad254c4eaf3519a74fd7765d127a760590b2dac512c7407c9a15ef2ee7df4b",
+  "standalone.html": "6fb5c1b331f44fce1a192646bade12ad0d97ea78037b365816a29af12d244489",
+  "connected-workspace.html": "d7fce57841d5243b21d9cc86a58fae32ba30df0931905fcc393366bc84c79a2c",
+  ".well-known/nabu-project.json": "4b3f97ada25aa085379bf906045040f8854157e63ce6793bc18e87a69f22a739",
+  "tests/audio_continuity_qa.py": "3f9ce89522a6acd8c13dcd863536c8c3e6da7c41dd3fb23418b73b7d8641569c"
+}

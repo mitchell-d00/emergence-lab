@@ -88,6 +88,7 @@ def main():
     page.locator('#keyboard-sound').click();page.locator('[data-performance-background="drone"]' if page.locator('[data-performance-background="drone"]').is_visible() else '[data-background="drone"]').check();page.wait_for_timeout(100)
     page.locator('#performance-pause').click();before=page.evaluate('EmergenceLab.observe().measurement.tone_seed');image=page.locator('#canvas').screenshot();value(page,'sculpture-x',4.5);page.wait_for_timeout(120)
     check(label+': art slider updates model tones and visible sculpture while wave plays',page.locator('#harmonic-x').input_value()=='4.5' and page.evaluate('EmergenceLab.observe().measurement.tone_seed')!=before and page.locator('#canvas').screenshot()!=image and page.evaluate('__osc.some(o=>o.__labAudible&&!o.__ended)'))
+    page.select_option('#sculpture-voice','triangle');check(label+': the art-side voice selection reaches the shared instrument',page.locator('#sculpture-voice').input_value()=='triangle' and page.locator('#instrument-voice').input_value()=='triangle')
     page.select_option('#frequency-mode','hz');value(page,'sculpture-x',300);check(label+': direct-Hz mode uses the same live axis slider',page.locator('#tone-x-hz').input_value()=='300' and page.locator('#sculpture-x').get_attribute('max')=='4000')
     value(page,'sculpture-volume',100);page.wait_for_function('Math.abs(__master.gain.value-1)<.001');check(label+': art volume reaches the same 100% gain',page.locator('#volume').input_value()=='100')
     if label in ['tablet','phone']:

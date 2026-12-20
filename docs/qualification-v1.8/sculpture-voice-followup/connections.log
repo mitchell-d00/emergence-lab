@@ -1,0 +1,23 @@
+no engine frame or source action before connection: True
+declined connection recorded as not run: True
+approval precedes engines: True
+connection approved with matching manifest: True
+real glider contrast returns five versus two: True
+receipt bytes verify: True
+running has not loaded native persistence: True
+excessive budget is not dispatched: True
+declining save creates no native frame: True
+actual native import succeeded: True
+native Strict supports the retained seed field: True
+missing evidence remains withheld: True
+portable native collection is exported: True
+no uncaught browser errors: True
+no page overflow at 820px: True
+no page overflow at 390px: True
+tool-side disconnect is reflected by its caller: True
+stale connection is rejected before an engine operation: True
+withdrawn connection is rejected before an engine operation: True
+missing connection is rejected before an engine operation: True
+failed native import retains the created collection effect: True
+failed import retry does not create a duplicate collection: True
+{"checks": 22, "passed": 22, "native_runtime_sha256": "5c13cbb13fcaeaf6bc091d8a4789e896232ac277470612219dd6130ddc765361"}

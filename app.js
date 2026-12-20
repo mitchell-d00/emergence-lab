@@ -297,7 +297,7 @@
   const url=new URL(location.href);if(on){url.searchParams.set('lab','harmonics');url.searchParams.set('view','performance');}else if(instrumentView)url.searchParams.set('view','instrument');else url.searchParams.delete('view');history.replaceState(null,'',url);
   requestAnimationFrame(()=>{resize();if(on)($('performance-close').getClientRects().length?$('performance-close'):$('performance-key-toggle')).focus({preventScroll:true});else{scrollTo(0,performanceScroll);$('performance-toggle').focus({preventScroll:true});}});
  }
- for(const el of document.querySelectorAll('[data-performance-control]'))el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{const source=$(performanceTarget(el.dataset.performanceControl));source.value=el.value;source.dispatchEvent(new Event(source.tagName==='SELECT'?'change':'input',{bubbles:true}));syncPerformanceControls();});
+ for(const el of document.querySelectorAll('[data-performance-control]'))el.addEventListener('input',()=>{const source=$(performanceTarget(el.dataset.performanceControl));source.value=el.value;source.dispatchEvent(new Event(source.tagName==='SELECT'?'change':'input',{bubbles:true}));syncPerformanceControls();});
  for(const el of document.querySelectorAll('[data-performance-background]'))el.oninput=()=>{const source=document.querySelector('[data-background="'+el.dataset.performanceBackground+'"]');source.checked=el.checked;source.dispatchEvent(new Event('change',{bubbles:true}));syncPerformanceControls();};
  for(const id of ['performance-toggle','performance-key-toggle'])$(id).onclick=()=>setPerformanceView(!performanceView);
  $('performance-close').onclick=()=>setPerformanceView(false);$('performance-pause').onclick=()=>{$('play').click();syncPerformanceControls();};
