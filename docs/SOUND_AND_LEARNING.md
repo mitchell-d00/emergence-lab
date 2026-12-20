@@ -93,3 +93,41 @@ presets remain muted. Loading a saved experiment still opens it paused and silen
 
 The three shared master-volume sliders span 0–100%, starting at 20%. A percentage
 controls software gain; it is not a calibrated acoustic measurement.
+
+## Cycle of life orchestra · v1.9
+
+The default remains the original birth-only melody: shared garden, no companion
+notes, manual 90 BPM, survivors/deaths off and the extra beat off. No preset or
+file load grants sound permission.
+
+Below the cellular event counters, **Cycle of life in tone** offers three
+independent note switches. Each part may follow the shared garden or select
+Cat-like purr, Bright, Somber, Glass or Low drifting cells. A part garden controls
+its voice, register, pitch pattern, note envelope, filter and blended texture.
+All parts keep the shared root, scale, tuning and rhythmic grid. A voice override
+can replace the garden's voice. Shared garden buttons preserve these per-part
+choices. Open a part’s **voice, companion & level** section for optional scale thirds, fifths or
+octaves and relative volume. A scale third/fifth means two/four scale steps;
+its semitone distance depends on the selected scale. Last-scheduled labels retain
+the scheduled MIDI-derived note names, frequencies and generation, alongside the
+latest real event count. They do not establish acoustic output or that every cell was sounded.
+
+**Music tempo follows → Birth activity** is an optional musical mapping:
+
+- Estimated births/second = latest generation's births × selected generations/second.
+- Target BPM = `40 + 140 × (1 − exp(−estimated_births_per_second / (grid_cells × 0.08)))`.
+- The sound clock eases toward this target with a 0.8-second time constant.
+- Paused cells contribute zero estimated activity. No births targets 40 BPM.
+
+This estimate is not a wall-clock event census; slow rendering can reduce actual
+executed generations. The mapping does not change the Life rule, generation
+speed, RNG or cells. **Manual BPM slider** restores the original tempo control.
+
+The optional **steady beat** has a separate voice, scale note and relative level.
+It follows the same musical tempo, in four-beat bars with a stronger first beat,
+and can continue while the cells are paused. It can play alone with event parts
+muted. Switching the beat off stops new beat notes; their short release may
+finish. Audio remains bounded by the existing carrier budget; companion notes
+share that budget and reduce individual gain by the square root of note count.
+Births/survivors/deaths with no actual events never generate event notes merely
+to fill the beat. The optional beat is explicitly synthetic, not a cellular event.

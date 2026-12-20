@@ -1,0 +1,148 @@
+{
+  "base": "http://127.0.0.1:37465/",
+  "scope": "Authored Chromium/Web Audio and emulated touch checks; not calibrated listening or physical iPad/Safari certification.",
+  "checks": [
+    {
+      "name": "original birth-only default, single melody, manual tempo and no beat",
+      "passed": true
+    },
+    {
+      "name": "opening the lab stays silent",
+      "passed": true
+    },
+    {
+      "name": "three gardens are independent and do not change the paused grid",
+      "passed": true
+    },
+    {
+      "name": "garden selection does not enable audio",
+      "passed": true
+    },
+    {
+      "name": "a shared garden preserves every individual garden",
+      "passed": true
+    },
+    {
+      "name": "event mix 1 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "event mix 2 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "event mix 3 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "event mix 4 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "event mix 5 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "event mix 6 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "event mix 7 plays only its selected parts",
+      "passed": true
+    },
+    {
+      "name": "all parts actually play scale companions and expose exact note frequencies",
+      "passed": true
+    },
+    {
+      "name": "purr garden creates its 25 Hz modulation independently",
+      "passed": true
+    },
+    {
+      "name": "last-scheduled readouts include notes and their generation",
+      "passed": true
+    },
+    {
+      "name": "birth-only shortcut restores the original filter combination without editing cells",
+      "passed": true
+    },
+    {
+      "name": "all-three shortcut enables the three parts",
+      "passed": true
+    },
+    {
+      "name": "muting event parts schedules no new event notes",
+      "passed": true
+    },
+    {
+      "name": "optional voiced beat plays over a paused grid with all event parts off",
+      "passed": true
+    },
+    {
+      "name": "turning beat off stops new beats without re-enabling event parts",
+      "passed": true
+    },
+    {
+      "name": "paused birth-driven tempo targets 40 BPM and reports zero activity",
+      "passed": true
+    },
+    {
+      "name": "running births drive a bounded measured target",
+      "passed": true
+    },
+    {
+      "name": "manual tempo is still directly selectable",
+      "passed": true
+    },
+    {
+      "name": "full experiment round-trip retains settings and loads silently",
+      "passed": true
+    },
+    {
+      "name": "older saves opt out of all new layers on load",
+      "passed": true
+    },
+    {
+      "name": "boids settings exclude the life orchestra",
+      "passed": true
+    },
+    {
+      "name": "maps settings exclude the life orchestra",
+      "passed": true
+    },
+    {
+      "name": "wfc settings exclude the life orchestra",
+      "passed": true
+    },
+    {
+      "name": "harmonics settings exclude the life orchestra",
+      "passed": true
+    },
+    {
+      "name": "tablet: touch toggles all parts and the panel fits the page",
+      "passed": true
+    },
+    {
+      "name": "tablet: all new controls have readable labels",
+      "passed": true
+    },
+    {
+      "name": "phone: touch toggles all parts and the panel fits the page",
+      "passed": true
+    },
+    {
+      "name": "phone: all new controls have readable labels",
+      "passed": true
+    },
+    {
+      "name": "single-file edition contains the same opt-in parts",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "failure": null
+}

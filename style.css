@@ -98,5 +98,14 @@
  .performance-view .sculpture-faders label{font-size:.78rem}.performance-view .stage .canvas-wrap{min-height:165px}
 }
 
-/* Event parts stay readable in the narrow cellular-control column. */
-.event-orchestra{grid-template-columns:minmax(0,1fr)}
+/* The musical parts sit next to the measured event counts, outside the sidebar. */
+.life-orchestra{padding:1rem;border-top:1px solid var(--line);background:var(--panel)}
+.life-orchestra h3{margin:.25rem 0;font-size:1.2rem}.life-orchestra>p{font-size:.95rem;line-height:1.6}
+.life-orchestra .event-orchestra{border:0;padding:0;margin:.75rem 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.part-mix-buttons{display:flex;flex-wrap:wrap;gap:.5rem}.part-mix-buttons button{flex:1;min-height:46px;font-size:.875rem}
+.part-readout{font-variant-numeric:tabular-nums;font-size:.875rem;min-height:3em;line-height:1.5;overflow-wrap:anywhere}
+.event-voice:has(#event-birth:checked){border-color:#9cdbbe}.event-voice:has(#event-survival:checked){border-color:#95c5ed}.event-voice:has(#event-death:checked){border-color:#dfa4be}
+.life-clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;border-top:1px solid var(--line);padding-top:1rem}.life-clock>p{grid-column:1/-1;margin:.25rem 0}.life-clock label{font-size:.9rem;min-width:0;display:block}.life-clock .check{display:flex;align-items:center;gap:.5rem;min-height:46px}.life-clock input[type=checkbox]{width:22px;height:22px}.life-clock select,.life-clock input[type=range]{width:100%;min-width:0}
+@media(max-width:1000px){.life-orchestra .event-orchestra{grid-template-columns:1fr}.event-voice{padding:.75rem}.part-readout{min-height:0}.life-clock{grid-template-columns:1fr}}
+
+.life-orchestra details>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-size:.9rem;font-weight:600}.life-orchestra details>summary:before{content:'+';margin-right:.5rem}.life-orchestra details[open]>summary:before{content:'−'}.life-clock>#life-beat-settings{grid-column:1/-1}.life-clock #life-beat-settings label{margin:.6rem 0}.event-voice .part-readout{margin:.5rem 0;font-size:.875rem}

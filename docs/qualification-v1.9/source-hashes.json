@@ -1,0 +1,12 @@
+{
+  "app.js": "5b5e952caeb6ef8ed979985d6b0904a5210e16ab33834448da9b3878f8ae314f",
+  "music.js": "86d93f61c6e4ef89b0b06b12affa4da2864fc84df94dd455dab701f219acaaed",
+  "guide.js": "0997237dceba4c3f051e2f1bb849574f4c328a7cc0a7ca3226d33578d7a420fe",
+  "index.html": "a512aba6be85da2f0c8270a73eab3196c6891eba9a682c9c8a11d4ea07ffbd50",
+  "style.css": "c3eeea22c350019595d73e2903575880902c678de50835904082ff4bbe776b97",
+  "standalone.html": "2a7061ddf46530eabdc9ac4044fc116aa40f582b877dfad1dde18ad0c6254bd9",
+  ".well-known/nabu-project.json": "47961c0a4a8dde7299b4c7096fb93a2a6231ec01a52682081dd5f84c8abfba49",
+  "connected-workspace.html": "46940f573469dc146456470c7a6466e9d08d8897abf9bb29630a701841e47b75",
+  "tests/life_orchestra_qa.py": "2361d0a1d0142d677ae5fa95010c5be528af99de0dd7516c153a0f22333c07cc",
+  "tests/music.test.cjs": "30cd8505c5cb231817efe53a0ebf2028c2524ce47815b4a361a6df2fc7888d5d"
+}

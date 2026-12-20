@@ -107,11 +107,11 @@
   "assets": {
     "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
     "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
-    "app.js": "aaad254c4eaf3519a74fd7765d127a760590b2dac512c7407c9a15ef2ee7df4b",
+    "app.js": "5b5e952caeb6ef8ed979985d6b0904a5210e16ab33834448da9b3878f8ae314f",
     "connection-protocol.js": "e71af0c5136d57da255c535ddbf2ee6045f4eb1ad2ebe714d6cffb574aabc0a8",
     "nabu-bridge.js": "211f16ec45d8d73f4c9813a4784ca8cf5ab93b579d922ed1145f01621916da11",
     "connections.html": "10df766c38f13bb2b46e017fb2b81dfa9638e318a2c9a747698fc6f57893ff8c",
-    "standalone.html": "6fb5c1b331f44fce1a192646bade12ad0d97ea78037b365816a29af12d244489",
+    "standalone.html": "2a7061ddf46530eabdc9ac4044fc116aa40f582b877dfad1dde18ad0c6254bd9",
     "connection-contracts.json": "9f3d1860bb9c6f1ecb35f85f5904b468cda2dc25ecab9746aaefc4f484b84ae5"
   },
   "guide": "https://github.com/mitchell-d00/emergence-lab/blob/main/docs/NABU_CONNECTIONS.md"
