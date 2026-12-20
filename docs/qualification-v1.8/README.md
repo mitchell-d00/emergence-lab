@@ -103,3 +103,5 @@ the regenerated manifest digest before its public connection route is current.
 ## Emulated-screen captures
 
 [Phone](art-keys-phone.png) · [Tablet](art-keys-tablet.png). These show the combined viewport; they are not physical-device or acoustic measurements.
+
+A later live UI check found an untested art-side voice-selector race. See the [retained failure and separate repair](sculpture-voice-followup/README.md); the initial 72-check result and source hashes above describe the original candidate.

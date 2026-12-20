@@ -1,0 +1,53 @@
+all three linked volume controls offer 0–100 and start at 20: True
+opening the page does not create or enable audio: True
+100% maps to unity master gain and synchronizes instrument/keyboard: True
+zero volume remains zero: True
+keyboard volume updates the same master control: True
+changing to sine preserves held wave carriers: True
+changing to triangle preserves held wave carriers: True
+changing to bell preserves held wave carriers: True
+changing to reed preserves held wave carriers: True
+changing to organ preserves held wave carriers: True
+changing to strings preserves held wave carriers: True
+changing to bowl preserves held wave carriers: True
+changing to purr preserves held wave carriers: True
+changing to flute preserves held wave carriers: True
+enabled wave produces nonzero PCM: True
+tempo changes preserve sounding pulse and wave envelopes: True
+tempo dragging does not repeatedly cancel future notes before onset: True
+emergency stop still disables audio and ends every source: True
+changing tempo after a muted-start practice preserves the metronome: True
+muted preset Clear harmonics stays muted: True
+muted preset Night drift stays muted: True
+muted preset Somber strings stays muted: True
+muted preset Cat-like purr stays muted: True
+muted preset Hear interference beats stays muted: True
+loading an experiment remains paused and silent: True
+births survivors and deaths produce their independently selected voices: True
+cell tempo changes do not cut existing notes: True
+garden selection preserves tails and selected event switches: True
+individual event voices survive shared garden changes: True
+zero event levels stop new event notes without muting the whole engine: True
+garden Cat-like purr garden retains the paused cell model: True
+garden Bright garden retains the paused cell model: True
+garden Somber garden retains the paused cell model: True
+garden Glass constellations retains the paused cell model: True
+garden Low drifting cells retains the paused cell model: True
+event voice/level settings round-trip in experiment files: True
+older experiment files inherit the main voice for new parts: True
+an individual purr voice creates modulation with a non-purr main voice: True
+desktop: sculpture and playable keys fit together: True
+desktop: combined view has no horizontal page overflow: True
+desktop: art slider updates model tones and visible sculpture while wave plays: True
+desktop: the art-side voice selection reaches the shared instrument: False
+Traceback (most recent call last):
+  File "/workspace/emergence-volume-100-20261220/tests/audio_continuity_qa.py", line 116, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/emergence-volume-100-20261220/tests/audio_continuity_qa.py", line 91, in main
+    page.select_option('#sculpture-voice','triangle');check(label+': the art-side voice selection reaches the shared instrument',page.locator('#sculpture-voice').input_value()=='triangle' and page.locator('#instrument-voice').input_value()=='triangle')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/emergence-volume-100-20261220/tests/audio_continuity_qa.py", line 22, in check
+    checks.append({'name':label,'passed':bool(value)});print(label+': '+str(bool(value)),flush=True);assert value,label
+                                                                                                            ^^^^^
+AssertionError: desktop: the art-side voice selection reaches the shared instrument
