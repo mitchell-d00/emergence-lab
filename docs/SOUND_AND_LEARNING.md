@@ -65,3 +65,31 @@ Night drift, somber and purr-like are listening presets. Soothing responses are 
 Cat-like purr garden selects a C1 minor-pentatonic register over one octave, about 32.70–58.27 Hz at A4 = 440 Hz. Its independent amplitude modulation runs at 25 Hz with 75% depth. One note per quarter-note at 48 BPM, a 0.12-second attack, 1.8-second length and 700 Hz low-pass setting produce an overlapping low texture. Births and surviving cells can trigger it; no voice is heard without an actual selected cell event. The purr spectrum has stronger upper partials to give the low notes more texture. This is a synthesized, cat-inspired sound, not an animal recording or a medical intervention. Choosing the voice alone preserves the existing musical register; the preset explicitly chooses the low register.
 
 The v1.7.1 audio scheduler uses an independent short timer with AudioContext timestamps rather than depending on visual frame callbacks. This helps when drawing slows down; it cannot guarantee uninterrupted sound if the browser suspends or blocks the page. Demo results keep missed scheduling windows distinct from voice-budget omissions.
+
+## Combined art and keyboard · v1.8
+
+Choose **Art + keys** to keep the sculpture, piano and live X/Y/Z, brightness,
+voice, tempo and volume controls together. The controls share the original
+instrument settings rather than creating a second synthesizer. **Freeze art**
+pauses its phase; notes, wave and pulse remain playable. Played tones and harmonic
+changes update the tone-reactive sculpture. X/Y/Z sliders follow ratio or direct
+Hz mode. Close the view to return without restarting the sound; Escape closes it
+and stops sound.
+
+## A voice for each cell event
+
+Births, surviving cells and deaths have separate voice and level controls.
+**Use main voice** inherits the global voice; overrides remain when changing a
+garden. This follows Pendulums' shared-ensemble/individual-bob control pattern.
+Levels are relative event levels, in addition to the shared master volume.
+A zero event level silences that part. The note budget rotates through enabled,
+nonempty event types. Empty or paused patterns do not fabricate new cell events.
+
+Tempo changes preserve already sounding notes and the near-term scheduled beat.
+Garden and voice changes update timbre/filter settings without cutting note
+release tails. Active scored practice stops on tempo change to preserve its
+recorded timing contract; the selected background sound layers continue. Muted
+presets remain muted. Loading a saved experiment still opens it paused and silent.
+
+The three shared master-volume sliders span 0–100%, starting at 20%. A percentage
+controls software gain; it is not a calibrated acoustic measurement.

@@ -1,0 +1,22 @@
+{
+  "scope": "Exact files for the final local audio/connection qualification; the PR and CI identify the containing commit.",
+  "base_commit": "9e853030c1e4461cabb92b0fe817374c2687ad5f",
+  "sha256": {
+    "app.js": "fe15c283a3dcd8d7467a9a1bd89881fad03f0aa418fb667bd4e828e18d83c126",
+    "index.html": "2861176bb55836404cb9a3daad923f4679a419f85e3aa4824bf498aa7764c994",
+    "style.css": "40ad8351f09e1dee06c80a1842bfeb67eda7accd24390b0d35569177e7d1127e",
+    "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
+    "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
+    "music.js": "7c1c0e930a4e04f02136d9f3503a1619cdef368e95a80f042e5ca42dd2a6adef",
+    "guide.js": "40056a22a31cf4fff76478aedb3a18cd87a4b730a9f68f569634a2ae9fc9f73b",
+    "lessons.js": "31d0b1c3bcc2de89c9d44e2558d837f79e6119e37dff7c74256e5c5624737bb9",
+    "standalone.html": "5146db2ffe60b450b67289b491c950c20695a31559d781e46c3ccb90edb035c3",
+    "connected-workspace.html": "0e2e91e5a8a08d39f8eed44956379af76eaadd52090cb1ab994aa4af5e1f2e94",
+    ".well-known/nabu-project.json": "743e2d534344c8fe7a5d69ccd12939bc1fb3435f5e9877b5eaba7a70afa2d625",
+    "nabu-bridge.js": "211f16ec45d8d73f4c9813a4784ca8cf5ab93b579d922ed1145f01621916da11",
+    "connection-protocol.js": "e71af0c5136d57da255c535ddbf2ee6045f4eb1ad2ebe714d6cffb574aabc0a8",
+    "connection-contracts.json": "9f3d1860bb9c6f1ecb35f85f5904b468cda2dc25ecab9746aaefc4f484b84ae5",
+    "tests/audio_continuity_qa.py": "a2c5fba987f2bc1369d4fe9bff589859dc5b709dc4bb22c15d3103ed85b04d35",
+    "tests/usability_qa.py": "d9e2dc2a3e853324d6b8f19f62250b7d353593bc23c4f08ccfde29b49b3689ce"
+  }
+}

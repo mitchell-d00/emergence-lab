@@ -31,6 +31,7 @@ jobs:
       - run: python tests/instrument_panel_qa.py
       - run: python tests/discovery_qa.py
       - run: python tests/tone_studio_qa.py
+      - run: python tests/audio_continuity_qa.py
       - run: python tests/music_games_qa.py
       - run: python tests/usability_qa.py
       - run: python tests/purr_voice_qa.py

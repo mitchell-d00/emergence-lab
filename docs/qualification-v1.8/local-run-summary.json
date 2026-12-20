@@ -1,0 +1,27 @@
+[
+  {
+    "script": "audio_continuity_qa.py",
+    "exit_code": 0,
+    "seconds": 20.32
+  },
+  {
+    "script": "usability_qa.py",
+    "exit_code": 0,
+    "seconds": 16.79
+  },
+  {
+    "script": "purr_voice_qa.py",
+    "exit_code": 0,
+    "seconds": 14.91
+  },
+  {
+    "script": "performance_api_qa.py",
+    "exit_code": 0,
+    "seconds": 21.45
+  },
+  {
+    "script": "connections_qa.py",
+    "exit_code": 0,
+    "seconds": 45.8
+  }
+]

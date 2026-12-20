@@ -116,3 +116,18 @@ lab.addLesson({
 ```
 
 Then choose the registered tune under **Play & learn**, and start Demo or Follow with a gesture. Scores accept 1–256 events, 0–4 distinct relative notes per event (offsets 0–12), durations 0.25–8 beats in quarter-beat units, and up to 512 total beats. An empty note array is a rest. IDs are unique; built-ins cannot be replaced. Custom scores/practice rounds are separate from experiment snapshots and can be exported through their own controls. [Sound and learning methods](SOUND_AND_LEARNING.md).
+
+## Per-event music and the combined view · v1.8
+
+`describe()` exposes the current volume bounds (0–100) and the cellular event
+settings. In a Life experiment, `life-birth-voice`, `life-survival-voice` and
+`life-death-voice` accept `main` or a voice listed by the corresponding selector;
+`life-birth-level`, `life-survival-level` and `life-death-level` accept 0–100.
+`main` follows the shared `waveform`. Individual overrides survive garden presets.
+The controls and their values are included in `read()` and experiment files.
+Older files without these fields load with `main` and 100 for the new parts.
+
+The `?lab=harmonics&view=performance` URL opens the Art + keys UI. Its controls
+operate the original instrument settings, rather than another synthesis engine.
+This adds no remote execution surface. API creation, loading and advancement
+still run silently, and sound still requires a user's gesture.

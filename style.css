@@ -44,3 +44,59 @@
 .keys-enlarged #piano{position:sticky;top:calc(var(--keys-head,70px) + 8px);z-index:7;background:#101a24}.keys-enlarged #keyboard-deck{scroll-padding-top:calc(var(--keys-head,70px) + var(--keys-height,320px) + 24px)}.keys-enlarged .keyboard-heading{min-height:var(--keys-head,44px)}
 .metronome-settings,.music-playground{margin:.5rem 0;border:1px solid #5f7480;border-radius:.4rem;padding:.4rem .7rem}.metronome-settings>summary,.music-playground>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:.85rem;font-weight:600}.tempo-entry{display:flex;gap:.7rem;align-items:end}.tempo-entry label{flex:1}.tempo-entry button{margin-bottom:1rem;min-height:48px}.practice-actions{display:flex;flex-wrap:wrap;gap:.4rem}.practice-actions button{min-width:125px;flex:1;font-size:.8rem;min-height:46px}.rhythm-tap{width:100%;min-height:90px;background:#9cdbbe;color:#10291f;font-size:1.15rem;margin-top:.8rem;touch-action:manipulation}.rhythm-tap:active{background:#ffd166}.keyboard-heading .beat-guide{display:block;width:100%;padding:0 .25rem .1rem}.beat-guide>div:first-child{display:flex;justify-content:space-between;gap:.7rem;align-items:center;font-size:.8rem}.beat-guide strong{font-weight:600}.beat-rail{position:relative;margin-top:20px;border-bottom:1px solid #81949d;height:24px}.beat-rail #beat-ball{position:absolute;left:12.5%;top:-7px;z-index:2;color:#ffd166;font-size:20px;line-height:1;will-change:transform,left;pointer-events:none}.beat-rail #beat-dots{display:grid;height:24px;width:100%;align-items:center;text-align:center}.beat-rail #beat-dots span{font-size:.7rem;color:#b8c7ce}.beat-rail #beat-dots .beat-on{color:#9cffd3;font-weight:800}.instrument-panel .piano button.key-target{outline:4px solid #42efa0;outline-offset:-5px}.instrument-panel .piano button.key-target:after{content:'▼';position:absolute;top:10px;font-size:1rem;color:#0b6745;text-shadow:0 0 2px #fff}.instrument-panel .piano button.black-key.key-target:after{color:#92ffc9;text-shadow:none}.instrument-panel .piano button.key-demo:not(.held){background:linear-gradient(#beffe7,#56dca3);color:#103c2b;box-shadow:inset 0 -4px 0 #278a60}.instrument-panel .piano button.black-key.key-demo:not(.held){background:linear-gradient(#219c75,#0d4b36);color:#f1fff7}.keys-enlarged .metronome-settings,.keys-enlarged .music-playground{width:100%;max-width:850px;align-self:center}.keys-enlarged .keyboard-heading{min-height:0}.keyboard-deck [hidden]{display:none!important}
 .keys-enlarged .keyboard-heading{flex:0 0 auto;min-height:min-content}.keys-enlarged .keyboard-heading .beat-guide{flex:0 0 auto}.keys-enlarged #piano{flex-shrink:0}
+.event-orchestra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.event-orchestra>.micro{grid-column:1/-1}.event-voice{min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:.45rem}
+.event-voice label{display:block;font-size:.875rem;margin:.5rem 0}.event-voice .check{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600}
+.event-voice select,.event-voice input[type=range]{width:100%;min-width:0}.event-voice input[type=checkbox]{width:22px;height:22px}
+.sculpture-live-controls{padding:1rem;border-top:1px solid var(--line);background:var(--panel)}
+.live-controls-heading{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.5rem}.live-controls-heading h3{font-size:1.05rem;margin:0}
+.sculpture-faders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem 1rem}.sculpture-faders label{font-size:.875rem;min-width:0;line-height:1.5}
+.sculpture-faders output{float:right;font-variant-numeric:tabular-nums;color:var(--mint)}.sculpture-faders input{width:100%;min-height:32px;margin:.25rem 0 0}
+.sculpture-sound-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.6rem}.sculpture-sound-row>label:first-child{flex:1;min-width:140px;font-size:.875rem}
+.sculpture-sound-row select{width:100%;min-height:44px;margin-top:.25rem}.sculpture-sound-row .check{display:flex;align-items:center;gap:.5rem;font-size:.875rem;min-height:44px}
+.sculpture-sound-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--mint)}.sculpture-live-controls .micro{font-size:.8rem;color:var(--muted);line-height:1.5;margin:.6rem 0 0}
+.performance-view{overflow:hidden}.performance-view #experiment{position:fixed;inset:0;z-index:120;background:var(--bg);margin:0;padding:max(.5rem,env(safe-area-inset-top)) max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:.65rem;height:100svh;align-items:stretch}
+.performance-view #experiment>.stage{grid-area:1/1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.performance-view #experiment>.instrument-panel{grid-area:1/2;min-height:0;overflow:auto;padding:.5rem}
+.performance-view #experiment>aside,.performance-view .stage .experiment-description,.performance-view .stage .transport,.performance-view .stage #metrics,.performance-view .stage #cause-panel{display:none}
+.performance-view .stage-head{padding:.65rem .8rem;flex:0 0 auto}.performance-view .stage-head .eyebrow{display:none}.performance-view .stage-head h2{font-size:1.15rem;margin:0}.performance-view .stage-head .badge{font-size:.8rem}
+.performance-view .stage .canvas-wrap{flex:1 1 auto;height:auto;min-height:150px;max-height:52svh}.performance-view .sculpture-live-controls{flex:0 0 auto;padding:.65rem}
+.performance-view #instrument-panel>.instrument-heading,.performance-view #instrument-panel>p,.performance-view #instrument-panel>label,.performance-view #instrument-panel>.instrument-actions,.performance-view #instrument-panel>#tone-presets,.performance-view #instrument-panel>.sculpture-settings{display:none}
+.performance-view #keyboard-deck{display:flex;flex-direction:column;margin:0;border:0;padding:.35rem;min-height:100%}.performance-view #keyboard-deck>*{order:5;flex-shrink:0}
+.performance-view #keyboard-deck>.keyboard-heading{order:0;position:sticky;top:0;z-index:8;background:#101a24;padding:.35rem 0}
+.performance-view #keyboard-deck>#piano{order:1;height:clamp(170px,29svh,280px);margin:.5rem 0}
+.performance-view #keyboard-deck>.background-layers{order:2}.performance-view #keyboard-deck>#key-readout{order:3}
+.performance-view #keyboard-deck>.metronome-settings,.performance-view #keyboard-deck>.music-playground{order:4}
+.performance-view #keyboard-deck>.micro{display:none}.performance-view #keyboard-deck .harmonic-faders{display:none}
+.performance-view .keyboard-heading h3{font-size:1rem}.performance-view .keyboard-heading button{font-size:.8rem}.performance-view #keyboard-enlarge{display:none}
+@media(max-width:900px){.event-orchestra{grid-template-columns:1fr}.sculpture-faders{gap:.4rem .7rem}}
+@media(max-width:760px) and (orientation:portrait){
+ .performance-view #experiment{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:.4rem;padding:.35rem}
+ .performance-view #experiment>.stage{grid-area:1/1}.performance-view #experiment>.instrument-panel{grid-area:2/1;padding:.25rem}
+ .performance-view .stage-head{display:none}.performance-view .stage .canvas-wrap{min-height:100px;max-height:none;flex:1 1 auto}
+ .performance-view .sculpture-live-controls{padding:.45rem}.performance-view .live-controls-heading{margin-bottom:.25rem}.performance-view .live-controls-heading h3{font-size:.9rem}
+ .performance-view #performance-close{font-size:.8rem;min-height:40px;padding:.35rem .55rem}.performance-view .sculpture-faders label{font-size:.8rem}
+ .performance-view .sculpture-faders input{min-height:24px;margin:0}.performance-view .sculpture-sound-row{margin-top:.25rem;gap:.25rem .6rem}
+ .performance-view .sculpture-sound-row label,.performance-view .sculpture-sound-row .check{font-size:.8rem}.performance-view .sculpture-sound-row>label:first-child{min-width:110px}
+ .performance-view .sculpture-live-controls .micro{display:none}.performance-view #keyboard-deck>#piano{height:clamp(130px,21svh,210px);min-height:130px}
+ .performance-view .keyboard-heading>div{width:auto}.performance-view .keyboard-heading h3{display:none}.performance-view .keyboard-heading button{min-height:42px;padding:.35rem .5rem}
+ .performance-view .background-layers{padding:.25rem .5rem;margin:.35rem 0}.performance-view .background-layers .micro{display:none}.performance-view .background-layers label{min-width:130px;font-size:.8rem;min-height:36px}
+}
+@media(orientation:landscape) and (max-height:600px){.performance-view .stage-head{display:none}.performance-view .sculpture-live-controls .micro{display:none}.performance-view .stage .canvas-wrap{min-height:100px}.performance-view #keyboard-deck>#piano{height:150px}.performance-view .sculpture-faders{gap:.15rem .6rem}.performance-view .sculpture-faders input{min-height:24px}}
+
+.performance-view>header,.performance-view>footer,.performance-view main>:not(#experiment){display:none!important}
+.performance-view #instrument-panel>label.check{display:none!important}
+.performance-view .sculpture-faders input{min-height:36px}
+.live-controls-heading{flex-wrap:wrap}.live-controls-heading h3{margin-right:auto}
+.performance-view .live-controls-heading button{font-size:.8rem;min-height:40px;padding:.35rem .55rem}
+
+.performance-view #keyboard-deck>#piano{position:sticky;top:calc(var(--performance-head,60px) + .25rem);z-index:7;background:#101a24}
+@media(max-width:760px) and (orientation:portrait){
+ .performance-view #performance-close,.performance-view .sculpture-sound-row>.check,.performance-view .canvas-label>span{display:none!important}
+ .performance-view .sculpture-sound-row{margin-top:.1rem}.performance-view .sculpture-sound-row>label:first-child{display:flex;align-items:center;gap:.5rem;min-width:0}
+ .performance-view .sculpture-sound-row select{margin:0;flex:1;min-width:0}.performance-view .live-controls-heading{flex-wrap:nowrap}
+ .performance-view .sculpture-faders label{font-size:.78rem}.performance-view .stage .canvas-wrap{min-height:165px}
+}
+
+/* Event parts stay readable in the narrow cellular-control column. */
+.event-orchestra{grid-template-columns:minmax(0,1fr)}
