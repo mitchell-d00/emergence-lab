@@ -1,0 +1,6 @@
+{
+  "status": "NOT_RUN",
+  "scope": "Optional direct file:// navigation check in this Cloud Chromium environment",
+  "reason": "Navigation rejected before the app ran: net::ERR_BLOCKED_BY_ADMINISTRATOR. No bypass attempted.",
+  "established_separately": "The served self-contained single-file edition and offline-no-runtime-request API checks passed; physical file launch on iOS/Safari remains untested."
+}

@@ -1,0 +1,155 @@
+{
+  "scope": "Authored headless Chromium/Web Audio and emulated viewport checks; not calibrated audio, listening judgment or physical-device certification.",
+  "base": "http://127.0.0.1:40273/",
+  "checks": [
+    {
+      "name": "all three linked volume controls offer 0\u2013100 and start at 20",
+      "passed": true
+    },
+    {
+      "name": "opening the page does not create or enable audio",
+      "passed": true
+    },
+    {
+      "name": "100% maps to unity master gain and synchronizes instrument/keyboard",
+      "passed": true
+    },
+    {
+      "name": "zero volume remains zero",
+      "passed": true
+    },
+    {
+      "name": "keyboard volume updates the same master control",
+      "passed": true
+    },
+    {
+      "name": "changing to sine preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to triangle preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to bell preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to reed preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to organ preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to strings preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to bowl preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to purr preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "changing to flute preserves held wave carriers",
+      "passed": true
+    },
+    {
+      "name": "enabled wave produces nonzero PCM",
+      "passed": true
+    },
+    {
+      "name": "tempo changes preserve sounding pulse and wave envelopes",
+      "passed": true
+    },
+    {
+      "name": "tempo dragging does not repeatedly cancel future notes before onset",
+      "passed": true
+    },
+    {
+      "name": "emergency stop still disables audio and ends every source",
+      "passed": true
+    },
+    {
+      "name": "muted preset Clear harmonics stays muted",
+      "passed": true
+    },
+    {
+      "name": "muted preset Night drift stays muted",
+      "passed": true
+    },
+    {
+      "name": "muted preset Somber strings stays muted",
+      "passed": true
+    },
+    {
+      "name": "muted preset Cat-like purr stays muted",
+      "passed": true
+    },
+    {
+      "name": "muted preset Hear interference beats stays muted",
+      "passed": true
+    },
+    {
+      "name": "loading an experiment remains paused and silent",
+      "passed": true
+    },
+    {
+      "name": "births survivors and deaths produce their independently selected voices",
+      "passed": true
+    },
+    {
+      "name": "cell tempo changes do not cut existing notes",
+      "passed": true
+    },
+    {
+      "name": "garden selection preserves tails and selected event switches",
+      "passed": true
+    },
+    {
+      "name": "individual event voices survive shared garden changes",
+      "passed": true
+    },
+    {
+      "name": "garden Cat-like purr garden retains the paused cell model",
+      "passed": true
+    },
+    {
+      "name": "garden Bright garden retains the paused cell model",
+      "passed": true
+    },
+    {
+      "name": "garden Somber garden retains the paused cell model",
+      "passed": true
+    },
+    {
+      "name": "garden Glass constellations retains the paused cell model",
+      "passed": true
+    },
+    {
+      "name": "garden Low drifting cells retains the paused cell model",
+      "passed": true
+    },
+    {
+      "name": "event voice/level settings round-trip in experiment files",
+      "passed": true
+    },
+    {
+      "name": "older experiment files inherit the main voice for new parts",
+      "passed": true
+    },
+    {
+      "name": "desktop: sculpture and playable keys fit together",
+      "passed": true
+    },
+    {
+      "name": "desktop: combined view has no horizontal page overflow",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

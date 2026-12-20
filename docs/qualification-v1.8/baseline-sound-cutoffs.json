@@ -1,0 +1,73 @@
+{
+  "scope": "Unmodified audio implementation at f440d645ff5871667ada5a199854e0bc5a32b412, identical tree to main 9e853030c1e4461cabb92b0fe817374c2687ad5f; source observations, not a listening or physical-device test.",
+  "app_sha256": "57412f18c247bd459b3d5b59d99e96f275e9997c2d1e06561fdf466e9774810b",
+  "observations": {
+    "pulse_tempo_change": {
+      "before": {
+        "enabled": "true",
+        "carriers": [
+          {
+            "start": 0.08,
+            "stops": [
+              1.4100000000000001
+            ]
+          },
+          {
+            "start": 0.08,
+            "stops": [
+              1.4100000000000001
+            ]
+          },
+          {
+            "start": 0.08,
+            "stops": [
+              1.4100000000000001
+            ]
+          }
+        ],
+        "count": 3
+      },
+      "after": {
+        "enabled": "true",
+        "carriers": [
+          {
+            "start": 0.08,
+            "stops": [
+              1.4100000000000001,
+              0.14222222222222222
+            ]
+          },
+          {
+            "start": 0.08,
+            "stops": [
+              1.4100000000000001,
+              0.14222222222222222
+            ]
+          },
+          {
+            "start": 0.08,
+            "stops": [
+              1.4100000000000001,
+              0.14222222222222222
+            ]
+          }
+        ],
+        "count": 6
+      },
+      "sources_rescheduled_to_stop": 3
+    },
+    "dragging_pulse_tempo": {
+      "new_oscillators": 135,
+      "enabled": "true"
+    },
+    "cell_tempo_change": {
+      "sources_rescheduled_to_stop": 1,
+      "enabled": "true"
+    },
+    "voice_to_garden": {
+      "sources_rescheduled_to_stop": 2,
+      "survival_after_preset": false,
+      "enabled": "true"
+    }
+  }
+}

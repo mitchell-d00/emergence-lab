@@ -107,7 +107,7 @@ The harmonic instrument now has its own always-visible performance panel, outsid
 
 [Open the direct play view](https://mitchell-d00.github.io/emergence-lab/?view=instrument) for the sculpture and instrument without the lab navigation, recorder or advanced settings. Opening play view or returning to the full lab carries the current ratios, musical root/octave, instrument mode and seed. Sound permission, live phase and held notes are not carried over: each navigation starts silent. The single-file edition supports the same `?view=instrument` route.
 
-Mr E’s inline **play tips** are opt-in on the performance panel, so touching controls does not fill the playing surface with explanations. The lab’s written guide remains available separately. Instrument and lab sound/volume controls share one audio engine and stay synchronized.
+Mr E’s inline **play tips** are opt-in on the performance panel, so touching controls does not fill the playing surface with explanations. The lab’s written guide remains available separately. Instrument and lab sound/volume controls share one audio engine and stay synchronized. The main, instrument and keyboard volume sliders cover 0–100%, start at 20%, and remain linked.
 
 Run `python tests/instrument_panel_qa.py` for the separate-panel, direct-view, touch-audio and offline checks. These use Chromium emulation, not physical iPad/Safari qualification or a new listening result.
 
@@ -238,3 +238,13 @@ The tool-hosted workspace combines a portable Nabu client/registry snapshot with
 Using the tools’ own origin avoids the cross-site embedded-storage refusal retained in the qualification record. The reader's storage gate and proof rules are unchanged. Browsers can partition storage between contexts, so use collection exports for portability. OneOwner's automatic adapter remains not run. The original lab, portable standalone edition and individual APIs still work independently.
 
 Build the lab and capability manifest with `python build.py`; package the checked Nabu snapshot with `python build_connections.py`. Their `--check` options detect stale outputs. The common protocol uses ordinary JSON contracts and MessageChannel; no model provider, account or secret API key is required. Initial engine loading needs network, and the adapter expects MPLPB at its documented same-origin path. A completely disconnected multi-app installation is not asserted.
+
+## v1.8 · Play the pattern and see it change
+
+**Art + keys** opens a combined sculpture, keyboard and live-control workspace without reloading or muting the instrument. The art-side X/Y/Z, brightness, pulse-tempo, voice and volume controls operate the same settings as the instrument panel. X/Y/Z follows the selected ratio/direct-Hz mode. Freeze the sculpture's phase while continuing to play, then change a ratio or note to inspect the resulting pattern. The view adapts to tablet, phone and landscape screens; a direct link is `?lab=harmonics&view=performance`.
+
+Cell births, survivors and deaths each have a voice override and level control. **Use main voice** follows the shared sound; individual choices survive garden presets, like the individual-bob overrides in Pendulums. Enabled event types take turns when the note budget cannot represent every cell event. No events are invented to fill a quiet grid. Surviving-cell notes can sustain an otherwise settled pattern.
+
+Tempo and garden changes preserve existing note envelopes. Garden presets keep event switches unless that preset explicitly supplies one. A tempo change still ends an active scored round so one score does not mix timing contracts, while its selected sound layers remain enabled. Stop all sound, Escape, page hiding and loading an experiment keep their explicit stopping behavior. Main, instrument and keyboard volume now span **0–100%**, with the same **20%** starting level.
+
+[Sound-continuity repair and qualification](docs/qualification-v1.8/README.md) retains the original cutoff observations and the separate candidate checks. Automated PCM/source tests do not constitute calibrated listening or physical-device certification.
