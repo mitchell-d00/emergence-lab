@@ -1,0 +1,378 @@
+{
+  "base": "http://127.0.0.1:39715/",
+  "scope": "Actual Chromium MediaRecorder/Web Audio with decoded output, authored state/fault checks and emulated viewports. Not physical iOS/Safari or calibrated hearing.",
+  "checks": [
+    {
+      "name": "desktop: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "desktop: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "desktop: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "desktop: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "desktop: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "desktop: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "desktop: selected garden name remains readable",
+      "passed": true
+    },
+    {
+      "name": "desktop: tempo fader changes the original musical clock",
+      "passed": true
+    },
+    {
+      "name": "desktop: volume fader changes the real master setting",
+      "passed": true
+    },
+    {
+      "name": "desktop: input changes preserve the modal focus boundary",
+      "passed": true
+    },
+    {
+      "name": "desktop: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "desktop: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "desktop: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "desktop: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "tablet: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "tablet: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "tablet: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "tablet: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "tablet: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "tablet: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "tablet: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "tablet: selected garden name remains readable",
+      "passed": true
+    },
+    {
+      "name": "tablet: tempo fader changes the original musical clock",
+      "passed": true
+    },
+    {
+      "name": "tablet: volume fader changes the real master setting",
+      "passed": true
+    },
+    {
+      "name": "tablet: input changes preserve the modal focus boundary",
+      "passed": true
+    },
+    {
+      "name": "tablet: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "tablet: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "tablet: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "tablet: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "phone: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "phone: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "phone: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "phone: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "phone: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "phone: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "phone: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "phone: selected garden name remains readable",
+      "passed": true
+    },
+    {
+      "name": "phone: tempo fader changes the original musical clock",
+      "passed": true
+    },
+    {
+      "name": "phone: volume fader changes the real master setting",
+      "passed": true
+    },
+    {
+      "name": "phone: input changes preserve the modal focus boundary",
+      "passed": true
+    },
+    {
+      "name": "phone: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "phone: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "phone: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "phone: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "landscape: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "landscape: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "landscape: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "landscape: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "landscape: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "landscape: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "landscape: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "landscape: selected garden name remains readable",
+      "passed": true
+    },
+    {
+      "name": "landscape: tempo fader changes the original musical clock",
+      "passed": true
+    },
+    {
+      "name": "landscape: volume fader changes the real master setting",
+      "passed": true
+    },
+    {
+      "name": "landscape: input changes preserve the modal focus boundary",
+      "passed": true
+    },
+    {
+      "name": "landscape: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "landscape: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "landscape: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "landscape: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "original tinkling does not reset cells, rule, paused state or volume",
+      "passed": true
+    },
+    {
+      "name": "closing play view preserves sound and the running grid",
+      "passed": true
+    },
+    {
+      "name": "play view reopens with a modal focus boundary",
+      "passed": true
+    },
+    {
+      "name": "record starts by gesture and captures without a microphone",
+      "passed": true
+    },
+    {
+      "name": "original tinkling remains playable during recording",
+      "passed": true
+    },
+    {
+      "name": "closing the play layout does not interrupt a take",
+      "passed": true
+    },
+    {
+      "name": "finished take decodes to real nonzero lab audio",
+      "passed": true
+    },
+    {
+      "name": "downloaded audio bytes match the retained take",
+      "passed": true
+    },
+    {
+      "name": "previous take stays downloadable while the next records",
+      "passed": true
+    },
+    {
+      "name": "recording follows the master volume rather than an unmuted source",
+      "passed": true
+    },
+    {
+      "name": "record-start failure preserves the previous take and reports the error",
+      "passed": true
+    },
+    {
+      "name": "stop all sound finishes recording and pauses take playback",
+      "passed": true
+    },
+    {
+      "name": "Escape exits play, finishes recording and mutes audio",
+      "passed": true
+    },
+    {
+      "name": "injected page-hide finishes the take without auto-restarting it",
+      "passed": true
+    },
+    {
+      "name": "changing experiments finishes the take and closes the Life view",
+      "passed": true
+    },
+    {
+      "name": "returning to Life retains the most recent take in this tab",
+      "passed": true
+    },
+    {
+      "name": "unsupported recording has a clear message without breaking play",
+      "passed": true
+    },
+    {
+      "name": "a shortened real recorder time budget auto-finishes a valid take",
+      "passed": true
+    },
+    {
+      "name": "portable single-file edition includes the same play and recorder surface",
+      "passed": true
+    },
+    {
+      "name": "no uncaught page errors",
+      "passed": true
+    }
+  ],
+  "details": {
+    "firstTake": {
+      "name": "emergence-life-2026-12-21T10-17-51-307Z.webm",
+      "type": "audio/webm;codecs=opus",
+      "bytes": 18287,
+      "durationSeconds": 1.4833000000000465,
+      "startedAt": "2026-12-21T10:17:51.307Z",
+      "reason": "Finished by user",
+      "partial": false
+    },
+    "decodedLoud": {
+      "duration": 1.4399773242630385,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.02751859109039895,
+      "peak": 0.10118021816015244
+    },
+    "download": {
+      "name": "emergence-life-2026-12-21T10-17-51-307Z.webm",
+      "bytes": 18287
+    },
+    "decodedMuted": {
+      "duration": 0.84,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 2.0342676836362337e-34,
+      "peak": 2.108508094298938e-34
+    },
+    "shortLimit": {
+      "schema": "emergence-audio-take-v1",
+      "available": true,
+      "state": "ready",
+      "elapsedSeconds": 0,
+      "bytes": 0,
+      "limits": {
+        "seconds": 0.15,
+        "bytes": 20971520
+      },
+      "error": null,
+      "clip": {
+        "name": "emergence-life-2026-12-21T10-17-57-845Z.webm",
+        "type": "audio/webm;codecs=opus",
+        "bytes": 7889,
+        "durationSeconds": 0.501,
+        "startedAt": "2026-12-21T10:17:57.845Z",
+        "reason": "Recording time limit reached",
+        "partial": false
+      }
+    }
+  },
+  "errors": [],
+  "failure": null
+}

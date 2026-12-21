@@ -153,3 +153,24 @@ Readouts and observation rows distinguish this estimate from raw event counts.
 Old files without the new fields load with shared gardens, single melodies,
 manual tempo and the optional beat off. `create`, `load` and `advance` remain
 silent. The original model snapshot/engine format remains 1.5.
+
+## Cellular play and take metadata · v1.10
+
+`?lab=life&view=play` opens the dedicated cellular mixer. Its `data-life-mirror`
+controls point at the existing `event-*`, `life-*-level`, `life-*-garden`,
+`music-bpm` and `volume` settings. Mirrors are excluded from experiment settings
+and schema validation; they are not a second set of state. The model snapshot
+format remains 1.5 and the API protocol remains 1.0.
+
+`observe().measurement.sonification.recording` reports availability, recorder
+state, elapsed duration, encoded byte count, stop thresholds, errors and metadata
+for the current take. It contains no Blob, local object URL or audio permission.
+`describe()` lists the play-view routes and recording scope. `create`, `load`,
+`advance` and `pause` do not start sound or recording; operations that silence an
+active session also finish its take. Audio is not included in `read()` or an
+experiment JSON save.
+
+The reusable `LabCapture.Capture` helper in `capture.js` accepts an already-running
+AudioContext and an app-owned output node. The UI passes its post-master dynamics
+compressor after the user's recording gesture. No microphone or remote service
+is involved. [Recording limits and format qualification](SOUND_AND_LEARNING.md#cellular-play-and-performance-recording--v110).

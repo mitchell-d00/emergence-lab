@@ -1,0 +1,14 @@
+✔ formats use matching audio extensions (1.506443ms)
+✔ local capture lifecycle preserves the last take until a replacement succeeds (16.280455ms)
+✔ constructor failure retains a valid earlier take and closes its temporary tracks (2.978574ms)
+✔ encoded size budget stops the current take and prevents duplicate stop (2.9829ms)
+✔ empty data and recorder errors never silently replace an earlier take (7.811904ms)
+✔ unavailable and suspended audio fail without creating an input device (0.385028ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.116802

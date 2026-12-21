@@ -1,0 +1,50 @@
+✔ formats use matching audio extensions (0.999148ms)
+✔ local capture lifecycle preserves the last take until a replacement succeeds (9.820679ms)
+✔ constructor failure retains a valid earlier take and closes its temporary tracks (2.267062ms)
+✔ encoded size budget stops the current take and prevents duplicate stop (1.989534ms)
+✖ empty data and recorder errors never silently replace an earlier take (6.161562ms)
+✔ unavailable and suspended audio fail without creating an input device (0.957575ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.916079
+
+✖ failing tests:
+
+test at tests/capture.test.cjs:15:1
+✖ empty data and recorder errors never silently replace an earlier take (6.161562ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be reference-equal to "expected":
+  + actual - expected
+  
+    {
+      blob: Blob {
+        Symbol(kHandle): Blob {},
+        Symbol(kLength): 13,
+        Symbol(kType): 'audio/mp4'
+      },
+  +   durationSeconds: 0.00009149899999999889,
+  +   name: 'emergence-life-2026-12-21T10-06-45-850Z.m4a',
+  +   partial: true,
+  +   reason: 'Browser recording error',
+  +   startedAt: '2026-12-21T10:06:45.850Z'
+  -   durationSeconds: 0.00003189800000001242,
+  -   name: 'emergence-life-2026-12-21T10-06-45-847Z.m4a',
+  -   partial: false,
+  -   reason: 'Stopped by user',
+  -   startedAt: '2026-12-21T10:06:45.847Z'
+    }
+  
+      at TestContext.<anonymous> (/workspace/emergence-volume-100-20261220/tests/capture.test.cjs:15:683)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { blob: {}, name: 'emergence-life-2026-12-21T10-06-45-850Z.m4a', durationSeconds: 0.00009149899999999889, startedAt: '2026-12-21T10:06:45.850Z', reason: 'Browser recording error', partial: true },
+    expected: { blob: {}, name: 'emergence-life-2026-12-21T10-06-45-847Z.m4a', durationSeconds: 0.00003189800000001242, startedAt: '2026-12-21T10:06:45.847Z', reason: 'Stopped by user', partial: false },
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -105,13 +105,14 @@
     "receipt_bytes": 2000000
   },
   "assets": {
+    "capture.js": "8c2f40fb58ba1f67c0a8487118ad8a51ecdaf6046493bac5f33e1176115c3919",
     "engine.js": "e2827708c818e485ee83943a1dd5b24499793f6304bf11c083c21e7ddfe8aa19",
     "fieldkit.js": "061e0f11dd21d49044ea6b0477604436e8dd2357a8b1c69ddc956184a79b3971",
-    "app.js": "5b5e952caeb6ef8ed979985d6b0904a5210e16ab33834448da9b3878f8ae314f",
+    "app.js": "06c2d0511e8eb057c33ff17d8a2cdcba198a9cee9e10223bf308038a6f8f1f4e",
     "connection-protocol.js": "e71af0c5136d57da255c535ddbf2ee6045f4eb1ad2ebe714d6cffb574aabc0a8",
     "nabu-bridge.js": "211f16ec45d8d73f4c9813a4784ca8cf5ab93b579d922ed1145f01621916da11",
     "connections.html": "10df766c38f13bb2b46e017fb2b81dfa9638e318a2c9a747698fc6f57893ff8c",
-    "standalone.html": "2a7061ddf46530eabdc9ac4044fc116aa40f582b877dfad1dde18ad0c6254bd9",
+    "standalone.html": "6d1945353d892f9b3928954afe577a972535afb29bd20a00a1483c04fced69ba",
     "connection-contracts.json": "9f3d1860bb9c6f1ecb35f85f5904b468cda2dc25ecab9746aaefc4f484b84ae5"
   },
   "guide": "https://github.com/mitchell-d00/emergence-lab/blob/main/docs/NABU_CONNECTIONS.md"

@@ -1,0 +1,13 @@
+{
+  "app.js": "06c2d0511e8eb057c33ff17d8a2cdcba198a9cee9e10223bf308038a6f8f1f4e",
+  "capture.js": "8c2f40fb58ba1f67c0a8487118ad8a51ecdaf6046493bac5f33e1176115c3919",
+  "index.html": "695399d3bd7d0ed05083bd6f6f7b2bb4a30bc2ce179a47c538de26f07a150973",
+  "style.css": "923917c4cdc5fb5c574578c4f3cb1b2dc811051a0f5a9e1d4e622651184fed56",
+  "guide.js": "f3604e900f1648a5cbe04a2caef71876402cd96438128539fc4c2889d1b8f09a",
+  "build.py": "a1e7705885a6dd71d96f2263260888cb47ca161ff0a64ef45f7eace5e19c37c9",
+  "standalone.html": "6d1945353d892f9b3928954afe577a972535afb29bd20a00a1483c04fced69ba",
+  ".well-known/nabu-project.json": "41392d349c70357a2782cae9fa29f627b1f54d395b3fa1cca42e80f98a860eea",
+  "connected-workspace.html": "ebd920e09b02f5460389b7145e3bca2b63e3ab3034e52011bb2da290c257b868",
+  "tests/cellular_play_qa.py": "7d611a0a0bbb05969ac57f56a2a75586dcfcb788d39a7cab94592246913dd80d",
+  "tests/capture.test.cjs": "3be70d67c8199815959746c4df975df5b74b731991660500c8df3045ad3cfb56"
+}
