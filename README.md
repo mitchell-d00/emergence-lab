@@ -6,6 +6,16 @@
 
 Five experiments run entirely in your browser. Each explains what you are seeing, what to try, and the rules underneath. Touch controls work alongside a mouse and keyboard. No account, uploads, model server or GPU framework is required. Try an optional mini discovery, open a reproducible recipe, save a complete active experiment, or compare two frozen copies with one declared change.
 
+## Cellular music play view · v1.10
+
+[Open cellular play](https://mitchell-d00.github.io/emergence-lab/?lab=life&view=play).
+Keep the cells visible while mixing births, survivors and deaths with three large
+switches, levels and garden selectors. **Original tinkling** restores the simple
+birth melody without resetting the grid or interrupting a take. Expand **Record
+performance** to capture the lab output, preview it and download an audio file.
+No microphone or upload is used. Recordings live in the current tab until you
+download them. [Sound, encoding limits and test scope](docs/SOUND_AND_LEARNING.md#cellular-play-and-performance-recording--v110).
+
 ## Cycle of life in tone · v1.9
 
 The original birth-only tinkling remains the default. Below the cellular event

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test tests/engine.test.cjs tests/fieldkit.test.cjs tests/music.test.cjs tests/lessons.test.cjs tests/connections.test.cjs
+      - run: node --test tests/engine.test.cjs tests/fieldkit.test.cjs tests/music.test.cjs tests/lessons.test.cjs tests/connections.test.cjs tests/capture.test.cjs
       - run: python build.py --check
       - run: python build_connections.py --check
   browser-interaction:
@@ -33,6 +33,7 @@ jobs:
       - run: python tests/tone_studio_qa.py
       - run: python tests/audio_continuity_qa.py
       - run: python tests/life_orchestra_qa.py
+      - run: python tests/cellular_play_qa.py
       - run: python tests/music_games_qa.py
       - run: python tests/usability_qa.py
       - run: python tests/purr_voice_qa.py

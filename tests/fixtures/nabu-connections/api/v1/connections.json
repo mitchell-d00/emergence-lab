@@ -37,7 +37,7 @@
       "registration": "owner-published",
       "connection_state": "Candidate integration checked · approve before use",
       "entry": "https://mitchell-d00.github.io/emergence-lab/connections.html",
-      "manifest_digest": "6d5af31bc3f65f52a26b1622c38a6108870a14536ca736a2991ce267caf50e2f",
+      "manifest_digest": "ca5949904e480e0cf04807a3650a8bdf1dec03bf3ba6dc540e7a1d036a7a07af",
       "manifest_url": "https://mitchell-d00.github.io/emergence-lab/.well-known/nabu-project.json",
       "guide": "https://github.com/mitchell-d00/emergence-lab/blob/main/docs/NABU_CONNECTIONS.md",
       "operations": [

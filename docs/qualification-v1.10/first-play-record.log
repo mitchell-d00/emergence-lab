@@ -1,0 +1,79 @@
+desktop: direct play view opens without audio or recording: True
+desktop: canvas and mixer share the viewport: True
+desktop: no horizontal overflow: True
+desktop: three large named switches are visible: True
+desktop: switch changes the real survivor setting: True
+desktop: fader changes the original audio level: True
+desktop: garden mirror changes the real garden: True
+desktop: scrolling the mixer leaves the canvas in place: True
+desktop: stop all sound stays on screen: True
+desktop: original preset returns all optional parts to default: True
+desktop: UI mirrors never become experiment settings: True
+tablet: direct play view opens without audio or recording: True
+tablet: canvas and mixer share the viewport: True
+tablet: no horizontal overflow: True
+tablet: three large named switches are visible: True
+tablet: switch changes the real survivor setting: True
+tablet: fader changes the original audio level: True
+tablet: garden mirror changes the real garden: True
+tablet: scrolling the mixer leaves the canvas in place: True
+tablet: stop all sound stays on screen: True
+tablet: original preset returns all optional parts to default: True
+tablet: UI mirrors never become experiment settings: True
+phone: direct play view opens without audio or recording: True
+phone: canvas and mixer share the viewport: True
+phone: no horizontal overflow: True
+phone: three large named switches are visible: True
+phone: switch changes the real survivor setting: True
+phone: fader changes the original audio level: True
+phone: garden mirror changes the real garden: True
+phone: scrolling the mixer leaves the canvas in place: True
+phone: stop all sound stays on screen: True
+phone: original preset returns all optional parts to default: True
+phone: UI mirrors never become experiment settings: True
+landscape: direct play view opens without audio or recording: True
+landscape: canvas and mixer share the viewport: True
+landscape: no horizontal overflow: True
+landscape: three large named switches are visible: True
+landscape: switch changes the real survivor setting: True
+landscape: fader changes the original audio level: True
+landscape: garden mirror changes the real garden: True
+landscape: scrolling the mixer leaves the canvas in place: True
+landscape: stop all sound stays on screen: True
+landscape: original preset returns all optional parts to default: True
+landscape: UI mirrors never become experiment settings: True
+original tinkling does not reset cells, rule, paused state or volume: True
+closing play view preserves sound and the running grid: True
+play view reopens with a modal focus boundary: True
+record starts by gesture and captures without a microphone: True
+original tinkling remains playable during recording: True
+closing the play layout does not interrupt a take: True
+finished take decodes to real nonzero lab audio: True
+downloaded audio bytes match the retained take: True
+previous take stays downloadable while the next records: True
+recording follows the master volume rather than an unmuted source: True
+Traceback (most recent call last):
+  File "/workspace/emergence-volume-100-20261220/tests/cellular_play_qa.py", line 75, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/emergence-volume-100-20261220/tests/cellular_play_qa.py", line 55, in main
+    second=page.evaluate('EmergenceLab.observe().measurement.sonification.recording.clip');page.evaluate('window.MediaRecorder=class{static isTypeSupported(){return true;}constructor(){throw new Error("injected recorder start failure");}}');page.locator('#life-record-start').click();page.wait_for_timeout(100)
+                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9385, in evaluate
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 472, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 345, in evaluate
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: Class constructors cannot be invoked without 'new'
+    at UtilityScript.evaluate (<anonymous>:318:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

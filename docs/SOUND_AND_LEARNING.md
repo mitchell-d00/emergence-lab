@@ -131,3 +131,55 @@ finish. Audio remains bounded by the existing carrier budget; companion notes
 share that budget and reduce individual gain by the square root of note count.
 Births/survivors/deaths with no actual events never generate event notes merely
 to fill the beat. The optional beat is explicitly synthetic, not a cellular event.
+
+## Cellular play and performance recording · v1.10
+
+Open **Music play view** beside the cellular transport controls, or use
+`?lab=life&view=play`. On wider screens the canvas and mixer sit beside each
+other; on portrait phones the canvas stays above the scrolling mixer. Three
+large switches, event levels and garden selectors operate the original settings.
+The selected garden name is repeated in full below each selector. Manual tempo,
+master volume, optional beat and expandable voice/companion controls remain
+available. Close play view to return without stopping music or recording.
+Escape exits and stops both. The same view is included in `standalone.html`.
+
+**Original tinkling** restores the original birth-only sound: shared soft sine,
+pentatonic C, original register/envelope/rhythm, single melody, manual 90 BPM,
+survivors/deaths off and optional beat off. It preserves cells, rules, seed,
+run/pause state, master volume and an active recording. The initial lab defaults
+remain unchanged.
+
+To record, expand **Record performance** and press **Start recording**. This
+explicit gesture enables lab sound if needed; it does not start a paused grid.
+The recorder receives the generated lab signal after its master gain and dynamics
+compressor. It does not use the microphone, capture system audio, upload audio,
+or create a second synthesizer. Recorded-take playback is not routed back into
+the recording graph.
+
+Press **Finish take** to preview or **Download take** to keep the encoded audio.
+A new take leaves the preceding completed take available until valid replacement
+data arrives. Recorder failures preserve the preceding take. A partial first take
+may be offered with an explicit warning if the browser supplied bytes but failed
+before completion. No bytes means no new file; it does not silently become a pass.
+
+Encoding uses the browser's MediaRecorder support: WebM/Opus is preferred when
+supported, followed by MP4 audio, Ogg/Opus and browser defaults. File extensions
+follow the actual MIME type (`.webm`, `.m4a`, `.ogg`). Format choice and encoding
+availability are browser-dependent. Unsupported recording has a written message
+and leaves the musical controls usable.
+
+Automatic stop triggers at 600 seconds (checked every half-second) or 20 MiB of
+received encoded chunks. Final chunk delivery may exceed those thresholds;
+these are stop thresholds, not exact duration/byte guarantees. The recorder also
+finishes when sound is stopped, a different experiment is selected, an experiment
+is loaded/advanced through the silent API, or the page is hidden. Recorded audio
+is held in the current tab. Download it before reloading or closing; an abrupt
+browser or OS shutdown may prevent final chunk delivery. Saves and observation
+logs do not embed audio. Keep the experiment save separately if you want the grid
+and musical settings as well as the sound file.
+
+Qualification uses actual Chromium MediaRecorder output decoded to samples,
+including nonzero audio and a near-silent master-volume contrast. Physical
+Safari/iPad encoding, calibrated acoustic output and full 10-minute recordings
+were not tested. MP4 fallback logic is tested with a recorder stub, not a physical
+Safari encoder; a shortened time limit is checked with the real encoder.

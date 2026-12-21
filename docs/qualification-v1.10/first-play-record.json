@@ -1,0 +1,253 @@
+{
+  "base": "http://127.0.0.1:36335/",
+  "scope": "Actual Chromium MediaRecorder/Web Audio with decoded output, authored state/fault checks and emulated viewports. Not physical iOS/Safari or calibrated hearing.",
+  "checks": [
+    {
+      "name": "desktop: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "desktop: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "desktop: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "desktop: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "desktop: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "desktop: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "desktop: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "desktop: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "desktop: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "desktop: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "tablet: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "tablet: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "tablet: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "tablet: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "tablet: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "tablet: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "tablet: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "tablet: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "tablet: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "tablet: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "tablet: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "phone: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "phone: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "phone: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "phone: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "phone: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "phone: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "phone: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "phone: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "phone: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "phone: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "phone: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "landscape: direct play view opens without audio or recording",
+      "passed": true
+    },
+    {
+      "name": "landscape: canvas and mixer share the viewport",
+      "passed": true
+    },
+    {
+      "name": "landscape: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "landscape: three large named switches are visible",
+      "passed": true
+    },
+    {
+      "name": "landscape: switch changes the real survivor setting",
+      "passed": true
+    },
+    {
+      "name": "landscape: fader changes the original audio level",
+      "passed": true
+    },
+    {
+      "name": "landscape: garden mirror changes the real garden",
+      "passed": true
+    },
+    {
+      "name": "landscape: scrolling the mixer leaves the canvas in place",
+      "passed": true
+    },
+    {
+      "name": "landscape: stop all sound stays on screen",
+      "passed": true
+    },
+    {
+      "name": "landscape: original preset returns all optional parts to default",
+      "passed": true
+    },
+    {
+      "name": "landscape: UI mirrors never become experiment settings",
+      "passed": true
+    },
+    {
+      "name": "original tinkling does not reset cells, rule, paused state or volume",
+      "passed": true
+    },
+    {
+      "name": "closing play view preserves sound and the running grid",
+      "passed": true
+    },
+    {
+      "name": "play view reopens with a modal focus boundary",
+      "passed": true
+    },
+    {
+      "name": "record starts by gesture and captures without a microphone",
+      "passed": true
+    },
+    {
+      "name": "original tinkling remains playable during recording",
+      "passed": true
+    },
+    {
+      "name": "closing the play layout does not interrupt a take",
+      "passed": true
+    },
+    {
+      "name": "finished take decodes to real nonzero lab audio",
+      "passed": true
+    },
+    {
+      "name": "downloaded audio bytes match the retained take",
+      "passed": true
+    },
+    {
+      "name": "previous take stays downloadable while the next records",
+      "passed": true
+    },
+    {
+      "name": "recording follows the master volume rather than an unmuted source",
+      "passed": true
+    }
+  ],
+  "details": {
+    "firstTake": {
+      "name": "emergence-life-2026-12-21T10-05-21-219Z.webm",
+      "type": "audio/webm;codecs=opus",
+      "bytes": 20853,
+      "durationSeconds": 1.5692000000000699,
+      "startedAt": "2026-12-21T10:05:21.219Z",
+      "reason": "Finished by user",
+      "partial": false
+    },
+    "decodedLoud": {
+      "duration": 1.56,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 0.027020171697173377,
+      "peak": 0.09984061121940613
+    },
+    "download": {
+      "name": "emergence-life-2026-12-21T10-05-21-219Z.webm",
+      "bytes": 20853
+    },
+    "decodedMuted": {
+      "duration": 0.84,
+      "sampleRate": 44100,
+      "channels": 2,
+      "rms": 2.0342676836362337e-34,
+      "peak": 2.108508094298938e-34
+    }
+  },
+  "errors": [],
+  "failure": "Page.evaluate: TypeError: Class constructors cannot be invoked without 'new'\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+}

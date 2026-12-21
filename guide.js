@@ -88,3 +88,18 @@ for(const [kind,label] of [['birth','Births'],['survival','Survivors'],['death',
  LabHelp.controls['life-'+kind+'-counter']='Single melody preserves the original event notes. Add a companion a third, fifth or octave away in the shared scale; these are scale degrees, not always a fixed semitone interval.';
  LabHelp.controls['life-'+kind+'-level']='Relative volume for this part only. Its note switch and the master volume also apply.';
 }
+Object.assign(LabHelp.controls,{
+ 'life-play-open':'Opens a dedicated cellular music view. The grid stays visible while the mixer scrolls. Sound and recording remain opt-in.',
+ 'life-play-toggle':'Opens or closes the cellular play layout without interrupting music or a recording. Escape exits and stops sound and recording.',
+ 'life-original':'Restores the original birth-only tinkling, with a shared sine voice, single melody, manual 90 BPM and beat off. Cells, rules, run/pause, master volume and the current recording are unchanged.',
+ 'life-sound-stop':'Stops generated lab sound and recording, and pauses recorded-take playback. Your finished take remains available to download.',
+ 'life-play-tempo':'Changes the same manual BPM setting as the regular controls. Birth-driven tempo disables this fader; choose Manual BPM to use it again.',
+ 'life-play-volume':'Controls the same 0–100 percent master gain as the regular volume setting. Recordings capture this gain too.',
+ 'life-record-start':'Explicitly starts local recording of the lab output, enabling sound if needed. It does not start a paused simulation and never requests your microphone.',
+ 'life-record-stop':'Finishes the current take so it can be previewed and downloaded. The music can continue playing.',
+ 'life-record-download':'Downloads the latest available encoded audio take. The format depends on the browser. Recordings remain in this tab until downloaded; experiment saves do not contain audio.'
+});
+for(const [kind,label] of [['birth','Births'],['survival','Survivors'],['death','Deaths']]){
+ LabHelp.controls['life-mix-'+kind+'-level']=label+' volume, linked to the original event-level setting. It changes sound, not the cell rule.';
+ LabHelp.controls['life-mix-'+kind+'-garden']=label+' garden, linked to the original per-part preset. The caption repeats the full selected name.';
+}

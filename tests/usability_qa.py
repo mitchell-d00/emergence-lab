@@ -39,7 +39,7 @@ try:
             check(device + ': named harmonic slider is keyboard adjustable', abs(float(x.input_value()) - before - .1) < .001)
             # Explicit labels must target sliders, rather than the preceding output.
             controls = page.locator('input[type=range][id]')
-            check(device + ': all 47 value-bearing sliders have an associated label', controls.count() == 47 and controls.evaluate_all('(els)=>els.every(e=>e.labels.length && [...e.labels].some(l=>l.htmlFor===e.id))'))
+            check(device + ': all 52 value-bearing sliders have an associated label', controls.count() == 52 and controls.evaluate_all('(els)=>els.every(e=>e.labels.length && [...e.labels].some(l=>l.htmlFor===e.id))'))
             page.locator('#music-playground').evaluate('(e)=>e.open=true')
             page.locator('#pulse-bpm').evaluate('(e)=>e.closest("details").open=true')
             page.locator('#pulse-bpm').fill('240')
